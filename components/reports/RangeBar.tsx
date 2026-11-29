@@ -10,9 +10,9 @@ export const reportHref = (sekme: ReportTab, r?: Range, extra: Record<string, st
 export function RangeBar({ sekme, range, csv, print = false, extra = {} }: { sekme: ReportTab; range: Range; csv: string | null; print?: boolean; extra?: Record<string, string | undefined> }) {
   const today = istToday();
   return (
-    <section className="mb-5 flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-surface-2/95 p-3 text-sm shadow-card backdrop-blur-sm lg:sticky lg:top-[4.5rem] lg:z-20 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between" aria-label="Rapor tarih aralığı">
+    <section className="mb-5 flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-surface-2 p-3 text-sm shadow-card lg:sticky lg:top-[4.5rem] lg:z-20 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between" aria-label="Rapor tarih aralığı">
       <div className="min-w-0 lg:flex-1">
-        <div className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted">Hazır aralıklar</div>
+        <div className="mb-1.5 text-xs font-semibold text-muted">Hazır aralıklar</div>
         <nav className="flex flex-wrap gap-1" aria-label="Hazır aralıklar">
           {dateRanges().map((p) => {
             const on = p.bas === range.bas && p.bit === range.bit;

@@ -13,7 +13,7 @@ export function HubCards({ items }: { items: NavLeaf[] }) {
         >
           <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><Icon className="size-5" /></span>
           <span className="min-w-0 flex-1">
-            <span className="flex items-center gap-2 font-display text-base font-bold tracking-tight">
+            <span className="flex items-center gap-2 font-display text-base font-semibold tracking-tight">
               <span className="min-w-0 break-words">{label}</span>
               <ArrowRight aria-hidden className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
             </span>

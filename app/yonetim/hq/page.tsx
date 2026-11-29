@@ -55,7 +55,7 @@ function Table({ d, money }: { d: HqData; money: (k: number) => string }) {
       <HorizontalScrollRegion label="Şube performansları, yatay kaydırılabilir" className="rounded-2xl">
       <table aria-label="Şube performansları" className="w-full min-w-[820px] text-sm">
         <thead className={TABLE_HEAD}>
-          <tr className="text-left text-xs uppercase tracking-wide text-muted">
+          <tr className="text-left text-xs text-muted">
             <th scope="col" className="px-4 py-2.5 font-medium">Şube</th>
             <th scope="col" className="px-4 py-2.5 font-medium text-right">Ciro</th>
             <th scope="col" className="px-4 py-2.5 font-medium text-right">Pay</th>
@@ -121,7 +121,7 @@ function OpsTable({ rows, money }: { rows: StoreOps[]; money: (k: number) => str
         <HorizontalScrollRegion label="Şube operasyon durumu, yatay kaydırılabilir" className="rounded-2xl">
           <table aria-label="Şube operasyon durumu" className="w-full min-w-[720px] text-sm">
             <thead className={TABLE_HEAD}>
-              <tr className="text-left text-xs uppercase tracking-wide text-muted">
+              <tr className="text-left text-xs text-muted">
                 <th scope="col" className="px-4 py-2.5 font-medium">Şube</th>
                 <th scope="col" className="px-4 py-2.5 font-medium text-right">Açık vardiya</th>
                 <th scope="col" className="px-4 py-2.5 font-medium text-right">Bekleyen çağrı</th>
@@ -177,7 +177,7 @@ function CriticalTable({ rows }: { rows: CriticalStockRow[] }) {
         <HorizontalScrollRegion label="Kritik stoklar, yatay kaydırılabilir" className="rounded-2xl">
           <table aria-label="Kritik stoklar" className="w-full min-w-[680px] text-sm">
             <thead className={TABLE_HEAD}>
-              <tr className="text-left text-xs uppercase tracking-wide text-muted">
+              <tr className="text-left text-xs text-muted">
                 <th scope="col" className="px-4 py-2.5 font-medium">Ürün</th>
                 <th scope="col" className="px-4 py-2.5 font-medium">Şube</th>
                 <th scope="col" className="px-4 py-2.5 text-right font-medium">Stok</th>
@@ -223,21 +223,21 @@ export default async function Hq() {
         <>
           <div className="mb-6 grid gap-4 md:grid-cols-2">
             <Panel title="Bugün">
-              <p className="text-2xl font-bold tabular text-ink">{money(bugun.total.sales)}</p>
+              <p className="text-2xl font-semibold tabular text-ink">{money(bugun.total.sales)}</p>
               <p className="mt-1 text-sm text-muted">{bugun.total.count} satış · ortalama {money(bugun.total.avg)} · kâr {money(bugun.total.profit)}</p>
             </Panel>
             <Panel title="Son 7 gün">
-              <p className="text-2xl font-bold tabular text-ink">{money(yedi.total.sales)}</p>
+              <p className="text-2xl font-semibold tabular text-ink">{money(yedi.total.sales)}</p>
               <p className="mt-1 text-sm text-muted">{yedi.total.count} satış · ortalama {money(yedi.total.avg)} · kâr {money(yedi.total.profit)}</p>
             </Panel>
           </div>
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">Canlı operasyon — şube durumu</h2>
+          <h2 className="mb-2 text-sm font-semibold text-muted">Canlı operasyon — şube durumu</h2>
           <div className="mb-6"><OpsTable rows={ops} money={money} /></div>
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">Kritik stoklar — tüm şubeler</h2>
+          <h2 className="mb-2 text-sm font-semibold text-muted">Kritik stoklar — tüm şubeler</h2>
           <div className="mb-6">{critical.length === 0 ? <Card className="p-4 text-sm text-muted">Kritik seviyede stok yok.</Card> : <CriticalTable rows={critical} />}</div>
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">Bugün — şube başına</h2>
+          <h2 className="mb-2 text-sm font-semibold text-muted">Bugün — şube başına</h2>
           <div className="mb-6"><Table d={bugun} money={money} /></div>
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">Son 7 gün — şube başına</h2>
+          <h2 className="mb-2 text-sm font-semibold text-muted">Son 7 gün — şube başına</h2>
           <div className="mb-6"><Table d={yedi} money={money} /></div>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/yonetim/transferler" className="text-sm text-brand hover:underline">Şubeler arası stok transferi →</Link>

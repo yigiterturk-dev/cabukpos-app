@@ -176,7 +176,7 @@ export default function AiSiparisPage() {
       <SkipToContent />
       <header className="mb-4">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand"><Sparkles aria-hidden className="size-3.5" />AI Sipariş (demo)</span>
-        <h1 id="main-content" tabIndex={-1} className="mt-2 rounded-sm font-display text-2xl font-bold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Sipariş akışını demo menüsüyle dene</h1>
+        <h1 id="main-content" tabIndex={-1} className="mt-2 rounded-sm font-display text-2xl font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Sipariş akışını demo menüsüyle dene</h1>
         <p className="mt-1 text-sm text-muted">Örnek siparişi yaz veya mikrofona söyle; eşleşen ürünleri inceleyip demo mutfak fişine gönderebilirsin.</p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-xl border border-line bg-surface p-1" role="group" aria-label="Kanal">
@@ -243,8 +243,8 @@ export default function AiSiparisPage() {
                     ))}
                   </ul>
                   <div className="mt-2 flex items-center justify-between">
-                    <span className="text-xs font-medium uppercase tracking-wide text-muted">Toplam</span>
-                    <span className="tabular font-display text-xl font-extrabold">{TL(m.total)}</span>
+                    <span className="text-xs font-medium text-muted">Toplam</span>
+                    <span className="tabular font-display text-xl font-semibold">{TL(m.total)}</span>
                   </div>
                   {m.unmatched.length > 0 && <p className="mt-2 text-xs text-warn">Anlaşılamadı: {m.unmatched.join(", ")}</p>}
                   {m.sent ? (
@@ -252,7 +252,7 @@ export default function AiSiparisPage() {
                       <p className="flex items-center gap-2 rounded-xl bg-ok-soft px-3 py-2 text-sm font-medium text-ok"><Utensils aria-hidden className="size-4" />Mutfağa gönderildi</p>
                       <div className="overflow-hidden rounded-xl border-2 border-warn bg-surface shadow-rest">
                         <div className="flex items-baseline gap-2 bg-warn-soft px-3 py-2" role="status" aria-live="polite">
-                          <span className="font-display text-base font-bold tracking-tight">Mutfak · {m.kitchenState === "yeni" ? "Yeni sipariş" : m.kitchenState === "hazirlaniyor" ? "Hazırlanıyor" : "Hazır"}</span>
+                          <span className="font-display text-base font-semibold tracking-tight">Mutfak · {m.kitchenState === "yeni" ? "Yeni sipariş" : m.kitchenState === "hazirlaniyor" ? "Hazırlanıyor" : "Hazır"}</span>
                           <span className="ml-auto text-xs text-muted">şimdi</span>
                         </div>
                         <ul className="space-y-1 px-3 py-2">
@@ -270,7 +270,7 @@ export default function AiSiparisPage() {
                       </div>
                     </div>
                   ) : (
-                    <button type="button" onClick={() => sendToKitchen(i)} className="press mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-brand-action to-brand-action-hover px-4 py-2.5 font-semibold text-white shadow-rest ring-1 ring-inset ring-white/15 outline-none hover:shadow-glow focus-visible:ring-4 focus-visible:ring-brand-ring/60">Mutfağa gönder<ArrowRight aria-hidden className="size-4" /></button>
+                    <button type="button" onClick={() => sendToKitchen(i)} className="press mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-brand-action to-brand-action-hover px-4 py-2.5 font-semibold text-white shadow-rest ring-1 ring-inset ring-white/15 outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Mutfağa gönder<ArrowRight aria-hidden className="size-4" /></button>
                   )}
                 </>
               ) : (
@@ -291,7 +291,7 @@ export default function AiSiparisPage() {
           <Mic aria-hidden className="size-5" />
         </button>
         <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="ör. 2 adana bir ayran, bi de künefe" aria-label="Sipariş" className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-surface px-4 outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-4 focus:ring-brand-ring/50" />
-        <button type="submit" aria-label="Gönder" title="Gönder" disabled={!input.trim()} className="press grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-to-b from-brand-action to-brand-action-hover text-white shadow-rest ring-1 ring-inset ring-white/15 outline-none hover:shadow-glow focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:opacity-40"><Send aria-hidden className="size-5" /></button>
+        <button type="submit" aria-label="Gönder" title="Gönder" disabled={!input.trim()} className="press grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-to-b from-brand-action to-brand-action-hover text-white shadow-rest ring-1 ring-inset ring-white/15 outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:opacity-40"><Send aria-hidden className="size-5" /></button>
       </form>
       <p role="status" aria-live="polite" className="mt-1 min-h-5 text-center text-xs text-muted">{voiceNotice}</p>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs text-muted">

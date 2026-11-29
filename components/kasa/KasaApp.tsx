@@ -59,10 +59,9 @@ function Center({ title, sub, logo, card, focusTitle = false, children }: { titl
   useEffect(() => { if (focusTitle) titleRef.current?.focus(); }, [focusTitle, title]);
   return (
     <main id="kasa-content" tabIndex={-1} className="relative grid min-h-0 flex-1 place-items-center overflow-x-hidden overflow-y-auto overscroll-contain px-4 py-8 outline-none">
-      <div aria-hidden className="pointer-events-none absolute -top-32 left-1/2 h-72 w-[42rem] -translate-x-1/2 bg-[radial-gradient(50%_60%_at_50%_0%,rgb(224_90_16/0.14),transparent)]" />
       <div className="relative w-full max-w-sm">
         {logo && <LogoMark size="lg" className="mx-auto mb-6" />}
-        <h1 ref={titleRef} tabIndex={focusTitle ? -1 : undefined} className="break-words text-center font-display text-[28px] font-bold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">{title}</h1>
+        <h1 ref={titleRef} tabIndex={focusTitle ? -1 : undefined} className="break-words text-center font-display text-[28px] font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">{title}</h1>
         {sub && <p className="mt-1.5 break-words text-center text-sm text-muted">{sub}</p>}
         {children && (card ? <Card className="mt-6 p-6 shadow-raised">{children}</Card> : <div className="mt-8">{children}</div>)}
       </div>
@@ -78,7 +77,7 @@ function Bar({ tenant, device, nav, children }: { tenant: string; device: string
       <div className="flex min-w-0 items-center gap-2.5">
         <LogoMark />
         <div className="min-w-0 leading-tight">
-          <div className="truncate font-display text-sm font-bold tracking-tight" title={tenant}>{tenant}</div>
+          <div className="truncate font-display text-sm font-semibold tracking-tight" title={tenant}>{tenant}</div>
           <div className="truncate text-xs text-cream-muted" title={device}>{device}</div>
         </div>
       </div>
@@ -957,8 +956,8 @@ export function KasaApp({ paired = false }: { paired?: boolean }) {
   const kasaTabs = role === "kasa" && !easyMode && (
     <nav aria-label="Kasa bölümü" className="min-w-0 max-w-full">
       <Segmented size="lg" items={[
-        ...(hasSalon ? [{ key: "salon", label: <><LayoutGrid aria-hidden className={icon} />Salon{openSalon > 0 && <span aria-label={`${openSalon} açık adisyon`} className="tabular rounded-full bg-brand-soft px-1.5 text-xs font-bold text-brand">{openSalon}</span>}</>, pressed: section === "salon", onClick: () => setView({ name: "home" }) }] : []),
-        ...(hasPaket ? [{ key: "paket", label: <><Bike aria-hidden className={icon} />Paket{waitingPaket > 0 && <span aria-label={`${waitingPaket} onay bekliyor`} className="tabular rounded-full bg-warn-soft px-1.5 text-xs font-bold text-warn">{waitingPaket}</span>}</>, pressed: section === "paket", onClick: () => setView({ name: "paket" }) }] : []),
+        ...(hasSalon ? [{ key: "salon", label: <><LayoutGrid aria-hidden className={icon} />Salon{openSalon > 0 && <span aria-label={`${openSalon} açık adisyon`} className="tabular rounded-full bg-brand-soft px-1.5 text-xs font-semibold text-brand">{openSalon}</span>}</>, pressed: section === "salon", onClick: () => setView({ name: "home" }) }] : []),
+        ...(hasPaket ? [{ key: "paket", label: <><Bike aria-hidden className={icon} />Paket{waitingPaket > 0 && <span aria-label={`${waitingPaket} onay bekliyor`} className="tabular rounded-full bg-warn-soft px-1.5 text-xs font-semibold text-warn">{waitingPaket}</span>}</>, pressed: section === "paket", onClick: () => setView({ name: "paket" }) }] : []),
         { key: "sale", label: <><Zap aria-hidden className={icon} />Hızlı satış</>, pressed: section === "sale", onClick: () => setView({ name: "sale" }) },
         { key: "bugun", label: <><LayoutDashboard aria-hidden className={icon} />Bugün</>, pressed: section === "bugun", onClick: () => setView({ name: "bugun" }) },
       ]} />

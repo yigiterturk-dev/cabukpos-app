@@ -102,7 +102,7 @@ export function CourierScreen({ meta, courier, tabs, tabsLoaded = true, now, add
   return (
     <div {...mainProps} className="mx-auto w-full max-w-lg px-4 py-5 outline-none">
       <div className="mb-4 flex items-center gap-3">
-        <h1 id="courier-heading" tabIndex={-1} className="min-w-0 break-words rounded-sm font-display text-xl font-bold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Siparişlerim <span className="tabular text-muted">({tabsLoaded ? active.length : "—"})</span></h1>
+        <h1 id="courier-heading" tabIndex={-1} className="min-w-0 break-words rounded-sm font-display text-xl font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Siparişlerim <span className="tabular text-muted">({tabsLoaded ? active.length : "—"})</span></h1>
         {tabsLoaded && waiting.length > 0 && <button type="button" disabled={busy !== null} aria-busy={busy === "out" || undefined} onClick={(e) => { lastActionButtonRef.current = e.currentTarget; void out(); }} className={`ml-auto shrink-0 ${strong}`}>{busy === "out" ? "Yola çıkış kaydediliyor…" : `Yola çıktım (${waiting.length})`}</button>}
       </div>
       {"id" in mainProps && <CourierLocationShare staffId={courier.id} needsPin={Boolean(meta.catalog.staff.find((s) => s.id === courier.id)?.pinHash)} />}
@@ -150,7 +150,7 @@ export function CourierScreen({ meta, courier, tabs, tabsLoaded = true, now, add
       <section className="mt-8 rounded-xl border border-line bg-surface p-4 text-sm">
         <div className="flex items-baseline justify-between">
           <span>Bugün teslim: <span className="tabular font-medium">{tabsLoaded ? done.length : "—"}</span></span>
-          <span>Vardiya beklenen nakit: <span className="tabular font-display text-base font-bold" data-testid="courier-cash">{cash !== null ? TL(cash) : "—"}</span></span>
+          <span>Vardiya beklenen nakit: <span className="tabular font-display text-base font-semibold" data-testid="courier-cash">{cash !== null ? TL(cash) : "—"}</span></span>
         </div>
         <p className="mt-2 text-xs text-muted">Açılış nakdi + tahsilat − para üstü − nakit iade − kasaya bırakılan. Kart ve online ödeme nakde eklenmez.</p>
         {cashState.key === cashKey && cash === null && <p role="alert" className="mt-2 text-xs text-warn">Nakit hesabı okunamadı. Sayfayı yenileyin; tutarı kapanışta kontrol edin.</p>}

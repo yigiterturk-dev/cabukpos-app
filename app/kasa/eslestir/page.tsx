@@ -13,7 +13,7 @@ export default async function Eslestir() {
       <SkipToContent />
       <div className="w-full max-w-sm">
         <LogoMark size="lg" className="mx-auto" />
-        <div className="mt-4 text-center text-sm font-semibold uppercase tracking-widest text-brand">ÇabukPOS</div>
+        <div className="mt-4 text-center text-sm font-semibold text-brand">ÇabukPOS</div>
         <h1 className="mt-1 rounded-sm text-center text-2xl font-semibold tracking-tight">Bu cihazı kasaya eşle</h1>
         <Card className="mt-6 p-6"><PairForm /></Card>
       </div>

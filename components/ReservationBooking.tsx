@@ -5,7 +5,7 @@ export function ReservationBooking({ token, day, guests, slots }: { token: strin
   const [time, setTime] = useState("");
   const [id, setId] = useState(() => crypto.randomUUID());
   const [busy, setBusy] = useState(false), [error, setError] = useState(""), [done, setDone] = useState(false);
-  if (done) return <div role="status" className="space-y-4 rounded-2xl bg-ok-soft p-6 text-ok"><h2 className="text-xl font-bold">Rezervasyon talebiniz alındı.</h2><p>{day} · {time} · {guests} kişi. İşletmenin onayını bekliyor. Referans: {id.slice(0, 8)}</p><Button onClick={() => { setDone(false); setId(crypto.randomUUID()); setTime(""); }}>Yeni rezervasyon</Button></div>;
+  if (done) return <div role="status" className="space-y-4 rounded-2xl bg-ok-soft p-6 text-ok"><h2 className="text-xl font-semibold">Rezervasyon talebiniz alındı.</h2><p>{day} · {time} · {guests} kişi. İşletmenin onayını bekliyor. Referans: {id.slice(0, 8)}</p><Button onClick={() => { setDone(false); setId(crypto.randomUUID()); setTime(""); }}>Yeni rezervasyon</Button></div>;
   return <form className="grid gap-4 sm:grid-cols-2" onSubmit={async e => {
     e.preventDefault(); if (busy) return; setBusy(true); setError(""); const f = new FormData(e.currentTarget);
     try { const r = await fetch(`/api/reservations/${token}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, day, guests, time, name: String(f.get("name")), phone: String(f.get("phone")), note: String(f.get("note") ?? ""), website: String(f.get("website") ?? "") }) }); const body = await r.json(); if (!r.ok) throw new Error(body.error ?? "Talep gönderilemedi."); setDone(true); }

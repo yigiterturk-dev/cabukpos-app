@@ -11,7 +11,7 @@ function Delta({ now, before }: { now: number; before: number }) {
   return <span className={`inline-flex items-center gap-1 text-xs tabular-nums ${p === null ? "text-muted" : p < 0 ? "text-bad" : p > 0 ? "text-ok" : "text-muted"}`}><Trend aria-hidden className="size-3.5" />{p === null ? "önceki dönem —" : `${p >= 0 ? "+" : ""}${p.toFixed(1)}% önceki döneme göre`}</span>;
 }
 const Box = ({ label, value, testId, delta }: { label: string; value: string; testId: string; delta: React.ReactNode }) => (
-  <Card className="p-5"><div className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">{label}</div><div className="mt-2 text-[30px] font-semibold leading-none tracking-tight tabular-nums" data-testid={testId}>{value}</div><div className="mt-2">{delta}</div></Card>
+  <Card className="p-5"><div className="text-xs font-semibold text-muted">{label}</div><div className="mt-2 text-[30px] font-semibold leading-none tracking-tight tabular-nums" data-testid={testId}>{value}</div><div className="mt-2">{delta}</div></Card>
 );
 
 export function SummaryTab({ d, money }: { d: Data; money: (k: number) => string }) {

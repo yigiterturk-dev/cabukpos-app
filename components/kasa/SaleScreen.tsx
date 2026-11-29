@@ -269,7 +269,7 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
   ];
   const amount = "tabular h-14 flex-1 rounded-xl border border-line bg-surface px-4 text-right text-2xl font-semibold outline-none transition-[border-color,box-shadow] hover:border-line-strong focus:border-brand focus:ring-4 focus:ring-brand-ring/50";
   return (
-    <Dialog label="Ödeme" title="Ödeme" size="lg" closeDisabled={pending} aside={<span className="flex flex-col items-end gap-0.5"><span className="text-xs font-medium text-muted">Ödenecek</span><span className="tabular font-display text-3xl font-extrabold tracking-tight">{TL(grand)}</span></span>} onClose={onClose}
+    <Dialog label="Ödeme" title="Ödeme" size="lg" closeDisabled={pending} aside={<span className="flex flex-col items-end gap-0.5"><span className="text-xs font-medium text-muted">Ödenecek</span><span className="tabular font-display text-3xl font-semibold tracking-tight">{TL(grand)}</span></span>} onClose={onClose}
       footer={<>
         {loyaltyBusy && <p className="basis-full text-xs text-muted">Müşteri avantajı doğrulanırken ödeme bilgileri kilitli.</p>}
         <Button variant="secondary" size="lg" disabled={pending} onClick={onClose} className="flex-1">Vazgeç</Button>
@@ -376,7 +376,7 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
                   setCoupon(null); setLoyaltyNoticeTone("warn"); setLoyaltyMsg("Kupon kodu değişti; yeniden uygula.");
                 } else if (loyaltyMsg && !loyaltyMsg.includes("değişti")) setLoyaltyMsg(null);
                 setCouponCode(next);
-              }} placeholder="Kodu girin" aria-describedby={`${couponInputId}-hint`} className="min-h-12 min-w-0 w-full rounded-lg border border-line bg-surface px-2.5 text-base uppercase outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring/50 disabled:cursor-wait disabled:opacity-50 lg:text-sm" />
+              }} placeholder="Kodu girin" aria-describedby={`${couponInputId}-hint`} className="min-h-12 min-w-0 w-full rounded-lg border border-line bg-surface px-2.5 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring/50 disabled:cursor-wait disabled:opacity-50 lg:text-sm" />
               <Button variant="secondary" size="sm" type="button" className="min-h-12" disabled={loyaltyBusy !== null || !couponCode.trim()} aria-busy={loyaltyBusy === "coupon" || undefined} onClick={(e) => void applyCoupon(e.currentTarget)}>{loyaltyBusy === "coupon" ? "Uygulanıyor…" : "Uygula"}</Button>
               </div>
               <span id={`${couponInputId}-hint`} className="text-xs text-muted">3–24 harf/rakam; boşluk ve tire yok sayılır.</span>
@@ -390,7 +390,7 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
                   setGift(null); setLoyaltyNoticeTone("warn"); setLoyaltyMsg("Hediye kartı kodu değişti; yeniden kontrol et.");
                 } else if (loyaltyMsg && !loyaltyMsg.includes("değişti")) setLoyaltyMsg(null);
                 setGiftCode(next);
-              }} placeholder="Kart kodunu girin" aria-describedby={`${giftInputId}-hint`} className="min-h-12 min-w-0 w-full rounded-lg border border-line bg-surface px-2.5 text-base uppercase outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring/50 disabled:cursor-wait disabled:opacity-50 lg:text-sm" />
+              }} placeholder="Kart kodunu girin" aria-describedby={`${giftInputId}-hint`} className="min-h-12 min-w-0 w-full rounded-lg border border-line bg-surface px-2.5 text-base outline-none focus:border-brand focus:ring-2 focus:ring-brand-ring/50 disabled:cursor-wait disabled:opacity-50 lg:text-sm" />
               <Button variant="secondary" size="sm" type="button" className="min-h-12" disabled={loyaltyBusy !== null || !giftCode.trim()} aria-busy={loyaltyBusy === "gift" || undefined} onClick={(e) => void applyGift(e.currentTarget)}>{loyaltyBusy === "gift" ? "Kontrol ediliyor…" : "Kontrol et"}</Button>
               </div>
               <span id={`${giftInputId}-hint`} className="text-xs text-muted">3–24 harf/rakam; boşluk ve tire yok sayılır.</span>
@@ -413,12 +413,12 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
       <div className="mt-5">
         {invalidAmount && <p id={amountErrorId} className="mb-2 break-words rounded-xl bg-warn-soft px-4 py-3 text-sm text-warn" role="alert" aria-live="assertive">{settlementAnnouncement}</p>}
         {s.ok ? (
-          <div className="flex items-baseline justify-between rounded-xl bg-ok-soft px-4 py-3 text-ok"><span className="font-medium">Para üstü</span>{" "}<span className="tabular text-2xl font-bold">{TL(s.change)}</span></div>
+          <div className="flex items-baseline justify-between rounded-xl bg-ok-soft px-4 py-3 text-ok"><span className="font-medium">Para üstü</span>{" "}<span className="tabular text-2xl font-semibold">{TL(s.change)}</span></div>
         ) : payments.length > 0 ? (
           <div className="rounded-xl bg-warn-soft px-4 py-3 text-warn">
             <div className="flex items-baseline justify-between gap-3">
               <span className="text-sm font-medium">Kalan tutar</span>
-              <span className="tabular text-xl font-bold">{TL(remaining)}</span>
+              <span className="tabular text-xl font-semibold">{TL(remaining)}</span>
             </div>
             <p className="mt-1 text-xs">{settlementError}</p>
           </div>
@@ -478,7 +478,7 @@ function WeighDialog({ product, onOk, onClose, scale, currency }: { product: Kas
             {scaleMsg && <span className="break-words text-sm text-bad" role="alert" aria-live="assertive">{scaleMsg}</span>}
           </div>
         )}
-        <div className="mt-4 min-h-10 text-right"><span className="block text-xs text-muted">Satır tutarı</span><output aria-label="Satır tutarı" aria-live="polite" aria-atomic="true" className="tabular block text-2xl font-bold">{g ? TL(Math.round((product.price * g) / 1000)) : "—"}</output></div>
+        <div className="mt-4 min-h-10 text-right"><span className="block text-xs text-muted">Satır tutarı</span><output aria-label="Satır tutarı" aria-live="polite" aria-atomic="true" className="tabular block text-2xl font-semibold">{g ? TL(Math.round((product.price * g) / 1000)) : "—"}</output></div>
       </form>
     </Dialog>
   );
@@ -660,7 +660,7 @@ export function SaleScreen({ categories, products, priceLists = [], market, onPa
       <section className="flex min-h-0 min-w-0 flex-col">
         <div className="mb-3 flex items-end justify-between gap-3 px-1">
           <div>
-            <h1 className="font-display text-xl font-bold tracking-tight">Yeni satış</h1>
+            <h1 className="font-display text-xl font-semibold tracking-tight">Yeni satış</h1>
             <p className="text-xs text-muted">Ürünü seçin veya barkodu okutun.</p>
           </div>
           <span className="hidden items-center gap-1.5 text-xs text-muted sm:inline-flex"><Kbd>F2</Kbd> ara · <Kbd>Enter</Kbd> barkod okut / tek sonucu ekle</span>
@@ -698,7 +698,7 @@ export function SaleScreen({ categories, products, priceLists = [], market, onPa
                   {activePrice !== p.price && <span className="tabular text-[10px] leading-4 text-muted">Ürün fiyatı {TL(p.price)}{p.kind === "tartili" ? "/kg" : ""}</span>}
                 </span>
                 {n !== undefined && <span className="sr-only">Sepette {p.kind === "tartili" ? kg(n) : `${n / 1000} adet`}</span>}
-                {n !== undefined && <span aria-hidden className="tabular absolute right-2.5 top-3 grid min-w-7 place-items-center rounded-full bg-brand-action px-1.5 py-0.5 text-xs font-bold text-white shadow-rest">{p.kind === "tartili" ? <Scale className="size-3.5" /> : n / 1000}</span>}
+                {n !== undefined && <span aria-hidden className="tabular absolute right-2.5 top-3 grid min-w-7 place-items-center rounded-full bg-brand-action px-1.5 py-0.5 text-xs font-semibold text-white shadow-rest">{p.kind === "tartili" ? <Scale className="size-3.5" /> : n / 1000}</span>}
               </button>
             );
           })}
@@ -757,8 +757,8 @@ export function SaleScreen({ categories, products, priceLists = [], market, onPa
         <div className="sticky bottom-0 shrink-0 border-t border-line bg-surface p-4 shadow-[0_-10px_22px_-18px_rgb(40_24_8/0.55)]">
           {t.vat.map((v) => <div key={v.rate} className="tabular flex justify-between text-xs text-muted"><span>KDV %{v.rate}</span><span>{TL(v.vat)}</span></div>)}
           <div ref={cartTotal} tabIndex={-1} role="group" aria-label="Sepet toplamı" data-testid="cart-total" className="tabular mt-1.5 flex items-baseline justify-between rounded-sm outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted">Toplam</span>
-            <span className="font-display text-4xl font-extrabold tracking-tight">{TL(t.total)}</span>
+            <span className="text-xs font-semibold text-muted">Toplam</span>
+            <span className="font-display text-4xl font-semibold tracking-tight">{TL(t.total)}</span>
           </div>
           {last && (
             <div className="mt-3 rounded-xl border border-ok/30 bg-ok-soft p-3 text-sm text-ok">
@@ -791,7 +791,7 @@ export function SaleScreen({ categories, products, priceLists = [], market, onPa
           )}
           <div className="mt-3 grid min-w-0 grid-cols-[minmax(0,auto)_minmax(0,1fr)] gap-2">
             <Button variant="secondary" size="xl" onClick={clear} disabled={!cart.length} className="min-w-0 !text-base !font-medium"><Trash2 aria-hidden className="size-5" />Temizle</Button>
-            <Button size="xl" onClick={() => setPaying(true)} disabled={!cart.length} className="min-w-0 text-xl">Öde{cart.length > 0 && <span aria-hidden className="tabular ml-1 hidden font-bold opacity-90 sm:inline">· {TL(t.total)}</span>}<ArrowRight aria-hidden className="size-6" /></Button>
+            <Button size="xl" onClick={() => setPaying(true)} disabled={!cart.length} className="min-w-0 text-xl">Öde{cart.length > 0 && <span aria-hidden className="tabular ml-1 hidden font-semibold opacity-90 sm:inline">· {TL(t.total)}</span>}<ArrowRight aria-hidden className="size-6" /></Button>
           </div>
         </div>
       </aside>

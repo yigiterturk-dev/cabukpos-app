@@ -73,7 +73,7 @@ export default function Home() {
   return (
     <div className="bg-surface">
       <SkipToContent />
-      <header className="sticky top-0 z-10 border-b border-line bg-surface/90 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b border-line bg-surface">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-3 sm:gap-6 sm:px-4">
           <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60"><LogoMark size="sm" />ÇabukPOS</Link>
           <nav aria-label="Ana" className="hidden gap-5 text-sm text-ink-2 md:flex">

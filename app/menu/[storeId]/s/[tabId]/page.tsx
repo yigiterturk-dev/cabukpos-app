@@ -42,12 +42,12 @@ export default async function Siparis({ params }: { params: Promise<{ storeId: s
     <main className="mx-auto w-full max-w-xl px-4 py-8">
       <SkipToContent />
       <header className="mb-6">
-        <p className="break-words text-xs font-semibold uppercase tracking-[0.12em] text-brand" title={menu.tenant}>{menu.tenant}</p>
-        <h1 id="main-content" tabIndex={-1} className="break-words rounded-sm font-display text-2xl font-bold text-ink outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60" title={menu.store}>{menu.store}</h1>
+        <p className="break-words text-xs font-semibold text-brand" title={menu.tenant}>{menu.tenant}</p>
+        <h1 id="main-content" tabIndex={-1} className="break-words rounded-sm font-display text-2xl font-semibold text-ink outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60" title={menu.store}>{menu.store}</h1>
       </header>
       <section aria-label="Durum" className="mb-6 rounded-[18px] border border-line bg-surface p-5 text-center shadow-card">
         <div aria-hidden="true" className={`mx-auto mb-3 grid size-14 place-items-center rounded-full text-2xl ${st.step === "iptal" ? "bg-bad-soft" : st.step === "tamam" ? "bg-ok-soft" : "bg-brand-soft"}`}>
-          {st.step === "iptal" ? "✕" : st.step === "tamam" ? "✓" : st.step === "yolda" ? "🛎️" : "⏳"}
+          {st.step === "iptal" ? "✕" : st.step === "tamam" ? "✓" : st.step === "yolda" ? "→" : "…"}
         </div>
         <p className="break-words text-lg font-semibold text-ink" data-testid="siparis-durum" role="status" aria-live="polite" aria-atomic="true">{st.label}</p>
         {st.etaAt && !st.closed && <p className="mt-1 text-sm text-muted">Tahmini bitiş: ~{st.etaAt.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })}</p>}

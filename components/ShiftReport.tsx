@@ -44,12 +44,12 @@ export function ShiftReport({ data, deviceName, showSales = false }: { data: Shi
       <section aria-label="Ödeme türüne göre tahsilat" className="grid grid-cols-2 gap-3">
         {shownMethods(s.byMethod).map((m) => <div key={m.value} className="rounded-xl border border-line bg-surface p-4">
           <h2 className="text-sm font-medium text-ink-2">{m.value === "nakit" ? "Nakit tahsilat" : m.value === "kart" ? "Kart tahsilat" : m.label}</h2>
-          <p className="mt-1 break-words text-xl font-bold tabular-nums">{TL(s.byMethod[m.value])}</p>
+          <p className="mt-1 break-words text-xl font-semibold tabular-nums">{TL(s.byMethod[m.value])}</p>
           {m.value === "nakit" && <p className="mt-1 text-xs text-muted">Para üstü ve iadeler düşülmüş</p>}
         </div>)}
       </section>
       <section>
-        <h2 className="mb-1 font-display text-base font-bold tracking-tight">Satışlar</h2>
+        <h2 className="mb-1 font-display text-base font-semibold tracking-tight">Satışlar</h2>
         <div className="divide-y divide-line border-y border-line">
           <Row label="Satış sayısı" value={`${s.saleCount} satış`} />
           {data.fiscalErrors ? <Row label="Kesilemeyen e-Arşiv" value={`${data.fiscalErrors} belge`} tone="bad" /> : null}
@@ -62,7 +62,7 @@ export function ShiftReport({ data, deviceName, showSales = false }: { data: Shi
       </section>
       {s.vat.length > 0 && (
         <section>
-          <h2 className="mb-1 font-display text-base font-bold tracking-tight">KDV</h2>
+          <h2 className="mb-1 font-display text-base font-semibold tracking-tight">KDV</h2>
           <HorizontalScrollRegion label="KDV dağılımı tablosu, yatay kaydırılabilir">
           <table aria-label="KDV dağılımı" className="w-full border-y border-line">
             <thead className="text-left text-xs text-muted"><tr><th scope="col" className="py-1.5 font-medium">Oran</th><th scope="col" className="text-right font-medium">Matrah</th><th scope="col" className="text-right font-medium">KDV</th><th scope="col" className="text-right font-medium">Toplam</th></tr></thead>
@@ -74,7 +74,7 @@ export function ShiftReport({ data, deviceName, showSales = false }: { data: Shi
         </section>
       )}
       <section>
-        <h2 className="mb-1 font-display text-base font-bold tracking-tight">Kasa</h2>
+        <h2 className="mb-1 font-display text-base font-semibold tracking-tight">Kasa</h2>
         <div className="divide-y divide-line border-y border-line">
           <Row label="Açılış nakdi" value={TL(shift.openingCash)} />
           {s.dropped > 0 && <Row label="Güvenli kasaya aktarılan" value={`-${TL(s.dropped)}`} />}
@@ -85,7 +85,7 @@ export function ShiftReport({ data, deviceName, showSales = false }: { data: Shi
       </section>
       {showSales && data.sales.length > 0 && (
         <section>
-          <h2 className="mb-1 font-display text-base font-bold tracking-tight">Fişler</h2>
+          <h2 className="mb-1 font-display text-base font-semibold tracking-tight">Fişler</h2>
           <div className="divide-y divide-line border-y border-line">
             {data.sales.map((x) => <Row key={x.id} label={`${x.receiptNo} · ${tm(x.createdAt)}`} value={TL(x.total)} />)}
           </div>

@@ -31,7 +31,7 @@ export default function Fiyatlandirma() {
   return (
     <div className="bg-surface">
       <SkipToContent />
-      <header className="sticky top-0 z-10 border-b border-line bg-surface/90 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b border-line bg-surface">
         <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
           <Link href="/" className="inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight"><LogoMark size="sm" />ÇabukPOS</Link>
           <div className="ml-auto flex items-center gap-2 text-sm">

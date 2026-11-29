@@ -57,7 +57,7 @@ export function ProductPicker({ brandId, products, selected }: { brandId: string
       <fieldset disabled={pending} aria-busy={pending} className="space-y-3">
       {[...byCat.entries()].map(([cat, items]) => (
         <div key={cat}>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">{cat}</p>
+          <p className="mb-1 text-xs font-semibold text-muted">{cat}</p>
           <div className="flex flex-wrap gap-x-5 gap-y-1.5">
             {items.map((p) => (
               <label key={p.id} className="flex min-h-11 items-center gap-2 text-sm">

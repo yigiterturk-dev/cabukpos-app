@@ -28,8 +28,8 @@ function BigAction({ step, title, hint, icon, onClick }: { step: string; title: 
     <button type="button" onClick={onClick} className="press flex min-h-28 w-full items-center gap-4 rounded-2xl border border-line bg-surface p-5 text-left shadow-rest outline-none hover:border-brand hover:shadow-raised focus-visible:ring-4 focus-visible:ring-brand-ring/60">
       <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">{icon}</span>
       <span className="min-w-0 flex-1">
-        <span className="block text-xs font-semibold uppercase tracking-wide text-muted">{step}</span>
-        <span className="mt-0.5 block font-display text-xl font-bold tracking-tight">{title}</span>
+        <span className="block text-xs font-semibold text-muted">{step}</span>
+        <span className="mt-0.5 block font-display text-xl font-semibold tracking-tight">{title}</span>
         <span className="mt-1 block text-sm text-muted">{hint}</span>
       </span>
       <span aria-hidden className="text-2xl text-muted">›</span>
@@ -57,7 +57,7 @@ export function KolayScreen({ cashierName, shiftOpen, openCount, readyCount, wai
     <main id="kasa-content" tabIndex={-1} className="mx-auto w-full max-w-2xl px-4 py-6 outline-none">
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight">Merhaba, {cashierName}</h1>
+          <h1 className="font-display text-2xl font-semibold tracking-tight">Merhaba, {cashierName}</h1>
           <p className="mt-1 text-sm text-muted">Tek ekran. Sadece şu üç işi yap.</p>
         </div>
         <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${shiftOpen ? "bg-ok-soft text-ok" : "bg-warn-soft text-warn"}`}>
@@ -74,13 +74,13 @@ export function KolayScreen({ cashierName, shiftOpen, openCount, readyCount, wai
       </div>
 
       <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-        <Card className="p-3"><div className="font-display text-2xl font-bold tabular">{openCount}</div><div className="text-xs text-muted">Açık iş</div></Card>
-        <Card className="p-3"><div className="font-display text-2xl font-bold tabular">{readyCount}</div><div className="text-xs text-muted">Hazır bekleyen</div></Card>
-        <Card className="p-3"><div className="font-display text-2xl font-bold tabular">{waitingCount}</div><div className="text-xs text-muted">Onay bekleyen</div></Card>
+        <Card className="p-3"><div className="font-display text-2xl font-semibold tabular">{openCount}</div><div className="text-xs text-muted">Açık iş</div></Card>
+        <Card className="p-3"><div className="font-display text-2xl font-semibold tabular">{readyCount}</div><div className="text-xs text-muted">Hazır bekleyen</div></Card>
+        <Card className="p-3"><div className="font-display text-2xl font-semibold tabular">{waitingCount}</div><div className="text-xs text-muted">Onay bekleyen</div></Card>
       </div>
 
       <section className="mt-6">
-        <h2 className="flex items-center gap-2 font-display text-base font-bold tracking-tight">
+        <h2 className="flex items-center gap-2 font-display text-base font-semibold tracking-tight">
           <ShieldCheck aria-hidden className="size-4 text-muted" />
           Yönetici işlemleri
           {locked && <span className="rounded-full bg-warn-soft px-2 py-0.5 text-xs font-medium text-warn">PIN ile açılır</span>}

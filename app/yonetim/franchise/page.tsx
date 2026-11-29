@@ -117,7 +117,7 @@ export default async function Franchise({ searchParams }: { searchParams: Promis
   return (
     <>
       <div className="mb-4 hidden print:block">
-        <h1 className="text-xl font-bold">{a.tenantName} — Bayilik</h1>
+        <h1 className="text-xl font-semibold">{a.tenantName} — Bayilik</h1>
         <p className="text-sm">{day(range.bas)} – {day(range.bit)} · {dayCount(range)} gün</p>
       </div>
       <PageHeader

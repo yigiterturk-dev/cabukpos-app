@@ -145,7 +145,7 @@ export function NewDelivery({ meta, staffId, add, onCreated, onBack, autoFocusPh
   return (
     <div {...mainProps} className="mx-auto w-full max-w-2xl px-4 py-6 outline-none">
       <button type="button" disabled={busy !== null} onClick={onBack} className="press inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] px-3 text-sm font-medium text-ink-2 outline-none hover:bg-surface-3 focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:cursor-wait disabled:opacity-50 -ml-3 mb-4">← Paket</button>
-      <h1 className="mb-5 font-display text-2xl font-bold tracking-tight">Yeni paket sipariş</h1>
+      <h1 className="mb-5 font-display text-2xl font-semibold tracking-tight">Yeni paket sipariş</h1>
       <form noValidate onSubmit={lookup} aria-busy={busy === "lookup"} className="flex flex-wrap items-end gap-2">
         <div className="min-w-[12rem] flex-1"><Field label="Telefon" hint="Zorunlu · Türkiye numarası, ör. 0532 123 45 67"><Input ref={phoneRef} id="delivery-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" autoFocus={autoFocusPhone} disabled={busy !== null} value={phoneInput} onChange={(e) => { setPhoneInput(e.target.value); setFound(null); clearError(); }} aria-invalid={errorField === "phone" || undefined} aria-describedby={errorField === "phone" ? "delivery-error" : undefined} placeholder="0532 123 45 67" maxLength={24} required className="text-lg" /></Field></div>
         <Button type="submit" disabled={busy !== null} variant={found ? "ghost" : "primary"} className="min-h-12 shrink-0">{busy === "lookup" ? "Aranıyor…" : "Müşteriyi bul"}</Button>

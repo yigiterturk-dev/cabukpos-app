@@ -41,14 +41,14 @@ export default async function Menu({ params, searchParams }: { params: Promise<{
     <main className="mx-auto w-full max-w-xl px-4 pt-8" style={{ paddingBottom: "var(--kiosk-cart-space, 6rem)" }}>
       <SkipToContent />
       <header className="mb-6">
-        <p className="break-words text-xs font-semibold uppercase tracking-[0.12em] text-brand" title={menu.tenant}>{menu.tenant}</p>
-        <h1 id="main-content" tabIndex={-1} className="break-words rounded-sm font-display text-2xl font-bold text-ink outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60" title={menu.brand ? `${menu.brand} · ${menu.store}` : menu.store}>{menu.brand ? `${menu.brand} · ${menu.store}` : menu.store}</h1>
+        <p className="break-words text-xs font-semibold text-brand" title={menu.tenant}>{menu.tenant}</p>
+        <h1 id="main-content" tabIndex={-1} className="break-words rounded-sm font-display text-2xl font-semibold text-ink outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60" title={menu.brand ? `${menu.brand} · ${menu.store}` : menu.store}>{menu.brand ? `${menu.brand} · ${menu.store}` : menu.store}</h1>
         <p className="mt-1 break-words text-sm text-muted">{conn ? "Seç, sepeti onayla — siparişin mutfağa düşsün." : "Menü. Sipariş için kasa ya da garson yardımcı olur."}</p>
         {conn && <a href="#kiosk-cart" className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-line bg-surface px-3 text-sm font-semibold text-brand outline-none hover:bg-brand-soft focus-visible:ring-4 focus-visible:ring-brand-ring/60">Sepete git</a>}
       </header>
       {groups.map((g) => (
         <section key={g.name} className="mb-7">
-          <h2 className="mb-2 border-b border-line pb-1 text-sm font-semibold uppercase tracking-wide text-muted">{g.name}</h2>
+          <h2 className="mb-2 border-b border-line pb-1 text-sm font-semibold text-muted">{g.name}</h2>
           <ul className="divide-y divide-line">
             {g.items.map((p) => (
               <li key={p.id} className="flex items-center gap-3 py-2.5">

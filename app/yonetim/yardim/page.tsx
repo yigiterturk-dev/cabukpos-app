@@ -31,7 +31,7 @@ export default function Yardim() {
         <ol className="grid gap-px bg-brand-ring/60 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(([title, text, href], index) => (
             <li key={title} className="bg-surface p-5">
-              <div className="mb-3 flex items-center gap-2 text-brand"><span className="grid size-7 place-items-center rounded-full bg-brand-soft text-sm font-bold">{index + 1}</span><CircleCheck aria-hidden className="size-4" /></div>
+              <div className="mb-3 flex items-center gap-2 text-brand"><span className="grid size-7 place-items-center rounded-full bg-brand-soft text-sm font-semibold">{index + 1}</span><CircleCheck aria-hidden className="size-4" /></div>
               <h3 className="font-semibold">{title}</h3>
               <p className="mt-1.5 min-h-12 text-sm leading-5 text-muted">{text}</p>
               <Link href={href} aria-label={`Aç: ${title}`} className="mt-3 inline-flex min-h-11 items-center gap-1 rounded px-1 text-sm font-medium text-brand outline-none hover:underline focus-visible:ring-4 focus-visible:ring-brand-ring/60">Aç<ArrowRight aria-hidden className="size-3.5" /></Link>

@@ -119,7 +119,7 @@ export function RefundScreen({ meta, cashier, online, onMeta, onDone, onBack, au
   if (approving) {
     return (
       <div {...mainProps} className="mx-auto w-full max-w-sm px-4 py-8 text-center outline-none">
-        <h1 className="font-display text-2xl font-bold tracking-tight">Müdür onayı</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight">Müdür onayı</h1>
         <p className="mb-6 text-sm text-muted">{TL(total)} iade · müdür PIN&apos;i girsin</p>
         <PinPad meta={meta} onMeta={onMeta} only={(s) => staffCan(s,"refund")} onOk={(m, token) => record(m.id, token)} autoFocusFirst />
       <Button variant="ghost" type="button" disabled={busy} onClick={() => {
@@ -133,7 +133,7 @@ export function RefundScreen({ meta, cashier, online, onMeta, onDone, onBack, au
   return (
     <div {...mainProps} className="mx-auto w-full max-w-2xl px-4 py-6 outline-none">
       <button type="button" disabled={busy} onClick={onBack} className="press inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] px-3 text-sm font-medium text-ink-2 outline-none hover:bg-surface-3 focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:cursor-wait disabled:opacity-50 -ml-3 mb-4">← Kasa</button>
-      <h1 className="mb-4 font-display text-2xl font-bold tracking-tight">İade</h1>
+      <h1 className="mb-4 font-display text-2xl font-semibold tracking-tight">İade</h1>
       <form onSubmit={(e) => { e.preventDefault(); void find(); }} className="flex flex-wrap gap-2">
         <label htmlFor="refund-receipt" className="basis-full text-sm font-medium text-ink-2">Fiş numarası</label>
         <input id="refund-receipt" ref={lookupRef} value={no} onChange={(e) => { setNo(e.target.value); setSale(null); setQty({}); setError(null); setRefundNotice(""); }} disabled={busy} autoFocus={autoFocusLookup} required maxLength={15} placeholder="Ör. K1-000042" aria-invalid={!sale && !!error || undefined} aria-describedby={!sale && error ? "refund-lookup-error" : undefined} className={`min-h-12 min-w-0 flex-1 rounded-xl border bg-surface px-4 py-3 uppercase outline-none transition-[border-color,box-shadow] focus:ring-4 disabled:opacity-60 ${!sale && !!error ? "border-bad focus:border-bad focus:ring-bad/40" : "border-line focus:border-brand focus:ring-brand-ring/50"}`} />
@@ -209,7 +209,7 @@ export function RefundScreen({ meta, cashier, online, onMeta, onDone, onBack, au
           </fieldset>
           {refundDiscount > 0 && <p className="mt-2 text-right text-sm text-muted">İndirim payı −{TL(refundDiscount)} · Brüt {TL(goods)}</p>}
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand/25 bg-brand-soft/30 px-4 py-3">
-            <div><span className="block text-xs font-medium uppercase tracking-wide text-muted">İade tutarı</span><span data-testid="refund-total" aria-live="polite" aria-atomic="true" className="tabular font-display text-3xl font-extrabold tracking-tight">{TL(total)}</span><span className="mt-0.5 block text-xs text-muted">Yöntem: {SELECTABLE_METHODS.find((m) => m.value === method)?.label}</span></div>
+            <div><span className="block text-xs font-medium text-muted">İade tutarı</span><span data-testid="refund-total" aria-live="polite" aria-atomic="true" className="tabular font-display text-3xl font-semibold tracking-tight">{TL(total)}</span><span className="mt-0.5 block text-xs text-muted">Yöntem: {SELECTABLE_METHODS.find((m) => m.value === method)?.label}</span></div>
             <Button id={refundActionId} disabled={!picked.length || invalidWeighedDraft || busy} aria-busy={busy || undefined} onClick={() => (canRefund ? void record(cashier.id) : setApproving(true))} className="min-h-12">{busy ? "İade kaydediliyor…" : <>İadeyi onayla{picked.length > 0 && <span className="tabular">· {TL(total)}</span>}</>}</Button>
           </div>
           {!picked.length && <p className="mt-2 text-right text-xs text-muted">İade için en az bir kalem seçin.</p>}

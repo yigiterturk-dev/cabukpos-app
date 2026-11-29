@@ -38,7 +38,7 @@ export default function DemoHub() {
       </nav>
       <div className="mb-8 text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-ink-2"><Sparkles aria-hidden className="size-3.5 text-brand" />Kayıt yok · kurulum yok</span>
-        <h1 id="main-content" tabIndex={-1} className="mt-4 rounded-sm font-display text-4xl font-extrabold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">ÇabukPOS&apos;u canlı dene</h1>
+        <h1 id="main-content" tabIndex={-1} className="mt-4 rounded-sm font-display text-4xl font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">ÇabukPOS&apos;u canlı dene</h1>
         <p className="mx-auto mt-2 max-w-lg text-muted">Örnek menüyle sipariş akışını dene veya demo satış ve stok verilerine soru sor. Yazabilir ya da tarayıcın destekliyorsa mikrofonu kullanabilirsin.</p>
       </div>
 
@@ -51,7 +51,7 @@ export default function DemoHub() {
                 <span aria-hidden className="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand [&>svg]:size-6"><Icon /></span>
                 <span className="rounded-full bg-surface-3 px-2.5 py-0.5 text-xs font-medium text-ink-2">{d.tag}</span>
               </div>
-              <h2 className="mt-4 font-display text-lg font-bold tracking-tight">{d.title}</h2>
+              <h2 className="mt-4 font-display text-lg font-semibold tracking-tight">{d.title}</h2>
               <p className="mt-1 flex-1 text-sm text-muted">{d.desc}</p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">Deneyin<ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
             </Link>

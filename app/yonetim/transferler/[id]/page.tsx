@@ -34,8 +34,8 @@ export default async function TransferDetail({ params }: { params: Promise<{ id:
       <p className="mb-3 font-semibold">Durum: {SHIPMENT_LABELS[doc.status ?? "teslim"] ?? doc.status}{doc.receivedAt ? ` · ${transferDate(doc.receivedAt)}` : ""}</p>
       <ShipmentActions id={doc.id} status={doc.status ?? "teslim"} canSend={canUseStore(actor, doc.fromStoreId)} canReceive={canUseStore(actor, doc.toStoreId)} />
       <dl className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 print:grid-cols-2">
-        <div className="min-w-0"><dt className="text-xs uppercase tracking-wide text-muted">Kaynak</dt><dd className="mt-1 break-words font-medium">{doc.fromName}</dd></div>
-        <div className="min-w-0"><dt className="text-xs uppercase tracking-wide text-muted">Hedef</dt><dd className="mt-1 break-words font-medium">{doc.toName}</dd></div>
+        <div className="min-w-0"><dt className="text-xs text-muted">Kaynak</dt><dd className="mt-1 break-words font-medium">{doc.fromName}</dd></div>
+        <div className="min-w-0"><dt className="text-xs text-muted">Hedef</dt><dd className="mt-1 break-words font-medium">{doc.toName}</dd></div>
       </dl>
       <table className="w-full table-fixed text-sm">
         <caption className="sr-only">Transfer edilen ürünler</caption>

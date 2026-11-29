@@ -88,7 +88,7 @@ export default function KonusarakYonetPage() {
       <SkipToContent />
       <header className="mb-4">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand"><Sparkles aria-hidden className="size-3.5" />Konuşarak Yönet (demo)</span>
-        <h1 id="main-content" tabIndex={-1} className="mt-2 rounded-sm font-display text-2xl font-bold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Demo verilerine konuşarak soru sor</h1>
+        <h1 id="main-content" tabIndex={-1} className="mt-2 rounded-sm font-display text-2xl font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Demo verilerine konuşarak soru sor</h1>
         <p className="mt-1 text-sm text-muted">Demo ciro, satış ve stok verileriyle soru sor. Yazabilir veya mikrofona konuşabilirsin.</p>
       </header>
 
@@ -131,7 +131,7 @@ export default function KonusarakYonetPage() {
           <Mic aria-hidden className="size-5" />
         </button>
         <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="ör. dün en çok ne sattım" aria-label="Soru" className="h-12 min-w-0 flex-1 rounded-xl border border-line bg-surface px-4 outline-none transition-[border-color,box-shadow] focus:border-brand focus:ring-4 focus:ring-brand-ring/50" />
-        <button type="submit" aria-label="Gönder" title="Gönder" disabled={!input.trim()} className="press grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-to-b from-brand-action to-brand-action-hover text-white shadow-rest ring-1 ring-inset ring-white/15 outline-none hover:shadow-glow focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:opacity-40"><Send aria-hidden className="size-5" /></button>
+        <button type="submit" aria-label="Gönder" title="Gönder" disabled={!input.trim()} className="press grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-to-b from-brand-action to-brand-action-hover text-white shadow-rest ring-1 ring-inset ring-white/15 outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:opacity-40"><Send aria-hidden className="size-5" /></button>
       </form>
       <p role="status" aria-live="polite" className="mt-1 min-h-5 text-center text-xs text-muted">{voiceNotice}</p>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs text-muted">

@@ -18,11 +18,11 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <aside className="relative hidden overflow-hidden bg-espresso text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
         <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 size-96 rounded-full bg-brand-action/30 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-24 size-96 rounded-full bg-brand-action/15 blur-3xl" />
-        <Link href="/" className="relative inline-flex items-center gap-2.5 rounded px-1 outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 font-display text-lg font-bold tracking-tight">
+        <Link href="/" className="relative inline-flex items-center gap-2.5 rounded px-1 outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 font-display text-lg font-semibold tracking-tight">
           <LogoMark />ÇabukPOS
         </Link>
         <div className="relative max-w-md">
-          <p className="font-display text-4xl font-bold leading-[1.1] tracking-[-0.02em]">İnternet gitse de <span className="bg-gradient-to-r from-brand-action to-brand-action-hover bg-clip-text text-transparent">kasa durmaz.</span></p>
+          <p className="font-display text-4xl font-semibold leading-[1.1] tracking-[-0.02em]">İnternet gitse de <span className="text-brand-action">kasa durmaz.</span></p>
           <ul className="mt-10 space-y-6">
             {POINTS.map(({ icon: I, title, text }) => (
               <li key={title} className="flex gap-4">

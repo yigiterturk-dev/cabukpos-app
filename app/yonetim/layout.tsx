@@ -27,7 +27,7 @@ export default async function YonetimLayout({ children }: { children: React.Reac
     <Link href="/yonetim" className="flex min-w-0 flex-1 items-center gap-2.5 px-1">
       <LogoMark size="sm" />
       <span className="min-w-0">
-        <span className={`block font-display text-sm font-bold leading-tight tracking-tight ${dark ? "text-cream" : "text-ink"}`}>ÇabukPOS</span>
+        <span className={`block font-display text-sm font-semibold leading-tight tracking-tight ${dark ? "text-cream" : "text-ink"}`}>ÇabukPOS</span>
         <span className={`block truncate text-xs ${dark ? "text-cream-muted" : "text-muted"}`} title={`${a.tenantName} · ${a.vertical === "restoran" ? "Restoran" : "Market"}`}>{a.tenantName} · {a.vertical === "restoran" ? "Restoran" : "Market"}</span>
       </span>
     </Link>
@@ -61,7 +61,6 @@ export default async function YonetimLayout({ children }: { children: React.Reac
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-3 focus:font-semibold focus:text-ink focus:shadow-pop focus-visible:ring-4 focus-visible:ring-brand-ring/60">İçeriğe geç</a>
       <PanelOffline />
       <aside className="relative hidden overflow-hidden bg-espresso print:hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:p-4 lg:shadow-[inset_-1px_0_0_rgb(255_255_255/0.06)]">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-24 h-48 bg-[radial-gradient(60%_100%_at_50%_0%,rgb(224_90_16/0.16),transparent)]" />
         <div className="relative mb-4 border-b border-white/10 pb-4">{brand(true)}<div className="mt-3 px-1">{storeLink(true)}</div></div>
         <div className="relative min-h-0 flex-1 overflow-y-auto"><Nav vertical={a.vertical} storeCount={storeCount} allStores={!a.storeId} openTabs={openTabs} /></div>
         <div className="relative pt-4">{footer}</div>

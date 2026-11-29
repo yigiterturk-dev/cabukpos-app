@@ -109,9 +109,9 @@ export function KitchenScreen({ meta, tabs, now, add, loaded = true }: { meta: M
       <button key={t.id} type="button" disabled={cancelled || t.status === "hazir" || busy.has(t.id)} aria-busy={busy.has(t.id) || undefined} onClick={onTicketClick} data-tab-id={tab.id} data-ticket={t.id} data-status={t.status}
         className={`press flex min-w-0 flex-col overflow-hidden rounded-2xl border-2 bg-surface text-left shadow-card outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:pointer-events-none ${busy.has(t.id) ? "cursor-wait opacity-70" : ""} ${t.status === "hazir" ? "border-ok" : t.status === "hazirlaniyor" ? "border-warn" : mins >= 15 ? "border-bad" : "border-line"}`}>
         <span className={`flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 px-3.5 py-2.5 ${t.status === "hazir" ? "bg-ok-soft" : t.status === "hazirlaniyor" ? "bg-warn-soft" : mins >= 15 ? "bg-bad-soft" : "bg-surface-2"}`}>
-          <span className={`basis-full break-words font-display font-extrabold tracking-tight ${compact ? textSize === "buyuk" ? "text-xl" : "text-lg" : textSize === "buyuk" ? "text-3xl" : "text-2xl"}`}>{tabLabel(tab, tables, PLATFORM_NAMES)}</span>
+          <span className={`basis-full break-words font-display font-semibold tracking-tight ${compact ? textSize === "buyuk" ? "text-xl" : "text-lg" : textSize === "buyuk" ? "text-3xl" : "text-2xl"}`}>{tabLabel(tab, tables, PLATFORM_NAMES)}</span>
           <span className="min-w-0 flex-1 break-words text-sm text-muted">{stations.find((s) => s.id === t.stationId)?.name ?? ""}</span>
-          <span className={`tabular ml-auto shrink-0 text-sm ${mins >= 15 && t.status !== "hazir" ? "font-bold text-bad" : "text-muted"}`}>{mins} dk</span>
+          <span className={`tabular ml-auto shrink-0 text-sm ${mins >= 15 && t.status !== "hazir" ? "font-semibold text-bad" : "text-muted"}`}>{mins} dk</span>
         </span>
         <span className="flex flex-1 flex-col space-y-1.5 px-3.5 py-3">
           {t.lineIds.map((id) => {
@@ -119,7 +119,7 @@ export function KitchenScreen({ meta, tabs, now, add, loaded = true }: { meta: M
             if (!l) return null;
             return (
               <span key={id} className={`block ${l.voided || cancelled ? "text-bad line-through" : ""}`}>
-                <span className={`break-words font-semibold ${compact ? textSize === "buyuk" ? "text-lg" : "text-base" : textSize === "buyuk" ? "text-xl" : "text-lg"}`} title={`${qtyText(l.qtyMilli)} × ${l.name}`}>{qtyText(l.qtyMilli)} × {l.name}</span>{(l.voided || cancelled) && <span className="ml-2 text-sm font-bold no-underline">İPTAL</span>}
+                <span className={`break-words font-semibold ${compact ? textSize === "buyuk" ? "text-lg" : "text-base" : textSize === "buyuk" ? "text-xl" : "text-lg"}`} title={`${qtyText(l.qtyMilli)} × ${l.name}`}>{qtyText(l.qtyMilli)} × {l.name}</span>{(l.voided || cancelled) && <span className="ml-2 text-sm font-semibold no-underline">İPTAL</span>}
                 {l.options.length > 0 && <span className="block break-words text-sm" title={optionsText(l.options)}>+ {optionsText(l.options)}</span>}
                 {l.note && <span className="block break-words text-sm font-medium text-warn" title={l.note}>! {l.note}</span>}
               </span>
@@ -143,7 +143,7 @@ export function KitchenScreen({ meta, tabs, now, add, loaded = true }: { meta: M
       <p ref={announcementRef} className="sr-only" role="status" aria-live="polite" aria-atomic="true" />
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 id="kitchen-heading" tabIndex={-1} className="rounded-sm font-display text-xl font-bold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Mutfak</h1>
+          <h1 id="kitchen-heading" tabIndex={-1} className="rounded-sm font-display text-xl font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Mutfak</h1>
           <div role={loaded ? undefined : "status"} aria-live={loaded ? undefined : "polite"} className="mt-0.5 flex flex-wrap items-center gap-2 text-sm text-muted">{loaded ? <><span>{preparing.length} bekleyen · {ready.length} hazır</span>{late > 0 && <span className="rounded-full bg-bad-soft px-2 py-0.5 text-xs font-medium text-bad">{late} geciken</span>}{cancelledCount > 0 && <span className="text-xs text-bad">{cancelledCount} son iptal</span>}</> : "Siparişler yükleniyor…"}</div>
         </div>
         {filter.length > 0 && <span className="max-w-full break-words text-right text-xs text-muted">İstasyon filtresi: {filter.map((id) => stations.find((station) => station.id === id)?.name ?? "İstasyon bulunamadı").join(", ")}</span>}

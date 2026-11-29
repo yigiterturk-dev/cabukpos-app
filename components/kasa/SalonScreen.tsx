@@ -144,7 +144,7 @@ export function SalonScreen({ areas, tables, tabs, tabsLoaded = true, now, onOpe
       )}
       <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 ref={salonHeadingRef} tabIndex={-1} className="font-display text-xl font-bold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Salon</h1>
+          <h1 ref={salonHeadingRef} tabIndex={-1} className="font-display text-xl font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Salon</h1>
           {areas.length > 0 && <p role={tabsLoaded ? undefined : "status"} aria-live={tabsLoaded ? undefined : "polite"} className="mt-0.5 text-sm text-muted">{tabsLoaded ? `${occupiedTables} dolu · ${visibleTables.length - occupiedTables} boş masa` : "Adisyonlar yükleniyor…"}</p>}
         </div>
         {tabsLoaded && areas.length > 0 && <span className="text-xs text-muted">Bir masaya dokunarak adisyonu açın</span>}
@@ -178,9 +178,9 @@ export function SalonScreen({ areas, tables, tabs, tabsLoaded = true, now, onOpe
               className={`press relative flex min-w-0 min-h-32 flex-col overflow-hidden rounded-2xl border-2 p-3.5 pt-4 text-left shadow-rest outline-none transition-[transform,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:shadow-raised focus-visible:ring-4 focus-visible:ring-brand-ring/60 ${TONE[st]}`}>
               <span aria-hidden className={`absolute inset-x-0 top-0 h-1.5 ${BAR[st]}`} />
               <MasaGlyph className={`absolute right-3 top-3.5 ${GLYPH[st]}`} size={30} />
-              <span className="min-w-0 break-words pr-9 font-display text-lg font-bold leading-tight tracking-tight">{t.name}</span>
+              <span className="min-w-0 break-words pr-9 font-display text-lg font-semibold leading-tight tracking-tight">{t.name}</span>
               {open.length === 0 && <span className="mt-auto text-xs font-medium text-muted">Boş</span>}
-              {open.length > 0 && <span className="tabular mt-auto font-display text-xl font-extrabold tracking-tight">{TL(total)}</span>}
+              {open.length > 0 && <span className="tabular mt-auto font-display text-xl font-semibold tracking-tight">{TL(total)}</span>}
               {open.length > 0 && <span className="text-xs text-muted">{since} dk{open.length > 1 ? ` · ${open.length} adisyon` : ""}</span>}
               <span className="mt-1 flex flex-wrap gap-1 text-[11px] font-medium">
                 {st !== "bos" && <span className={`rounded px-1.5 py-0.5 ${CHIP[st]}`}>{LABEL[st]}</span>}

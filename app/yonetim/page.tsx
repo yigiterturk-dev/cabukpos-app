@@ -26,10 +26,10 @@ function Stat({ label, value, now, before, testId }: { label: string; value: str
   return (
     <Card className="relative overflow-hidden p-5">
       <div className="flex items-center justify-between gap-2">
-        <div className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">{label}</div>
+        <div className="text-xs font-semibold text-muted">{label}</div>
         <span className="rounded-full bg-surface-3 px-2 py-1 text-[11px] font-medium text-muted">Bugün</span>
       </div>
-      <div className="mt-2 font-display text-[32px] font-bold leading-none tracking-[-0.02em] tabular" data-testid={testId}>{value}</div>
+      <div className="mt-2 font-display text-[32px] font-semibold leading-none tracking-[-0.02em] tabular" data-testid={testId}>{value}</div>
       <div className={`mt-2 inline-flex items-center gap-1 text-xs tabular ${p === null ? "text-muted" : p < 0 ? "text-bad" : p > 0 ? "text-ok" : "text-muted"}`}>
         <Trend aria-hidden className="size-3.5" />
         {p === null ? "dün karşılaştırması yok" : `${p >= 0 ? "+" : ""}${p.toFixed(1)}% düne göre`}
@@ -168,7 +168,7 @@ export default async function Bugun() {
         {restoran && (
           <Card className="relative overflow-hidden border-brand-ring bg-brand-soft/30 p-5">
             <div className="absolute inset-x-0 top-0 h-1 bg-brand-action" />
-            <div className="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Açık adisyon</div>
+            <div className="text-xs font-semibold text-brand">Açık adisyon</div>
             <div className="mt-2 text-[30px] font-semibold leading-none tracking-tight tabular" data-testid="today-open">{open.length}</div>
             <div className="mt-2 text-xs text-ink-2 tabular">{open.length ? `${formatTL(openTotal)} tahsil edilecek` : "şu an açık yok"}</div>
           </Card>
@@ -188,15 +188,15 @@ export default async function Bugun() {
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-brand/25 bg-brand-soft/40 p-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-brand">Beklenen ciro</div>
-              <div className="mt-1 font-display text-2xl font-bold tabular" data-testid="forecast-estimate">{formatTL(forecast.periodEstimate)}</div>
+              <div className="text-xs font-semibold text-brand">Beklenen ciro</div>
+              <div className="mt-1 font-display text-2xl font-semibold tabular" data-testid="forecast-estimate">{formatTL(forecast.periodEstimate)}</div>
             </div>
             <div className="rounded-xl border border-line bg-surface-2 p-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-muted">Aralık (~%80)</div>
+              <div className="text-xs font-semibold text-muted">Aralık (~%80)</div>
               <div className="mt-1 tabular text-sm font-medium text-ink-2">{formatTL(forecast.low)} – {formatTL(forecast.high)}</div>
             </div>
             <div className="rounded-xl border border-line bg-surface-2 p-4">
-              <div className="text-xs font-semibold uppercase tracking-wide text-muted">Günlük ortalama</div>
+              <div className="text-xs font-semibold text-muted">Günlük ortalama</div>
               <div className="mt-1 tabular text-sm font-medium text-ink-2">{formatTL(forecast.dailyMean)} <span className="text-xs text-muted">± {formatTL(forecast.dailyStd)}</span></div>
             </div>
           </div>

@@ -55,7 +55,7 @@ export function BugunScreen({ meta, tabs, tabsLoaded, hasSalon, hasPaket, onGoSa
   return (
     <main id="kasa-content" tabIndex={-1} className="mx-auto min-w-0 w-full max-w-5xl px-4 py-6 outline-none">
       <div className="mb-5">
-        <h1 ref={headingRef} tabIndex={-1} className="rounded-sm font-display text-xl font-bold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Bugün</h1>
+        <h1 ref={headingRef} tabIndex={-1} className="rounded-sm font-display text-xl font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Bugün</h1>
         <p className="mt-1 text-sm text-muted">
           {meta.device?.tenantName} · {meta.device?.name}{shift && ` · vardiya ${since}'de açıldı`}
         </p>
@@ -86,7 +86,7 @@ export function BugunScreen({ meta, tabs, tabsLoaded, hasSalon, hasPaket, onGoSa
           </section>
         </details>
       )}
-      <h2 className="mb-3 mt-7 font-display text-base font-bold tracking-tight">Hızlı geçiş</h2>
+      <h2 className="mb-3 mt-7 font-display text-base font-semibold tracking-tight">Hızlı geçiş</h2>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         <button type="button" data-testid="today-go-sale" onClick={onGoSale} className="press flex min-h-16 items-center gap-3 rounded-xl border border-brand bg-brand-soft px-4 text-left outline-none hover:border-brand hover:shadow-rest focus-visible:ring-4 focus-visible:ring-brand-ring/60">
           <Zap aria-hidden className="size-5 shrink-0 text-brand" />
@@ -107,7 +107,7 @@ export function BugunScreen({ meta, tabs, tabsLoaded, hasSalon, hasPaket, onGoSa
 
       {recent.length > 0 && (
         <section className="mt-7">
-          <h2 className="mb-3 font-display text-lg font-bold tracking-tight">Son fişler</h2>
+          <h2 className="mb-3 font-display text-lg font-semibold tracking-tight">Son fişler</h2>
           <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface shadow-rest">
             {recent.map((s) => (
               <li key={s.id} className="flex min-w-0 items-center gap-3 px-4 py-2.5 text-sm">

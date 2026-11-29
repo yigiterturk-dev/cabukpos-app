@@ -97,7 +97,7 @@ export default async function Transferler({ searchParams }: { searchParams: Prom
             </Panel>
           </section>
 
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted">Son transferler</h2>
+          <h2 className="mb-2 text-sm font-semibold text-muted">Son transferler</h2>
           {transfers.length === 0 ? (
             <Card className="p-6 text-sm text-muted">Henüz transfer yok. İlk transferi yukarıdaki formdan yapın.</Card>
           ) : (

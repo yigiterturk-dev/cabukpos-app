@@ -110,7 +110,7 @@ export default function OnizlemePage() {
 
   const frame = (label: string, node: React.ReactNode, h = 560) => (
     <section aria-label={label} className="space-y-2">
-      <h2 className="font-display text-lg font-bold tracking-tight">{label}</h2>
+      <h2 className="font-display text-lg font-semibold tracking-tight">{label}</h2>
       <div className="transform-gpu min-w-0 overflow-y-auto overflow-x-hidden rounded-2xl border border-line bg-canvas" style={{ height: `min(${h}px, calc(100vh - 8rem))` }}>{node}</div>
     </section>
   );
@@ -123,7 +123,7 @@ export default function OnizlemePage() {
       </div>
 
       <section className="space-y-3">
-        <h2 className="font-display text-lg font-bold tracking-tight">Özet karoları · hızlı geçiş · kısayol</h2>
+        <h2 className="font-display text-lg font-semibold tracking-tight">Özet karoları · hızlı geçiş · kısayol</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard label="Ciro (KDV dahil)" value={TL(1845000)} tone="brand" icon={<Wallet />} hint="0 iade" />
           <StatCard label="Satış" value="42" tone="ok" icon={<Receipt />} hint={`nakit ${TL(620000)} · kart ${TL(1225000)}`} />
@@ -150,7 +150,7 @@ export default function OnizlemePage() {
       {frame("PIN girişi", <div className="grid h-full place-items-center p-6"><PinPad meta={meta} onOk={noop} onMeta={noop} previewOnly /></div>, 420)}
 
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-bold tracking-tight">Ödeme diyaloğu</h2>
+        <h2 className="font-display text-lg font-semibold tracking-tight">Ödeme diyaloğu</h2>
         <Button type="button" size="lg" onClick={() => setPay(true)}>Ödeme penceresini aç ({TL(38500)})</Button>
       </section>
 

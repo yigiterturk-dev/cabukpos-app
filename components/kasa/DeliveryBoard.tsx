@@ -176,7 +176,7 @@ export function DeliveryBoard({ meta, onMeta, tabs, now, add, waiter, onNew, onO
       {pendingMessage && !dialog && <p className="sr-only" role="status" aria-live="polite">{pendingMessage}</p>}
       <div className="mb-4 flex flex-wrap items-end gap-3">
         <div>
-          <h2 ref={boardHeadingRef} tabIndex={-1} className="font-display text-xl font-bold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Paket ve sevkiyat</h2>
+          <h2 ref={boardHeadingRef} tabIndex={-1} className="font-display text-xl font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Paket ve sevkiyat</h2>
           <p role={loaded ? undefined : "status"} aria-live={loaded ? undefined : "polite"} className="mt-0.5 text-sm text-muted">{loaded ? `${active} aktif · ${closed} teslim / kapanan` : "Siparişler yükleniyor…"}</p>
         </div>
         {waiting > 0 && <span className="rounded-full bg-bad-action px-2.5 py-0.5 text-xs font-medium text-white" data-testid="waiting-count">{waiting} onay bekliyor</span>}
@@ -210,7 +210,7 @@ export function DeliveryBoard({ meta, onMeta, tabs, now, add, waiter, onNew, onO
           });
           return (
             <section key={c.title} aria-label={c.title} className="min-w-0 rounded-2xl bg-surface-3/70 p-2 md:flex md:min-h-0 md:flex-col">
-              <h3 className="mb-2 min-w-0 break-words px-1 pt-1 text-xs font-semibold uppercase tracking-wide text-muted">{c.title} <span className="tabular">({cards.length})</span></h3>
+              <h3 className="mb-2 min-w-0 break-words px-1 pt-1 text-xs font-semibold text-muted">{c.title} <span className="tabular">({cards.length})</span></h3>
               <ul className="space-y-2 md:min-h-0 md:flex-1 md:overflow-y-auto">
                 {cards.map((t) => {
                   const st = deliveryStatus(t);
@@ -234,7 +234,7 @@ export function DeliveryBoard({ meta, onMeta, tabs, now, add, waiter, onNew, onO
                         {o && <div className="truncate text-ink-2" title={t.kind === "platform" ? o.name : formatPhone(o.phone)}>{t.kind === "platform" ? o.name : formatPhone(o.phone)}</div>}
                         {o && <div className="truncate text-xs text-muted" title={[zone?.name, o.address].filter(Boolean).join(" · ")}>{[zone?.name, o.address].filter(Boolean).join(" · ")}</div>}
                         <div className="mt-1 flex items-center gap-2">
-                          <span className="tabular font-display text-base font-bold">{TL(t.total)}</span>
+                          <span className="tabular font-display text-base font-semibold">{TL(t.total)}</span>
                           {o && <span className="text-xs text-muted">{t.remaining === 0 && t.paid > 0 ? "Önceden ödendi" : intentLabel(o.payIntent)}</span>}
                         </div>
                         {t.paid > 0 && st !== "iptal" && st !== "reddedildi" && <p className={`mt-1 text-xs font-semibold ${t.remaining === 0 ? "text-ok" : "text-warn"}`}>{t.remaining === 0 ? "Ödemesi alındı · Tekrar tahsil etmeyin" : `Alınan ${TL(t.paid)} · Kalan ${TL(t.remaining)}`}</p>}

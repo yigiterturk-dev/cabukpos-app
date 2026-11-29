@@ -37,8 +37,8 @@ export default function Yardim() {
       </header>
 
       <section className="mt-8">
-        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-brand"><CircleHelp aria-hidden className="size-4" />Yardım merkezi</p>
-        <h1 id="main-content" tabIndex={-1} className="mt-2 rounded-sm font-display text-3xl font-bold text-ink outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">ÇabukPOS kullanım kılavuzu</h1>
+        <p className="inline-flex items-center gap-2 text-xs font-semibold text-brand"><CircleHelp aria-hidden className="size-4" />Yardım merkezi</p>
+        <h1 id="main-content" tabIndex={-1} className="mt-2 rounded-sm font-display text-3xl font-semibold text-ink outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">ÇabukPOS kullanım kılavuzu</h1>
         <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-2">
           Kurulumdan gün sonuna, çevrimdışı satıştan mali belgelere kadar her adım. Aradığınızı aşağıdaki başlıklardan bulabilir; destek için
           <Link href="/yasal/iletisim" className="ml-1 font-medium text-brand underline">iletişim</Link> sayfasını kullanabilirsiniz.

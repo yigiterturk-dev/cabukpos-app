@@ -316,7 +316,7 @@ export function TabScreen({ meta, onMeta, table, title, tabs, allTabs, waiter, c
               <span aria-hidden className={`absolute inset-x-0 top-0 h-1.5 ${categoryTone(p.categoryId).stripe}`} />
               <span className="line-clamp-2 min-w-0 font-display font-semibold leading-snug" title={p.name}>{p.name}</span>
               <span className="tabular mt-auto pt-2 text-sm font-medium text-ink-2">{TL(p.price)}{p.optionGroupIds?.length ? " ⋯" : ""}</span>
-              {inTab.has(p.id) && <span className="absolute right-2 top-2 grid min-w-7 place-items-center rounded-full bg-brand-action px-1.5 py-0.5 text-xs font-bold text-white">{inTab.get(p.id)! / 1000}<span className="sr-only"> adisyonda</span></span>}
+              {inTab.has(p.id) && <span className="absolute right-2 top-2 grid min-w-7 place-items-center rounded-full bg-brand-action px-1.5 py-0.5 text-xs font-semibold text-white">{inTab.get(p.id)! / 1000}<span className="sr-only"> adisyonda</span></span>}
             </button>
           ))}
         </div>
@@ -329,7 +329,7 @@ export function TabScreen({ meta, onMeta, table, title, tabs, allTabs, waiter, c
       <aside className="flex min-h-0 min-w-0 flex-col overflow-hidden border-l border-line bg-surface">
         <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-line px-3 py-2.5">
         <button type="button" disabled={busy} onClick={onBack} className="press inline-flex min-h-12 shrink-0 items-center justify-center gap-1.5 rounded-[10px] px-3 text-sm font-medium text-ink-2 outline-none hover:bg-surface-3 focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:cursor-wait disabled:opacity-50 -ml-2">← {table ? "Salon" : "Paket"}</button>
-          <h2 id="tab-heading" tabIndex={-1} className="min-w-0 flex-1 truncate rounded-sm font-display text-xl font-bold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60" title={title}>{title}</h2>
+          <h2 id="tab-heading" tabIndex={-1} className="min-w-0 flex-1 truncate rounded-sm font-display text-xl font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60" title={title}>{title}</h2>
           {tab && <span className="shrink-0 text-sm text-muted">{minutesSince(tab.openedAt, now)} dk</span>}
           {tabs.length > 1 && (
             <HorizontalScrollRegion label="Adisyon seçimi, yatay kaydırılabilir" className="order-last flex w-full max-w-full shrink-0 gap-1 sm:order-none sm:ml-auto sm:w-auto sm:max-w-[45%]">
@@ -374,7 +374,7 @@ export function TabScreen({ meta, onMeta, table, title, tabs, allTabs, waiter, c
           <div className="shrink-0 space-y-2 border-t border-line bg-surface-2 p-3">
             {tab.discountAmount > 0 && <div className="flex justify-between text-sm"><span>İndirim</span><span className="tabular">−{TL(tab.discountAmount)}</span></div>}
             {tab.paid > 0 && <div className="flex justify-between text-sm"><span>Ödenen</span><span className="tabular">−{TL(tab.paid)}</span></div>}
-            <div className="flex items-baseline justify-between"><span className="text-sm font-medium text-ink-2">Kalan</span><span className="tabular font-display text-3xl font-extrabold tracking-tight" data-testid="tab-remaining">{TL(tab.remaining)}</span></div>
+            <div className="flex items-baseline justify-between"><span className="text-sm font-medium text-ink-2">Kalan</span><span className="tabular font-display text-3xl font-semibold tracking-tight" data-testid="tab-remaining">{TL(tab.remaining)}</span></div>
             {tab.remaining === 0 && live.length > 0 && live.every((l) => l.comped || l.paidMilli >= l.qtyMilli) && (
               <button type="button" disabled={busy} onClick={() => void run([ev({ type: "close", reason: "ödenecek tutar yok" })]).then((ok) => { if (ok) onBack(); })} className={`w-full ${strong}`}>{busy ? "Kapatılıyor…" : "Masayı kapat"}</button>
             )}
