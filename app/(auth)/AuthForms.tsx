@@ -23,7 +23,7 @@ export function SignupForm() {
     return () => window.cancelAnimationFrame(frame);
   }, [displayState.error, displayState.field]);
   return (
-    <form ref={formRef} onChangeCapture={() => setEdited(true)} onSubmit={(e) => { setEdited(false); onSubmit(e); }} className="space-y-3 sm:space-y-4">
+    <form ref={formRef} method="post" onChangeCapture={() => setEdited(true)} onSubmit={(e) => { setEdited(false); onSubmit(e); }} className="space-y-3 sm:space-y-4">
       <p className="text-xs text-muted">Tüm alanlar zorunludur.</p>
       <Field label="İşletme adı" hint="2–80 karakter"><Input ref={first} name="businessName" disabled={pending} autoComplete="organization" minLength={2} maxLength={80} pattern=".*\S.*\S.*" defaultValue={state.values?.businessName} required aria-invalid={displayState.field === "businessName" && !!displayState.error || undefined} aria-describedby={displayState.field === "businessName" && displayState.error ? "signup-businessName-error" : undefined} /></Field>
       <Err s={displayState} f="businessName" />
@@ -71,7 +71,7 @@ export function LoginForm() {
     if (mfaOpen || mfaError) mfa.current?.focus();
   }, [displayState.error, mfaError, mfaOpen]);
   return (
-    <form ref={formRef} onChangeCapture={() => setEdited(true)} onSubmit={(e) => { setEdited(false); onSubmit(e); }} aria-busy={pending} className="space-y-4">
+    <form ref={formRef} method="post" onChangeCapture={() => setEdited(true)} onSubmit={(e) => { setEdited(false); onSubmit(e); }} aria-busy={pending} className="space-y-4">
       <Field label="E-posta"><Input ref={first} name="email" disabled={pending} type="email" maxLength={254} defaultValue={state.values?.email} autoComplete="email" required aria-invalid={credentialsError || undefined} aria-describedby={credentialsError ? "login-credentials-error" : undefined} /></Field>
       <Field label="Şifre"><PasswordInput name="password" disabled={pending} autoComplete="current-password" maxLength={200} required aria-invalid={credentialsError || undefined} aria-describedby={credentialsError ? "login-credentials-error" : undefined} /></Field>
       <details open={mfaOpen || mfaError} onToggle={(e) => setMfaOpen(e.currentTarget.open)} className="text-sm">
@@ -107,7 +107,7 @@ export function ForgotForm() {
   }, [displayState.error, displayState.field, edited, state.ok]);
   if (state.ok) return <div ref={successRef} tabIndex={-1} role="status" aria-live="polite" className="space-y-3 break-words rounded-[14px] bg-ok-soft p-4 text-sm text-ok outline-none focus-visible:ring-4 focus-visible:ring-ok/30"><p>{state.ok}</p><Link href="/giris" className="inline-flex min-h-11 items-center font-medium underline underline-offset-2">Girişe dön</Link></div>;
   return (
-    <form onChangeCapture={() => setEdited(true)} onSubmit={(e) => { setEdited(false); onSubmit(e); }} aria-busy={pending} className="space-y-4">
+    <form method="post" onChangeCapture={() => setEdited(true)} onSubmit={(e) => { setEdited(false); onSubmit(e); }} aria-busy={pending} className="space-y-4">
       <Field label="E-posta" hint="En fazla 254 karakter"><Input ref={first} name="email" disabled={pending} type="email" maxLength={254} defaultValue={state.values?.email} autoComplete="email" required aria-invalid={displayState.field === "email" || undefined} aria-describedby={displayState.field === "email" && displayState.error ? "forgot-email-error" : undefined} /></Field>
       {displayState.error && <p ref={errorRef} id={displayState.field === "email" ? "forgot-email-error" : undefined} tabIndex={displayState.field === "email" ? undefined : -1} className="break-words text-sm text-bad outline-none focus-visible:ring-4 focus-visible:ring-bad/30" role="alert" aria-live="assertive">{displayState.error}</p>}
       <Button type="submit" disabled={pending} size="lg" className="w-full">{pending ? "Gönderiliyor…" : "Yenileme bağlantısı gönder"}</Button>
@@ -131,7 +131,7 @@ export function ResetForm({ token }: { token: string }) {
     if (!edited && window.matchMedia("(hover: hover) and (pointer: fine)").matches) first.current?.focus();
   }, [displayState.error, displayState.field, edited]);
   return (
-    <form onChangeCapture={() => setEdited(true)} onSubmit={(e) => { setEdited(false); onSubmit(e); }} aria-busy={pending} className="space-y-4">
+    <form method="post" onChangeCapture={() => setEdited(true)} onSubmit={(e) => { setEdited(false); onSubmit(e); }} aria-busy={pending} className="space-y-4">
       <input type="hidden" name="t" value={token} />
       <Field label="Yeni şifre" hint="10–200 karakter, harf ve rakam"><PasswordInput ref={first} name="password" disabled={pending} autoComplete="new-password" minLength={10} maxLength={200} required aria-invalid={displayState.field === "password" && !!displayState.error || undefined} aria-describedby={displayState.field === "password" && displayState.error ? "reset-password-error" : undefined} /></Field>
       {displayState.error && <p ref={errorRef} id={displayState.field === "password" ? "reset-password-error" : undefined} tabIndex={displayState.field === "password" ? undefined : -1} className="break-words text-sm text-bad outline-none focus-visible:ring-4 focus-visible:ring-bad/30" role="alert" aria-live="assertive">{displayState.error}{!displayState.field && <> <Link href="/sifremi-unuttum" className="underline">Yeni bağlantı</Link></>}</p>}

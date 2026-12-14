@@ -42,7 +42,7 @@ export function RegisterSetupForm({ name, paired, pairedDeviceId }: { name: stri
     setSummary({ name: v.name, deviceName: paired ? "Mevcut kasa" : v.deviceName, pin: v.pin ? "••••".slice(0, v.pin.length) : "" });
     setStep(2);
   };
-  return <form ref={formRef} onSubmit={(event) => { if (step === 1) { event.preventDefault(); next(); return; } onSubmit(event); }} className="space-y-5" aria-busy={pending}>
+  return <form ref={formRef} method="post" onSubmit={(event) => { if (step === 1) { event.preventDefault(); next(); return; } onSubmit(event); }} className="space-y-5" aria-busy={pending}>
     <ol className="flex items-center gap-2 text-xs font-medium text-muted" aria-label="Kurulum adımları">
       {[1, 2].map((n) => <li key={n} aria-current={step === n ? "step" : undefined} className={`flex items-center gap-1.5 ${step >= n ? "text-brand" : ""}`}><span className={`grid size-6 place-items-center rounded-full border text-[11px] ${step > n ? "border-brand bg-brand-soft text-brand" : step === n ? "border-brand text-brand" : "border-line"}`}>{step > n ? <Check aria-hidden className="size-3.5" /> : n}</span>{n === 1 ? "Kim kullanacak" : "Kasa adı"}</li>)}
     </ol>

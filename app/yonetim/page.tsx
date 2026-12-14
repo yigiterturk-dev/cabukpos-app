@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { and, count, desc, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Bell, ChartColumn, CheckCircle2, LayoutGrid, Minus, Monitor, Package, Plus, TriangleAlert, UserPlus } from "lucide-react";
+import { and, count, desc, eq, gte, inArray, isNotNull, isNull, lt, sql } from "drizzle-orm";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Bell, ChartColumn, CheckCircle2, LayoutGrid, Minus, Monitor, Package, Plus, ShieldAlert, TriangleAlert, UserPlus } from "lucide-react";
 import { schema, withTenant } from "@/db";
 import { requireAdmin } from "@/lib/auth/session";
 import { stockLevels } from "@/lib/admin/stock";
@@ -43,7 +43,7 @@ export default async function Bugun() {
   const today = istToday();
   const restoran = a.vertical === "restoran";
   const formatTL = await moneyFormatter(a.tenantId); // #16: işletme para birimiyle biçimler
-  const { sum, critical, recent, storeId, setup, attention, forecast } = await withTenant(a.tenantId, async (tx) => {
+  const { sum, critical, recent, storeId, setup, attention, forecast, alerts } = await withTenant(a.tenantId, async (tx) => {
     const storeId = await scopedStoreId(tx, a.tenantId, a.storeId);
     const S = schema.sales;
     const recent = await tx.select({ id: S.id, receiptNo: S.receiptNo, channel: S.channel, status: S.status, total: S.total, at: S.createdAt, staff: schema.staff.name })
@@ -60,6 +60,15 @@ export default async function Bugun() {
       tx.select({ value: count() }).from(schema.fiscalDocuments).where(inArray(schema.fiscalDocuments.status, ["error", "cancel_rejected"])),
       tx.select({ value: count() }).from(schema.fiscalRefunds).where(and(eq(schema.fiscalRefunds.kind, "alici_faturasi"), isNull(schema.fiscalRefunds.resolvedAt))),
     ]);
+    // Bugünün riskli işlemleri: ürün iptali, ikram, indirim (kim, saat kaçta).
+    const dayStart = new Date(`${today}T00:00:00+03:00`);
+    const dayEnd = new Date(dayStart.getTime() + 86_400_000);
+    const alerts = await tx.select({ type: schema.tabEvents.type, at: schema.tabEvents.at, staff: schema.staff.name })
+      .from(schema.tabEvents)
+      .leftJoin(schema.staff, eq(schema.staff.id, schema.tabEvents.staffId))
+      .where(and(gte(schema.tabEvents.at, dayStart), lt(schema.tabEvents.at, dayEnd), inArray(schema.tabEvents.type, ["void", "comp", "discount"]), storeId ? eq(schema.tabEvents.storeId, storeId) : undefined))
+      .orderBy(desc(schema.tabEvents.at))
+      .limit(50);
     const review = Number(reviewSales[0]?.value ?? 0) + Number(reviewEvents[0]?.value ?? 0) + Number(rejectedDocs[0]?.value ?? 0);
     const fiscal = Number(fiscalErrors[0]?.value ?? 0);
     const buyer = Number(buyerInvoices[0]?.value ?? 0);
@@ -70,11 +79,15 @@ export default async function Bugun() {
       critical: storeId ? (await stockLevels(tx, storeId)).filter(isCriticalRow) : [],
       recent,
       setup: { product: productSeed.length > 0, device: deviceSeed.length > 0, staff: staffSeed.length > 0, sale: saleSeed.length > 0, tables: tableSeed.length > 0 },
+      alerts,
       attention: { review, fiscal, buyer, total: review + fiscal + buyer },
     };
   });
   const open = restoran && storeId ? [...foldTabs(await initialEvents({ tenantId: a.tenantId, storeId })).values()].filter((t) => !t.closed) : [];
   const openTotal = open.reduce((t, x) => t + x.remaining, 0);
+  const risk = { void: alerts.filter((x) => x.type === "void").length, comp: alerts.filter((x) => x.type === "comp").length, discount: alerts.filter((x) => x.type === "discount").length };
+  const riskTotal = risk.void + risk.comp + risk.discount;
+  const riskLabel: Record<string, string> = { void: "Ürün iptali", comp: "İkram", discount: "İndirim" };
   const dateLabel = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Istanbul" });
   const setupSteps = [
     { label: "Şube oluştur", href: "/yonetim/subeler", done: Boolean(storeId), Icon: Package },
@@ -159,6 +172,38 @@ export default async function Bugun() {
               </div>
             </div>
           </div>
+        </Card>
+      )}
+      {restoran && riskTotal > 0 && (
+        <Card className="mb-6" data-testid="risk-card">
+          <div className="flex flex-wrap items-start justify-between gap-3 px-5 py-4">
+            <div className="flex min-w-0 items-start gap-3">
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-warn-soft text-warn"><ShieldAlert aria-hidden className="size-5" /></span>
+              <div className="min-w-0">
+                <h2 className="font-semibold">Bugünün dikkat işlemleri <span className="font-normal text-muted">({riskTotal})</span></h2>
+                <p className="mt-0.5 text-sm text-ink-2">Personelin iptal, ikram ve indirimleri. Kayıtlar denetim için saklanır.</p>
+              </div>
+            </div>
+            <Link href="/yonetim/denetim" className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-medium text-brand outline-none hover:bg-brand-soft focus-visible:ring-4 focus-visible:ring-brand-ring/20">Denetim kaydı<ArrowRight aria-hidden className="size-3.5" /></Link>
+          </div>
+          <div className="grid grid-cols-3 gap-px border-t border-line bg-line text-center">
+            {[["İptal", risk.void, "text-warn"], ["İkram", risk.comp, "text-brand"], ["İndirim", risk.discount, "text-ink-2"]].map(([label, value, tone]) => (
+              <div key={String(label)} className="bg-surface px-3 py-3">
+                <div className={`tabular text-2xl font-semibold ${tone}`}>{value}</div>
+                <div className="text-xs text-muted">{label}</div>
+              </div>
+            ))}
+          </div>
+          {alerts.length > 0 && (
+            <ul className="divide-y divide-line border-t border-line text-sm">
+              {alerts.slice(0, 3).map((x, i) => (
+                <li key={`${x.type}-${i}`} className="flex items-center justify-between gap-3 px-5 py-2">
+                  <span className="min-w-0 truncate"><span className="font-medium">{riskLabel[x.type] ?? x.type}</span> <span className="text-muted">· {x.staff ?? "Bilinmeyen personel"}</span></span>
+                  <span className="tabular shrink-0 text-xs text-muted">{hm(x.at)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
       )}
       <div className={`mb-6 grid gap-4 sm:grid-cols-2 ${restoran ? "xl:grid-cols-4" : "xl:grid-cols-3"}`}>
