@@ -60,7 +60,7 @@ function useCalls(enabled = true) {
   return [calls, setCalls, callStatus] as const;
 }
 
-export function SalonScreen({ areas, tables, tabs, tabsLoaded = true, now, onOpen, currency, callsEnabled = true }: { areas: Area[]; tables: Table[]; tabs: Map<string, TabState>; tabsLoaded?: boolean; now: number; onOpen: (tableId: string) => void; currency?: Currency; callsEnabled?: boolean }) {
+export function SalonScreen({ areas, tables, tabs, tabsLoaded = true, now, onOpen, currency, callsEnabled = true, hasDraft }: { areas: Area[]; tables: Table[]; tabs: Map<string, TabState>; tabsLoaded?: boolean; hasDraft?: (tableId: string) => boolean; now: number; onOpen: (tableId: string) => void; currency?: Currency; callsEnabled?: boolean }) {
   const mainProps = useKasaMainProps();
   const { TL } = kasaFmt({ device: { currency } });
   const [areaId, setAreaId] = useState(areas[0]?.id ?? "");
@@ -174,7 +174,7 @@ export function SalonScreen({ areas, tables, tabs, tabsLoaded = true, now, onOpe
           const total = open.reduce((a, x) => a + x.remaining, 0);
           const since = open.length ? minutesSince(open.reduce((a, x) => (x.openedAt < a ? x.openedAt : a), open[0].openedAt), now) : 0;
           return (
-            <button key={t.id} type="button" onClick={() => onOpen(t.id)} aria-label={`${t.name}, ${LABEL[st]}${open.length > 0 ? `, kalan ${TL(total)}, ${since} dakikadır açık, ${open.length} açık adisyon${open.some((x) => x.billRequested) ? ", hesap istendi" : ""}` : ""}`} data-status={st}
+            <button key={t.id} type="button" onClick={() => onOpen(t.id)} aria-label={`${t.name}, ${LABEL[st]}${hasDraft?.(t.id) ? ", gönderilmemiş sipariş var" : ""}${open.length > 0 ? `, kalan ${TL(total)}, ${since} dakikadır açık, ${open.length} açık adisyon${open.some((x) => x.billRequested) ? ", hesap istendi" : ""}` : ""}`} data-status={st}
               className={`press relative flex min-w-0 min-h-32 flex-col overflow-hidden rounded-2xl border-2 p-3.5 pt-4 text-left shadow-rest outline-none transition-[transform,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:shadow-raised focus-visible:ring-4 focus-visible:ring-brand-ring/60 ${TONE[st]}`}>
               <span aria-hidden className={`absolute inset-x-0 top-0 h-1.5 ${BAR[st]}`} />
               <MasaGlyph className={`absolute right-3 top-3.5 ${GLYPH[st]}`} size={30} />
@@ -184,6 +184,7 @@ export function SalonScreen({ areas, tables, tabs, tabsLoaded = true, now, onOpe
               {open.length > 0 && <span className="text-xs text-muted">{since} dk{open.length > 1 ? ` · ${open.length} adisyon` : ""}</span>}
               <span className="mt-1 flex flex-wrap gap-1 text-[11px] font-medium">
                 {st !== "bos" && <span className={`rounded px-1.5 py-0.5 ${CHIP[st]}`}>{LABEL[st]}</span>}
+                {hasDraft?.(t.id) && <span className="rounded bg-warn-soft px-1.5 py-0.5 text-warn">Gönderilmedi</span>}
                 {open.some((x) => x.billRequested) && <span className="rounded bg-espresso px-1.5 py-0.5 text-white">Hesap</span>}
               </span>
             </button>

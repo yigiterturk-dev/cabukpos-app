@@ -22,7 +22,7 @@ import { useKasaMainProps } from "./KasaPreviewContext";
 
 type Add = (list: NewTabEvent[]) => Promise<unknown>;
 export type Waiter = { id: string; name: string; role: KasaStaff["role"] };
-const DialogFeedbackContext = createContext<{ error: string | null; busy: boolean }>({ error: null, busy: false });
+export const DialogFeedbackContext = createContext<{ error: string | null; busy: boolean }>({ error: null, busy: false });
 
 export function Modal({ label, children, onClose, closeDisabled = false, statusMessage }: { label: string; children: React.ReactNode; onClose: () => void; closeDisabled?: boolean; statusMessage?: string }) {
   const { error, busy } = useContext(DialogFeedbackContext);
@@ -34,12 +34,12 @@ export function Modal({ label, children, onClose, closeDisabled = false, statusM
 }
 
 const focus = "outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60";
-const btn = `press inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] border border-line bg-surface px-3 py-2 text-sm font-medium shadow-card hover:border-line-strong hover:bg-surface-2 disabled:opacity-40 ${focus}`;
-const strong = `press inline-flex min-h-12 items-center justify-center rounded-[10px] bg-espresso px-3 text-sm font-medium text-white shadow-card hover:bg-espresso-2 disabled:pointer-events-none disabled:opacity-40 ${focus}`;
-const chip = (on: boolean) => `press inline-flex h-12 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium whitespace-nowrap ${on ? "border-brand bg-brand-action text-white shadow-card" : "border-line bg-surface text-ink-2 hover:border-line-strong"} ${focus}`;
-const primary = `press inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-action px-4 py-3 font-semibold text-white shadow-rest ring-1 ring-inset ring-white/15 hover:bg-brand-action-hover hover:shadow-raised disabled:opacity-40 ${focus}`;
+export const btn = `press inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] border border-line bg-surface px-3 py-2 text-sm font-medium shadow-card hover:border-line-strong hover:bg-surface-2 disabled:opacity-40 ${focus}`;
+export const strong = `press inline-flex min-h-12 items-center justify-center rounded-[10px] bg-espresso px-3 text-sm font-medium text-white shadow-card hover:bg-espresso-2 disabled:pointer-events-none disabled:opacity-40 ${focus}`;
+export const chip = (on: boolean) => `press inline-flex h-12 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium whitespace-nowrap ${on ? "border-brand bg-brand-action text-white shadow-card" : "border-line bg-surface text-ink-2 hover:border-line-strong"} ${focus}`;
+export const primary = `press inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-action px-4 py-3 font-semibold text-white shadow-rest ring-1 ring-inset ring-white/15 hover:bg-brand-action-hover hover:shadow-raised disabled:opacity-40 ${focus}`;
 
-function OptionsDialog({ product, groups, onAdd, onClose, currency, busy }: { product: KasaProduct; groups: OptionGroup[]; onAdd: (unitPrice: number, options: { id: string; name: string; delta: number }[], note: string | null, qtyMilli: number) => void; onClose: () => void; currency?: Currency; busy: boolean }) {
+export function OptionsDialog({ product, groups, onAdd, onClose, currency, busy }: { product: KasaProduct; groups: OptionGroup[]; onAdd: (unitPrice: number, options: { id: string; name: string; delta: number }[], note: string | null, qtyMilli: number) => void; onClose: () => void; currency?: Currency; busy: boolean }) {
   const { TL } = kasaFmt({ device: { currency } });
   const [picked, setPicked] = useState<string[]>([]);
   const [note, setNote] = useState("");
@@ -84,7 +84,7 @@ function OptionsDialog({ product, groups, onAdd, onClose, currency, busy }: { pr
 }
 
 /** Gerekçe (+ indirimde tutar) ve müdür değilse müdür PIN'i. */
-function ApprovalDialog({ meta, onMeta, waiter, title, discount, permission, onOk, onClose, busy }: {
+export function ApprovalDialog({ meta, onMeta, waiter, title, discount, permission, onOk, onClose, busy }: {
   meta: Meta; onMeta: (m: Meta) => void; waiter: Waiter; title: string; discount?: boolean; permission: StaffPermission;
   onOk: (approvedBy: string | null, reason: string, d?: { percent: number | null; amount: number | null }, approvalToken?: string) => void | Promise<void>; onClose: () => void; busy: boolean;
 }) {
@@ -423,37 +423,10 @@ export function TabScreen({ meta, onMeta, table, title, tabs, allTabs, waiter, c
         <ApprovalDialog permission={dialog.permission} meta={meta} onMeta={onMeta} waiter={waiter} title={dialog.title} discount={dialog.discount} busy={busy} onClose={() => setDialog(null)} onOk={async (by, reason, d, token) => { await run(dialog.run(by, reason, d, token)); }} />
       )}
       {dialog?.k === "move" && table && (
-        <Modal label={`${table.name} → taşı`} onClose={() => setDialog(null)} closeDisabled={busy}>
-          <div className="grid grid-cols-4 gap-2">
-            {tables.filter((t) => t.id !== table.id && !occupied.has(t.id)).map((t) => (
-              <button key={t.id} type="button" disabled={busy} onClick={() => void run([ev({ type: "move", toTableId: t.id })]).then((ok) => { if (ok) onBack(); })} className={btn}>{busy ? "Taşınıyor…" : t.name}</button>
-            ))}
-          </div>
-          <button type="button" disabled={busy} onClick={() => setDialog(null)} className="press inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] px-3 text-sm font-medium text-ink-2 outline-none hover:bg-surface-3 focus-visible:ring-4 focus-visible:ring-brand-ring/60 mt-4 w-full">Vazgeç</button>
-        </Modal>
+        <MoveDialog table={table} tables={tables} occupied={occupied} busy={busy} onClose={() => setDialog(null)} onPick={(id) => void run([ev({ type: "move", toTableId: id })]).then((ok) => { if (ok) onBack(); })} />
       )}
       {dialog?.k === "merge" && table && tab && (
-        <Modal label="Masayı birleştir" onClose={() => setDialog(null)} closeDisabled={busy}>
-          <p className="mb-3 text-sm text-muted">Bu adisyona katılacak masayı seçin: ödemesi başlamamış, açık masa adisyonları birleştirilebilir. Seçilen masadaki tüm satırlar buraya taşınır, o masa boşalır.</p>
-          <div className="grid gap-2">
-            {mergeCandidates(allTabs, tabId).map((src) => {
-              const name = tables.find((t) => t.id === src.tableId)?.name ?? "Masa";
-              return (
-                <button key={src.id} type="button" disabled={busy}
-                  onClick={() => void run([
-                    ev({ type: "merge", fromTabId: src.id, lines: mergeableLines(src) }),
-                    { tabId: src.id, tableId: src.tableId, staffId: waiter.id, ev: { type: "merge_away", toTabId: tabId } },
-                  ]).then((ok) => { if (ok) onBack(); })}
-                  className={`${btn} justify-between`}>
-                  <span className="font-medium">{name}</span>
-                  <span className="tabular text-muted">{TL(src.total)} · {src.lines.filter((l) => !l.voided).length} satır</span>
-                </button>
-              );
-            })}
-            {mergeCandidates(allTabs, tabId).length === 0 && <p className="text-sm text-muted">Birleştirilecek açık adisyon yok.</p>}
-          <button type="button" disabled={busy} onClick={() => setDialog(null)} className="press inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] px-3 text-sm font-medium text-ink-2 outline-none hover:bg-surface-3 focus-visible:ring-4 focus-visible:ring-brand-ring/60 mt-2 w-full">Vazgeç</button>
-          </div>
-        </Modal>
+        <MergeDialog tables={tables} allTabs={allTabs} tabId={tabId} TL={TL} busy={busy} onClose={() => setDialog(null)} onPick={(src) => void run(mergeEvents(src, tabId, waiter.id, ev)).then((ok) => { if (ok) onBack(); })} />
       )}
       {actionError && !dialog && (
         <div className="pointer-events-none fixed inset-x-4 bottom-4 z-[70] flex justify-center md:inset-x-auto md:right-6">
@@ -465,7 +438,7 @@ export function TabScreen({ meta, onMeta, table, title, tabs, allTabs, waiter, c
   );
 }
 
-function NoteDialog({ line, onSave, onClose, busy }: { line: TabLine; onSave: (note: string | null) => void; onClose: () => void; busy: boolean }) {
+export function NoteDialog({ line, onSave, onClose, busy }: { line: { name: string; note: string | null }; onSave: (note: string | null) => void; onClose: () => void; busy: boolean }) {
   const [note, setNote] = useState(line.note ?? "");
   return (
     <Modal label={`Not: ${line.name}`} onClose={onClose} closeDisabled={busy}>
@@ -473,6 +446,44 @@ function NoteDialog({ line, onSave, onClose, busy }: { line: TabLine; onSave: (n
       <div className="flex gap-2">
         <button type="button" disabled={busy} onClick={onClose} className={`flex-1 ${btn}`}>Vazgeç</button>
         <button type="button" disabled={busy} onClick={() => onSave(note.trim() || null)} className={`flex-[2] ${primary}`}>{busy ? "Kaydediliyor…" : "Kaydet"}</button>
+      </div>
+    </Modal>
+  );
+}
+
+/** Masa birleştirme: satırlar hedefe kopyalanır, kaynak aynı işlemde kapanır. */
+export const mergeEvents = (src: TabState, tabId: string, staffId: string, ev: (e: NewTabEvent["ev"]) => NewTabEvent): NewTabEvent[] => [
+  ev({ type: "merge", fromTabId: src.id, lines: mergeableLines(src) }),
+  { tabId: src.id, tableId: src.tableId, staffId, ev: { type: "merge_away", toTabId: tabId } },
+];
+
+export function MoveDialog({ table, tables, occupied, busy, onPick, onClose }: { table: Table; tables: Table[]; occupied: Map<string, TabState[]>; busy: boolean; onPick: (tableId: string) => void; onClose: () => void }) {
+  return (
+    <Modal label={`${table.name} → taşı`} onClose={onClose} closeDisabled={busy}>
+      <div className="grid grid-cols-4 gap-2">
+        {tables.filter((t) => t.id !== table.id && !occupied.has(t.id)).map((t) => (
+          <button key={t.id} type="button" disabled={busy} onClick={() => onPick(t.id)} className={btn}>{busy ? "Taşınıyor…" : t.name}</button>
+        ))}
+      </div>
+      <button type="button" disabled={busy} onClick={onClose} className="press inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] px-3 text-sm font-medium text-ink-2 outline-none hover:bg-surface-3 focus-visible:ring-4 focus-visible:ring-brand-ring/60 mt-4 w-full">Vazgeç</button>
+    </Modal>
+  );
+}
+
+export function MergeDialog({ tables, allTabs, tabId, TL, busy, onPick, onClose }: { tables: Table[]; allTabs: Map<string, TabState>; tabId: string; TL: (n: number) => string; busy: boolean; onPick: (src: TabState) => void; onClose: () => void }) {
+  const candidates = mergeCandidates(allTabs, tabId);
+  return (
+    <Modal label="Masayı birleştir" onClose={onClose} closeDisabled={busy}>
+      <p className="mb-3 text-sm text-muted">Bu adisyona katılacak masayı seçin: ödemesi başlamamış, açık masa adisyonları birleştirilebilir. Seçilen masadaki tüm satırlar buraya taşınır, o masa boşalır.</p>
+      <div className="grid gap-2">
+        {candidates.map((src) => (
+          <button key={src.id} type="button" disabled={busy} onClick={() => onPick(src)} className={`${btn} justify-between`}>
+            <span className="font-medium">{tables.find((t) => t.id === src.tableId)?.name ?? "Masa"}</span>
+            <span className="tabular text-muted">{TL(src.total)} · {src.lines.filter((l) => !l.voided).length} satır</span>
+          </button>
+        ))}
+        {candidates.length === 0 && <p className="text-sm text-muted">Birleştirilecek açık adisyon yok.</p>}
+        <button type="button" disabled={busy} onClick={onClose} className="press inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] px-3 text-sm font-medium text-ink-2 outline-none hover:bg-surface-3 focus-visible:ring-4 focus-visible:ring-brand-ring/60 mt-2 w-full">Vazgeç</button>
       </div>
     </Modal>
   );

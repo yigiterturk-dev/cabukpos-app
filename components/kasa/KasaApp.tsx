@@ -35,6 +35,8 @@ import { SaleScreen, type OnSale, type PrintView } from "./SaleScreen";
 import { onSyncNow, registerKasaSw, registerOutboxPeriodicDrain, registerOutboxSync } from "./sw-register";
 import { SalonScreen } from "./SalonScreen";
 import { TabScreen } from "./TabScreen";
+import { GarsonScreen } from "./GarsonScreen";
+import { loadDraft } from "./garson-draft";
 import { BillScreen } from "./BillScreen";
 import { KitchenScreen } from "./KitchenScreen";
 import { useOrderAlert } from "./useOrderAlert";
@@ -933,6 +935,7 @@ export function KasaApp({ paired = false }: { paired?: boolean }) {
     if (view.name === "tab") {
       const table = tables.find((t) => t.id === view.tableId);
       if (!table) return null;
+      if (role === "garson") return <GarsonScreen key={table.id} meta={meta} onMeta={setMeta} table={table} tabs={openTabsByTable(tabsApi.tabs).get(table.id) ?? []} allTabs={tabsApi.tabs} waiter={waiter} add={tabsApi.add} onBack={() => setView({ name: "home" })} />;
       return <TabScreen key={table.id} meta={meta} onMeta={setMeta} table={table} title={table.name} tabs={openTabsByTable(tabsApi.tabs).get(table.id) ?? []} allTabs={tabsApi.tabs} waiter={waiter} canPay={role === "kasa" && Boolean(meta.shift)} add={tabsApi.add} now={now}
         onBill={(tabId) => setView({ name: "bill", tabId })} onBack={() => setView({ name: "home" })} />;
     }
@@ -942,7 +945,7 @@ export function KasaApp({ paired = false }: { paired?: boolean }) {
       return <BillScreen tab={tab} tableName={tables.find((t) => t.id === tab.tableId)?.name ?? ""} currency={d.currency} onPay={(part, id, p, b, tip, ex) => onTabPay(tab, part, id, p, b, tip, ex)}
         onReceipt={async (id) => { const s = await kasaDb().sales.get(id); if (s) setView({ name: "receipt", sale: s }); }} onBack={() => setView(tab.closed || !tab.tableId ? { name: "home" } : { name: "tab", tableId: tab.tableId })} />;
     }
-    return <SalonScreen areas={meta.catalog.areas ?? []} tables={tables} tabs={tabsApi.tabs} tabsLoaded={tabsApi.loaded} now={now} currency={d.currency} onOpen={(tableId) => setView({ name: "tab", tableId })} />;
+    return <SalonScreen areas={meta.catalog.areas ?? []} tables={tables} tabs={tabsApi.tabs} tabsLoaded={tabsApi.loaded} now={now} currency={d.currency} hasDraft={role === "garson" ? (id) => loadDraft(id).length > 0 : undefined} onOpen={(tableId) => setView({ name: "tab", tableId })} />;
   };
   // Masa tanımlı değilse restoran kasası da doğrudan hızlı satışta açılır. Paket sekmesi restoran kasasında hep var (M6).
   const hasSalon = restoran && tables.length > 0;
@@ -1019,7 +1022,7 @@ export function KasaApp({ paired = false }: { paired?: boolean }) {
       </>
     );
   }
-  if (restoran && role === "garson") return <>{header}{salonView() ?? <SalonScreen areas={meta.catalog.areas ?? []} tables={tables} tabs={tabsApi.tabs} tabsLoaded={tabsApi.loaded} now={now} currency={d.currency} onOpen={(tableId) => setView({ name: "tab", tableId })} />}</>;
+  if (restoran && role === "garson") return <>{header}{salonView() ?? <SalonScreen areas={meta.catalog.areas ?? []} tables={tables} tabs={tabsApi.tabs} tabsLoaded={tabsApi.loaded} now={now} currency={d.currency} hasDraft={role === "garson" ? (id) => loadDraft(id).length > 0 : undefined} onOpen={(tableId) => setView({ name: "tab", tableId })} />}</>;
   if (!meta.shift) {
     return (
       <>

@@ -17,7 +17,7 @@ export type OrderInfo = {
 };
 export type PaidLine = { lineId: string; qtyMilli: number; discount: Kurus };
 /** Birleştirmede taşınan satır: "add" olayının taşınabilir kısmı. */
-export type MergeLine = { lineId: string; productId: string | null; name: string; unitPrice: Kurus; vatRate: VatRate; qtyMilli: number; options: LineOption[]; note: string | null; stationId: string | null };
+export type MergeLine = { lineId: string; productId: string | null; name: string; unitPrice: Kurus; vatRate: VatRate; qtyMilli: number; options: LineOption[]; note: string | null; stationId: string | null; sent?: boolean };
 
 export type TabEv =
   | { type: "open"; guests: number; kind?: TabKind }
@@ -66,7 +66,7 @@ export const lineGross = (l: { unitPrice: Kurus; qtyMilli: number }) => Math.rou
 
 /** Adisyondaki ödenmemiş canlı satırları birleştirme kopyasına çevirir. */
 export const mergeableLines = (t: TabState): MergeLine[] =>
-  t.lines.filter((l) => !l.voided && l.paidMilli === 0).map((l) => ({ lineId: l.lineId, productId: l.productId, name: l.name, unitPrice: l.unitPrice, vatRate: l.vatRate, qtyMilli: l.qtyMilli, options: l.options, note: l.note, stationId: l.stationId }));
+  t.lines.filter((l) => !l.voided && l.paidMilli === 0).map((l) => ({ lineId: l.lineId, productId: l.productId, name: l.name, unitPrice: l.unitPrice, vatRate: l.vatRate, qtyMilli: l.qtyMilli, options: l.options, note: l.note, stationId: l.stationId, ...(l.sent ? { sent: true } : {}) }));
 
 /** Birleştirme adayı: açık, ödemesiz masa adisyonu (kendisi hariç). */
 export const mergeCandidates = (tabs: Map<string, TabState>, excludeTabId: string): TabState[] =>
@@ -105,7 +105,7 @@ export function foldTabs(events: TabEvent[]): Map<string, TabState> {
       }
       case "move": t.tableId = ev.toTableId; break;
       case "merge":
-        for (const l of ev.lines) if (!t.lines.some((x) => x.lineId === l.lineId)) t.lines.push({ type: "add" as const, ...l, addedAt: e.at, staffId: e.staffId, sent: false, voided: false, comped: false, paidMilli: 0, paidDiscount: 0 });
+        for (const l of ev.lines) if (!t.lines.some((x) => x.lineId === l.lineId)) t.lines.push({ type: "add" as const, ...l, addedAt: e.at, staffId: e.staffId, sent: l.sent ?? false, voided: false, comped: false, paidMilli: 0, paidDiscount: 0 });
         break;
       case "merge_away":
         // Kaynak adisyon: ödenmemiş satırlar hedefe taşındı → boşalsa (satırsız dahil) kapanır.

@@ -160,16 +160,16 @@ try {
   await pin(garson, "5820");
   step("garson tableti salonda");
 
-  // — Garson: S1 2× Çay, S2 1× Kahve (mutfağa göndermeden) —
+  // — Garson: S1 2× Çay, S2 1× Kahve —
   await garson.getByRole("button", { name: "S1, Boş" }).click();
   await garson.getByRole("button", { name: /^Çay/ }).click();
   await garson.getByRole("button", { name: /^Çay/ }).click();
-  await garson.getByTestId("tab-remaining").getByText("100,00 ₺").waitFor();
-  await garson.getByRole("button", { name: "← Salon" }).click();
+  await garson.getByTestId("send-total").getByText("100,00 ₺").waitFor();
+  await garson.getByRole("button", { name: "Mutfağa gönder" }).click();
   await garson.getByRole("button", { name: "S2, Boş" }).click();
   await garson.getByRole("button", { name: /^Kahve/ }).click();
-  await garson.getByTestId("tab-remaining").getByText("80,00 ₺").waitFor();
-  await garson.getByRole("button", { name: "← Salon" }).click();
+  await garson.getByTestId("send-total").getByText("80,00 ₺").waitFor();
+  await garson.getByRole("button", { name: "Mutfağa gönder" }).click();
   step("garson: S1 100 TL, S2 80 TL");
 
   // — Kasa: S1'e S2'yi birleştir —

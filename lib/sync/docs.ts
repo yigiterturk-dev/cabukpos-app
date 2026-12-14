@@ -33,7 +33,7 @@ export const tabEv = z.discriminatedUnion("type", [
   // #49: masa birleştirme — hedefe satır kopyaları gelir; kaynak ayrıca merge_away alır (sunucu aynı işlemde ekler).
   z.object({ type: z.literal("merge"), fromTabId: uuid, lines: z.array(z.object({
     lineId: uuid, productId: uuid.nullable(), name: z.string().min(1).max(120), unitPrice: kurus, vatRate,
-    qtyMilli: z.number().int().min(1).max(MAX_CART_LINE_QTY_MILLI), options: saleLineDoc.shape.options.unwrap(), note: z.string().max(200).nullable(), stationId: uuid.nullable(),
+    qtyMilli: z.number().int().min(1).max(MAX_CART_LINE_QTY_MILLI), options: saleLineDoc.shape.options.unwrap(), note: z.string().max(200).nullable(), stationId: uuid.nullable(), sent: z.boolean().optional(),
   })).min(1).max(500) }),
   z.object({ type: z.literal("merge_away"), toTabId: uuid }),
   z.object({ type: z.literal("void"), lineId: uuid, reason }),

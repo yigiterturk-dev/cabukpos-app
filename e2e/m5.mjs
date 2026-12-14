@@ -202,9 +202,9 @@ try {
   await dlg.getByLabel("Not").fill("soğansız");
   await dlg.getByRole("button", { name: "Ekle" }).click();
   await garson.getByRole("button", { name: /^Ayran/ }).click();
-  await garson.getByTestId("tab-remaining").getByText("430,00 ₺").waitFor();
-  await garson.getByRole("button", { name: "Mutfağa gönder (2)" }).click();
-  await garson.getByText("mutfakta").first().waitFor();
+  await garson.getByTestId("send-total").getByText("430,00 ₺").waitFor();
+  await garson.getByRole("button", { name: "Mutfağa gönder" }).click();
+  await garson.getByRole("button", { name: /^M1, (?!Boş)/ }).waitFor(); // gönderince masalara döner
   step("garson: M1 → 2× Köfte (Az pişmiş, soğansız) + Ayran = 430 TL, mutfağa gönderildi");
 
   // — Mutfak —
@@ -218,7 +218,6 @@ try {
   await mutfak.locator("[data-ticket][data-status=hazir]", { hasText: "Köfte" }).waitFor();
   step("mutfak: Köfte bileti akışla geldi → hazırlanıyor → hazır");
 
-  await garson.getByRole("button", { name: "← Salon" }).click();
   await garson.locator("[data-status=hazir]", { hasText: "M1" }).waitFor({ timeout: 10000 });
   step("garson: M1 'Hazır bekliyor'");
 

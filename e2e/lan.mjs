@@ -205,9 +205,9 @@ try {
   await dlg.getByLabel("Not").fill("soğansız");
   await dlg.getByRole("button", { name: "Ekle" }).click();
   await garson.getByRole("button", { name: /^Ayran/ }).click();
-  await garson.getByTestId("tab-remaining").getByText("430,00 ₺").waitFor();
-  await garson.getByRole("button", { name: "Mutfağa gönder (2)" }).click();
-  await garson.getByText("mutfakta").first().waitFor();
+  await garson.getByTestId("send-total").getByText("430,00 ₺").waitFor();
+  await garson.getByRole("button", { name: "Mutfağa gönder" }).click();
+  await garson.getByRole("button", { name: /^M1, (?!Boş)/ }).waitFor(); // gönderince masalara döner
   step("garson: M1 → 2× Köfte (Az pişmiş, soğansız) + Ayran = 430 TL, mutfağa gönderildi");
 
   // — Mutfak —
