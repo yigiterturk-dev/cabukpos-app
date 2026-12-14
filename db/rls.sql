@@ -220,3 +220,13 @@ grant select, insert on audit_log to cabukpos_app;
 -- uygulama katmanında zorunludur. Yeni bir tenant tablosu RLS'siz eklenirse
 -- `tests/rls-coverage.test.ts` kapıyı kırar; bu yüzden burada yalnız append-only
 -- ve drift denetimi vardır.
+
+-- SECURITY DEFINER fonksiyonlar bu betiği çalıştıran (MIGRATE) role ait olmalı:
+-- FORCE RLS tablo sahibini de bağlar; uygulama rolü sahipliğinde herkese açık uçlar boş döner.
+alter function fiscal_doc_by_token(text) owner to current_user;
+alter function public_menu_by_store(uuid) owner to current_user;
+alter function public_tab_events(uuid, uuid) owner to current_user;
+alter function public_menu_by_brand(uuid, text) owner to current_user;
+alter function public_product_photo(uuid, uuid) owner to current_user;
+alter function fiscal_pending_tenants() owner to current_user;
+alter function report_due_tenants(text, timestamptz) owner to current_user;
