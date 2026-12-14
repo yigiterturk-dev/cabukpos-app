@@ -148,6 +148,27 @@ export async function saveProduct(id: string | null, _: CatalogState, form: Form
   return { savedAt: Date.now() };
 }
 
+/** Tek ürün fotoğrafı kaydet (toplu yükleme istemciden tek tek çağırır; gövde sınırına takılmaz). */
+export async function saveProductPhoto(productId: string, dataUrl: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  const a = await requireWriter();
+  if (!UUID.test(productId)) return { ok: false, error: "Ürün bulunamadı." };
+  const parsed = parsePhoto(dataUrl);
+  if (!parsed.ok) return { ok: false, error: parsed.error };
+  const done = await withTenant(a.tenantId, async (tx) => {
+    const P = schema.products;
+    const [p] = await tx.select({ id: P.id }).from(P).where(eq(P.id, productId)).limit(1);
+    if (!p) return false;
+    const I = schema.productImages;
+    await tx.insert(I).values({ tenantId: a.tenantId, productId, mime: parsed.value.mime, data: parsed.value.data, updatedAt: new Date() })
+      .onConflictDoUpdate({ target: I.productId, set: { mime: parsed.value.mime, data: parsed.value.data, updatedAt: new Date() } });
+    await audit(tx, a.tenantId, `user:${a.id}`, "product.photo", { id: productId });
+    return true;
+  });
+  if (!done) return { ok: false, error: "Ürün bulunamadı." };
+  revalidatePath("/yonetim/urunler");
+  return { ok: true };
+}
+
 export async function importProducts(_: ProductImportState, form: FormData): Promise<ProductImportState> {
   const a = await requireWriter();
   const upload = form.get("file");

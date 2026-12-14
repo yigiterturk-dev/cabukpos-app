@@ -10,6 +10,7 @@ import { normalizeSearchText } from "@/lib/core/search";
 import { stockUnitOf } from "@/lib/core/stock";
 import { categoryStationForStore, loadStoreStationRoutes, productStationForStore } from "@/lib/core/station-routing";
 import { CategoryForm, ProductForm } from "@/components/admin/ProductForm";
+import { BulkPhotoForm } from "@/components/admin/BulkPhotoForm";
 import { ProductImportForm } from "@/components/admin/ProductImportForm";
 import { ConfirmActionForm } from "@/components/admin/ConfirmActionForm";
 import { PendingActionForm } from "@/components/admin/PendingActionForm";
@@ -20,16 +21,17 @@ import { Badge, buttonClass, Card, Empty, Input, TABLE_HEAD } from "@/components
 
 export const dynamic = "force-dynamic";
 
-export default async function Urunler({ searchParams }: { searchParams: Promise<{ duzenle?: string; tur?: string; q?: string }> }) {
+export default async function Urunler({ searchParams }: { searchParams: Promise<{ duzenle?: string; tur?: string; q?: string; eksik?: string }> }) {
   const a = await requireAdmin();
   const money = await moneyFormatter(a.tenantId);
   const currencyUnit = currencySymbol(await tenantCurrency(a.tenantId));
-  const { duzenle, tur, q: rawQuery = "" } = await searchParams;
+  const { duzenle, tur, q: rawQuery = "", eksik } = await searchParams;
+  const missingOnly = eksik === "foto";
   const q = rawQuery.slice(0, 80);
   const raw = tur === "hammadde";
   const restoran = a.vertical === "restoran";
   const storeId = await withTenant(a.tenantId, (tx) => scopedStoreId(tx, a.tenantId, a.storeId));
-  const [cats, prods, stations, groups, links, hiddenRows] = await withTenant(a.tenantId, (tx) =>
+  const [cats, prods, stations, groups, links, hiddenRows, photoRows] = await withTenant(a.tenantId, (tx) =>
     Promise.all([
       tx.select().from(schema.categories).orderBy(asc(schema.categories.sort), asc(schema.categories.name)),
       tx.select().from(schema.products).orderBy(asc(schema.products.name)),
@@ -37,9 +39,11 @@ export default async function Urunler({ searchParams }: { searchParams: Promise<
       restoran ? tx.select({ value: schema.optionGroups.id, label: schema.optionGroups.name }).from(schema.optionGroups).orderBy(asc(schema.optionGroups.sort), asc(schema.optionGroups.name)) : [],
       restoran ? tx.select().from(schema.productOptionGroups).orderBy(asc(schema.productOptionGroups.sort)) : [],
       storeId ? tx.select({ productId: schema.storeProductSettings.productId }).from(schema.storeProductSettings).where(and(eq(schema.storeProductSettings.storeId, storeId), eq(schema.storeProductSettings.active, false))) : [],
+      tx.select({ productId: schema.productImages.productId }).from(schema.productImages),
     ]),
   );
   const hidden = new Set(hiddenRows.map((r) => r.productId));
+  const photoSet = new Set(photoRows.map((r) => r.productId));
   const routes = restoran && storeId
     ? await withTenant(a.tenantId, (tx) => loadStoreStationRoutes(tx, storeId))
     : { stationIds: new Set<string>(), categories: new Map<string, string | null>(), products: new Map<string, string | null>() };
@@ -49,7 +53,8 @@ export default async function Urunler({ searchParams }: { searchParams: Promise<
   const editing = prods.find((p) => p.id === duzenle);
   const editingPhoto = editing ? (await withTenant(a.tenantId, (tx) => tx.select({ at: schema.productImages.updatedAt }).from(schema.productImages).where(eq(schema.productImages.productId, editing.id)).limit(1)))[0] ?? null : null;
   const needle = normalizeSearchText(q.trim());
-  const shown = prods.filter((p) => p.sellable !== raw && (!needle || normalizeSearchText(p.name).includes(needle) || p.barcodes.some((barcode) => barcode.includes(q.trim()))));
+  const missingPhotos = prods.filter((p) => p.sellable && !photoSet.has(p.id)).length;
+  const shown = prods.filter((p) => p.sellable !== raw && (!missingOnly || (p.sellable && !photoSet.has(p.id))) && (!needle || normalizeSearchText(p.name).includes(needle) || p.barcodes.some((barcode) => barcode.includes(q.trim()))));
   const options = cats.map((c) => ({ value: c.id, label: c.name }));
   const encodedQuery = q.trim() ? encodeURIComponent(q.trim()) : "";
   const querySuffix = encodedQuery ? `&q=${encodedQuery}` : "";
@@ -60,6 +65,7 @@ export default async function Urunler({ searchParams }: { searchParams: Promise<
       <ListWorkspace key={editing?.id ?? "new"} title="Ürünler" description="Fiyatlar KDV dahil. Kasada satıştaki ürünler görünür." editing={Boolean(editing)} closeHref={raw ? `/yonetim/urunler?tur=hammadde${querySuffix}` : soldTabHref} panels={[
         { id: "product", label: "Ürün ekle", title: editing ? `Düzenle: ${editing.name}` : "Ürün ekle", size: "lg", content: <ProductForm key={editing?.id ?? "yeni"} categories={options} salon={salon} initial={productInitial} currencyUnit={currencyUnit} /> },
         { id: "import", label: "CSV aktar", title: "Toplu ürün aktar", size: "lg", content: <ProductImportForm /> },
+        { id: "photos", label: "Toplu fotoğraf", title: "Toplu ürün fotoğrafı", size: "lg", content: <BulkPhotoForm products={prods.filter((p) => p.sellable).map((p) => ({ id: p.id, name: p.name }))} /> },
         { id: "categories", label: "Kategoriler", title: "Kategoriler", size: "lg", content: <><p className="mb-4 text-sm text-muted">Kasadaki sekmeler. Kategori silinince ürünler kategorisiz kalır.</p>
             {cats.length > 0 && (
               <div className="mb-3 flex flex-wrap gap-2">
@@ -76,7 +82,7 @@ export default async function Urunler({ searchParams }: { searchParams: Promise<
       ]}>
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <form className="flex min-w-48 flex-1 items-end gap-2 sm:max-w-sm" role="search">
-          <div className="min-w-0 flex-1"><Input name="q" defaultValue={q} maxLength={80} placeholder="Ürün veya barkod ara" aria-label="Ürün veya barkod ara" />{tur && <input type="hidden" name="tur" value={tur} />}</div>
+          <div className="min-w-0 flex-1"><Input name="q" defaultValue={q} maxLength={80} placeholder="Ürün veya barkod ara" aria-label="Ürün veya barkod ara" />{tur && <input type="hidden" name="tur" value={tur} />}{missingOnly && <input type="hidden" name="eksik" value="foto" />}</div>
           <button type="submit" className={buttonClass("secondary")}>Ara</button>
         </form>
         <span className="text-xs text-muted">{shown.length} ürün</span>
@@ -85,6 +91,12 @@ export default async function Urunler({ searchParams }: { searchParams: Promise<
             <Link key={v} aria-current={(tur ?? "") === v ? "page" : undefined} href={v ? `/yonetim/urunler?tur=${v}${querySuffix}` : soldTabHref} className={`inline-flex min-h-11 items-center rounded-lg border px-3 py-2 text-sm outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 ${(tur ?? "") === v ? "border-brand bg-brand-soft font-medium text-brand" : "border-line bg-surface hover:bg-surface-2"}`}>{l}</Link>
           ))}
         </nav>
+        {!raw && (
+          <nav className="flex gap-1" aria-label="Fotoğraf durumu">
+            <Link aria-current={!missingOnly ? "page" : undefined} href={`/yonetim/urunler${q.trim() ? `?q=${encodedQuery}` : ""}`} className={`inline-flex min-h-11 items-center rounded-lg border px-3 py-2 text-sm outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 ${!missingOnly ? "border-brand bg-brand-soft font-medium text-brand" : "border-line bg-surface hover:bg-surface-2"}`}>Tümü</Link>
+            <Link aria-current={missingOnly ? "page" : undefined} href={`/yonetim/urunler?eksik=foto${q.trim() ? `&q=${encodedQuery}` : ""}`} className={`inline-flex min-h-11 items-center rounded-lg border px-3 py-2 text-sm outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 ${missingOnly ? "border-brand bg-brand-soft font-medium text-brand" : "border-line bg-surface hover:bg-surface-2"}`}>Fotoğrafsız ({missingPhotos})</Link>
+          </nav>
+        )}
       </div>
       {shown.length === 0 ? (
         <Empty action={q.trim() ? <Link href={raw ? "/yonetim/urunler?tur=hammadde" : "/yonetim/urunler"} className="inline-flex min-h-11 items-center rounded-lg border border-line bg-surface px-3 font-medium text-brand outline-none hover:bg-surface-2 focus-visible:ring-4 focus-visible:ring-brand-ring/60">Aramayı temizle</Link> : <OrnekMenuButton />}>{q.trim() ? `“${q.trim()}” ile eşleşen ürün yok.` : raw ? "Hammadde yok. Formda “Kasada satılır: Hayır” seçin." : "Henüz ürün yok."}</Empty>
