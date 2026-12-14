@@ -155,4 +155,57 @@ test("Partner webhook'u statik jetonla doğrulanır; yanlış jeton 401", () => 
   assert.deepEqual(source.parseWebhook(JSON.stringify(payload), new Headers({ authorization: "yanlis" }), c), { error: "Webhook jetonu geçersiz.", status: 401 });
 });
 
+test("HTTP hataları anlamlı fırlatır: token 401, güncelleme 500, katalog 500", async () => {
+  const original = globalThis.fetch;
+  let fail: "" | "token" | "order" | "catalog" = "";
+  globalThis.fetch = (async (url: string | URL | Request, init?: RequestInit) => {
+    void init;
+    const u = String(url);
+    if (u.endsWith("/v2/oauth/token")) {
+      return fail === "token"
+        ? new Response(null, { status: 401 })
+        : new Response(JSON.stringify({ access_token: "tok", expires_in: 7200 }), { status: 200 });
+    }
+    if (u.endsWith("/catalog")) {
+      return fail === "catalog" ? new Response(null, { status: 500 }) : new Response(null, { status: 202 });
+    }
+    return fail === "order" ? new Response(null, { status: 500 }) : new Response(JSON.stringify({ ok: true }), { status: 200 });
+  }) as typeof fetch;
+  try {
+    const source = createYemeksepetiSource(true);
+
+    fail = "token";
+    await assert.rejects(
+      source.pushStatus!(conn(encodeConnectionCredentials({ mode: "partner", base: "https://ys.test", clientId: "id", clientSecret: "secret", chainId: "chain-1", vendorId: "vendor-1" })), "o1", "ready"),
+      /kimlik hatası: HTTP 401/,
+    );
+
+    fail = "order";
+    await assert.rejects(
+      source.reject(conn(encodeConnectionCredentials({ mode: "partner", base: "https://ys.test", clientId: "id", clientSecret: "secret", chainId: "chain-1", vendorId: "vendor-1" })), "o2", "x"),
+      /güncelleme hatası: HTTP 500/,
+    );
+
+    fail = "catalog";
+    await assert.rejects(
+      source.pushCatalog!(conn(encodeConnectionCredentials({ mode: "partner", base: "https://ys.test", clientId: "id", clientSecret: "secret", chainId: "chain-1", vendorId: "vendor-1" })), [{ code: "P1", name: "Pide", price: 1000, stock: null, active: true }]),
+      /katalog hatası: HTTP 500/,
+    );
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test("webhook: x-webhook-token kabul, bozuk gövde 400, başka mağaza filtrelenir", () => {
+  const source = createYemeksepetiSource(true);
+  const c = conn(encodeConnectionCredentials({ mode: "partner", base: "https://ys.test", clientId: "id", clientSecret: "secret", chainId: "chain-1", vendorId: "vendor-1", externalStoreId: "store-1" }));
+
+  const viaHeader = source.parseWebhook(JSON.stringify(payload), new Headers({ "x-webhook-token": "hook-secret" }), c);
+  assert.ok(Array.isArray(viaHeader) && viaHeader[0].externalId === payload.order_id);
+  assert.deepEqual(source.parseWebhook("{bozuk", new Headers({ authorization: "hook-secret" }), c), { error: "JSON değil.", status: 400 });
+
+  const other = conn(encodeConnectionCredentials({ mode: "partner", base: "https://ys.test", clientId: "id", clientSecret: "secret", chainId: "chain-1", vendorId: "vendor-1", externalStoreId: "baska-store" }));
+  assert.deepEqual(source.parseWebhook(JSON.stringify(payload), new Headers({ authorization: "hook-secret" }), other), []);
+});
+
 after(() => { delete process.env.AUTH_SECRET; });
