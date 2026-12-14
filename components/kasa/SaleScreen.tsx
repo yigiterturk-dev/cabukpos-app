@@ -279,9 +279,11 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
         <div className="min-w-0 space-y-3">
           <div role="group" aria-label={giftApplied ? "Hediye kartından kalan tutar için ödeme yöntemi" : "Ödeme yöntemini seçin"} className="grid gap-2 sm:grid-cols-3">
             {METHODS.map(({ m, label, Icon }) => (
-              <button key={m} type="button" disabled={payBase <= 0} onClick={() => all(m)} aria-pressed={mode === m}
-                className={`press flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-xl border px-3 py-3 text-center text-sm font-medium outline-none transition-[background-color,border-color,box-shadow] duration-[var(--dur-base)] focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:cursor-not-allowed disabled:opacity-40 ${mode === m ? "border-brand bg-brand-soft text-brand ring-2 ring-brand-ring" : "border-line bg-surface shadow-rest hover:border-line-strong hover:bg-surface-2"}`}>
-                <Icon aria-hidden className="size-6" />{label}
+              <button key={m} type="button" disabled={payBase <= 0} onClick={() => all(m)} aria-pressed={mode === m} aria-label={label}
+                className={`press flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl border px-3 py-3 text-center outline-none transition-[background-color,border-color,box-shadow] duration-[var(--dur-base)] focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:cursor-not-allowed disabled:opacity-40 ${mode === m ? "border-brand bg-brand-soft text-brand ring-2 ring-brand-ring" : "border-line bg-surface shadow-rest hover:border-line-strong hover:bg-surface-2"}`}>
+                <Icon aria-hidden className="size-7" />
+                <span className="text-base font-semibold leading-tight">{(label.replace(/^(Tamamı|Kalanı) /, "").charAt(0).toLocaleUpperCase("tr")) + label.replace(/^(Tamamı|Kalanı) /, "").slice(1)}</span>
+                <span className={`text-[11px] font-medium leading-tight ${mode === m ? "text-brand/80" : "text-muted"}`}>{giftApplied ? "kalan" : "tutarın tamamı"}</span>
               </button>
             ))}
           </div>
@@ -308,7 +310,8 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
             </div>
           </div>
           {due > 0 && (
-            <div className="flex flex-wrap gap-2 pl-[7.75rem]" role="group" aria-label={`Nakit hızlı tutar seçenekleri (${currencyUnit(currency)})`}>
+            <div className="flex flex-wrap items-center gap-2 sm:pl-[7.75rem]" role="group" aria-label={`Nakit hızlı tutar seçenekleri (${currencyUnit(currency)})`}>
+              <span className="w-full text-xs text-muted sm:w-auto">Hızlı tutar</span>
               <Button variant="secondary" size="sm" className="min-h-12" onClick={() => setCashK(due)}>Tam tutar</Button>
               {quickCash(due).map((k) => <Button key={k} variant="secondary" size="sm" className="min-h-12 tabular" onClick={() => setCashK(k)}>{bare(k).replace(",00", "")} {currencyUnit(currency)}</Button>)}
             </div>
@@ -413,7 +416,7 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
       <div className="mt-5">
         {invalidAmount && <p id={amountErrorId} className="mb-2 break-words rounded-xl bg-warn-soft px-4 py-3 text-sm text-warn" role="alert" aria-live="assertive">{settlementAnnouncement}</p>}
         {s.ok ? (
-          <div className="flex items-baseline justify-between rounded-xl bg-ok-soft px-4 py-3 text-ok"><span className="font-medium">Para üstü</span>{" "}<span className="tabular text-2xl font-semibold">{TL(s.change)}</span></div>
+          <div className="flex items-end justify-between gap-3 rounded-xl bg-ok-soft px-4 py-3 text-ok"><span className="pb-1 font-medium">Para üstü</span><span data-testid="para-ustu" className="tabular font-display text-4xl font-semibold leading-none">{TL(s.change)}</span></div>
         ) : payments.length > 0 ? (
           <div className="rounded-xl bg-warn-soft px-4 py-3 text-warn">
             <div className="flex items-baseline justify-between gap-3">

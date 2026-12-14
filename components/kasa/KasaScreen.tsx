@@ -45,7 +45,8 @@ export function KasaScreen({ meta, table, tabs, waiter, canPay, add, now, onBill
       await add(list.map((ev) => ({ tabId: tab.id, tableId: table.id, staffId: waiter.id, ev })));
       then?.();
     } catch (e) {
-      setError(e instanceof Error ? e.message : "İşlem kaydedilemedi; bağlantıyı kontrol edip yeniden deneyin.");
+      const message = e instanceof Error ? e.message : "";
+      setError(/yetki|izin|onay/i.test(message) ? message : "İşlem kaydedilemedi. Tekrar dene; sorun sürerse Takıldım'dan yardım al.");
     } finally {
       setBusy(false);
     }

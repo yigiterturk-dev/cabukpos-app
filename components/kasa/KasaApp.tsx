@@ -23,11 +23,13 @@ import { PLATFORM_NAMES } from "@/lib/core/platform";
 import type { Payment } from "@/lib/core/payment";
 import { createSync, type SyncStatus } from "@/lib/offline/sync";
 import type { LocalSale, Meta } from "@/lib/offline/state";
-import { ArrowLeft, ClipboardCheck, Inbox, Landmark, LayoutDashboard, LayoutGrid, LogOut, Printer, Bike, RotateCw, Undo2, Zap } from "lucide-react";
+import { ArrowLeft, ClipboardCheck, Inbox, Landmark, LayoutDashboard, LayoutGrid, LogOut, Printer, Bike, RotateCw, Undo2, Zap, LifeBuoy } from "lucide-react";
 import { Button, Card, Field, Input, LogoMark, Segmented } from "@/components/ui";
 import { InstallButton } from "@/components/InstallButton";
 import { ShiftReport, type ShiftReportData } from "@/components/ShiftReport";
 import { PinPad, type Cashier } from "./PinPad";
+import { FirstRunTips } from "./FirstRunTips";
+import { minutesSince } from "./useTabs";
 
 const MAX_SYNC_CASH_KURUS = MAX_PAYMENT_KURUS;
 import { RefundScreen } from "./RefundScreen";
@@ -69,6 +71,29 @@ function Center({ title, sub, logo, card, focusTitle = false, children }: { titl
         {children && (card ? <Card className="mt-6 p-6 shadow-raised">{children}</Card> : <div className="mt-8">{children}</div>)}
       </div>
     </main>
+  );
+}
+
+/** Kasa yazı boyutu: normal → büyük → çok büyük. Seçim cihazda kalır (html kök fontu). */
+function TextScaleButton() {
+  const [size, setSize] = useState(16);
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      let v = 16;
+      try { const n = Number(localStorage.getItem("cabukpos-yazi")); if ([16, 18, 20].includes(n)) v = n; } catch { /* özel mod */ }
+      setSize(v);
+      document.documentElement.style.fontSize = `${v}px`;
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+  const label = size === 16 ? "normal" : size === 18 ? "büyük" : "çok büyük";
+  return (
+    <button type="button" onClick={() => {
+      const next = size === 16 ? 18 : size === 18 ? 20 : 16;
+      setSize(next);
+      try { localStorage.setItem("cabukpos-yazi", String(next)); } catch { /* özel mod */ }
+      document.documentElement.style.fontSize = `${next}px`;
+    }} title={`Yazı boyutu: ${label}`} aria-label={`Yazı boyutunu değiştir (şu an ${label})`} className="press inline-flex size-11 items-center justify-center rounded-lg text-cream outline-none hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-brand-ring/60"><span aria-hidden className="text-[13px] font-semibold">Aa</span></button>
   );
 }
 
@@ -766,11 +791,11 @@ export function KasaApp({ paired = false }: { paired?: boolean }) {
   if (!meta.device) {
     if (status.syncing) return <Center title="Kasa açılıyor…" />;
     return (
-      <Center logo title="Bu kasayı tanımla" sub={status.online ? "Bu tarayıcıyı tek dokunuşla kasan yap. Başka bir cihaz için eşleme kodu da kullanabilirsin." : "İlk tanımlama için internet bağlantısı gerekir."} card>
+      <Center logo title="Bu cihazı kasa yap" sub={status.online ? "Tek dokunuşla bu tarayıcı kasa olur. Başka bir cihazı kasa yapacaksan kodla bağla." : "İlk tanımlama için internet bağlantısı gerekir."} card>
         <div className="space-y-3">
-          <Link href="/kasa/kurulum" className="press inline-flex min-h-14 w-full items-center justify-center rounded-xl bg-brand-action px-4 text-[15px] font-semibold text-white shadow-rest outline-none hover:bg-brand-action-hover hover:shadow-raised focus-visible:ring-4 focus-visible:ring-brand-ring/60">Bu cihazı kasam yap</Link>
-          <Link href="/kasa/eslestir" className="flex min-h-11 items-center justify-center rounded-xl border border-line px-4 text-sm text-brand">Eşleme koduyla bağla</Link>
-          <p className="text-center text-xs text-muted">Yönetim → Cihazlar → Kasa ekle</p>
+          <Link href="/kasa/kurulum" className="press inline-flex min-h-14 w-full items-center justify-center rounded-xl bg-brand-action px-4 text-[15px] font-semibold text-white shadow-rest outline-none hover:bg-brand-action-hover hover:shadow-raised focus-visible:ring-4 focus-visible:ring-brand-ring/60">Bu cihazı kasa yap</Link>
+          <Link href="/kasa/eslestir" className="flex min-h-11 items-center justify-center rounded-xl border border-line px-4 text-sm text-brand">Başka cihaz için kodla bağla</Link>
+          <p className="text-center text-xs text-muted">Kod: Yönetim → Cihazlar → Kasa ekle</p>
         </div>
       </Center>
     );
@@ -791,6 +816,7 @@ export function KasaApp({ paired = false }: { paired?: boolean }) {
   const bar = (nav?: React.ReactNode) => (
     <Bar tenant={d.tenantName} device={d.name} nav={nav}>
       <InstallButton />
+      {meta?.shift && <span data-testid="shift-open" className="inline-flex h-7 items-center gap-1.5 rounded-full bg-white/10 px-2.5 text-xs font-medium text-cream" title={`Vardiya ${minutesSince(meta.shift.openedAt, now)} dakika önce açıldı`}><span aria-hidden className="size-2 rounded-full bg-ok" />Vardiya açık · {minutesSince(meta.shift.openedAt, now)} dk</span>}
       <SyncBadge s={status} />
       {status.reset && (
         <>
@@ -807,6 +833,8 @@ export function KasaApp({ paired = false }: { paired?: boolean }) {
         </>
       )}
       <AgentBadge s={agentCfg ? agent : null} />
+      <TextScaleButton />
+      <a href="/yardim" title="Takıldım — yardım" className="press inline-flex min-h-12 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-cream outline-none hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-brand-ring/60"><LifeBuoy aria-hidden className="size-4" /><span className="sr-only sm:not-sr-only">Takıldım</span></a>
       {easyMode && view.name !== "home" && view.name !== "bugun" && <Button variant="ghost" className="min-h-12" onClick={() => { setEasySalon(false); setView({ name: "home" }); }}><ArrowLeft aria-hidden className="size-4" /><span className="sr-only sm:not-sr-only">Menü</span></Button>}
       {cashier && meta?.shift && (easyMode
         ? <Button variant="secondary" className="min-h-12" title="Uzman moda dön" onClick={() => runAdmin(() => { setEasy("0"); setEasySalon(false); setView({ name: "home" }); })}><LayoutDashboard aria-hidden className="size-4" /><span className="sr-only sm:not-sr-only">Uzman</span></Button>
@@ -949,7 +977,7 @@ export function KasaApp({ paired = false }: { paired?: boolean }) {
       return <BillScreen tab={tab} tableName={tables.find((t) => t.id === tab.tableId)?.name ?? ""} currency={d.currency} onPay={(part, id, p, b, tip, ex) => onTabPay(tab, part, id, p, b, tip, ex)}
         onReceipt={async (id) => { const s = await kasaDb().sales.get(id); if (s) setView({ name: "receipt", sale: s }); }} onBack={() => setView(tab.closed || !tab.tableId ? { name: "home" } : { name: "tab", tableId: tab.tableId })} />;
     }
-    return <SalonScreen areas={meta.catalog.areas ?? []} tables={tables} tabs={tabsApi.tabs} tabsLoaded={tabsApi.loaded} now={now} currency={d.currency} hasDraft={role === "garson" ? (id) => loadDraft(id).length > 0 : undefined} onOpen={(tableId) => setView({ name: "tab", tableId })} />;
+    return <><FirstRunTips tenant={d.tenantName} role={role} /><SalonScreen areas={meta.catalog.areas ?? []} tables={tables} tabs={tabsApi.tabs} tabsLoaded={tabsApi.loaded} now={now} currency={d.currency} hasDraft={role === "garson" ? (id) => loadDraft(id).length > 0 : undefined} onOpen={(tableId) => setView({ name: "tab", tableId })} /></>;
   };
   // Masa tanımlı değilse restoran kasası da doğrudan hızlı satışta açılır. Paket sekmesi restoran kasasında hep var (M6).
   const hasSalon = restoran && tables.length > 0;

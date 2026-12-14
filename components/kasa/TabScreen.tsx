@@ -165,6 +165,15 @@ export function TabScreen({ meta, onMeta, table, title, tabs, allTabs, waiter, c
   const productSearchRef = useRef<HTMLInputElement>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const [busy, setBusy] = useState(false);
+  // Yanlış dokunuş sigortası: gönderilmemiş satır silinince 8 sn "Geri al".
+  const [undo, setUndo] = useState<{ line: TabLine } | null>(null);
+  const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const armUndo = (line: TabLine) => {
+    setUndo({ line });
+    if (undoTimer.current) clearTimeout(undoTimer.current);
+    undoTimer.current = setTimeout(() => setUndo(null), 8000);
+  };
+  useEffect(() => () => { if (undoTimer.current) clearTimeout(undoTimer.current); }, []);
   const busyRef = useRef(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const openDialog = (next: Dialog) => { setActionError(null); setDialog(next); };
@@ -393,6 +402,16 @@ export function TabScreen({ meta, onMeta, table, title, tabs, allTabs, waiter, c
         </div>
       </aside>
 
+      {undo && (
+        <div role="status" aria-live="polite" className="fixed inset-x-4 bottom-4 z-[60] mx-auto flex max-w-md items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 shadow-pop">
+          <span className="min-w-0 flex-1 break-words text-sm text-ink"><span className="font-medium">{undo.line.name}</span> kaldırıldı.</span>
+          <button type="button" onClick={() => {
+            const line = undo.line;
+            setUndo(null);
+            void run([ev({ type: "add", lineId: crypto.randomUUID(), productId: line.productId, name: line.name, unitPrice: line.unitPrice, vatRate: line.vatRate, qtyMilli: line.qtyMilli, options: line.options, note: line.note, stationId: line.stationId })]);
+          }} className="press min-h-11 shrink-0 rounded-lg bg-brand-soft px-3 text-sm font-semibold text-brand outline-none hover:bg-brand-ring/40 focus-visible:ring-4 focus-visible:ring-brand-ring/60">Geri al</button>
+        </div>
+      )}
       {dialog?.k === "options" && (
         <OptionsDialog product={dialog.product} currency={meta.device?.currency} busy={busy} groups={(dialog.product.optionGroupIds ?? []).map((id) => groups.find((g) => g.id === id)).filter((g): g is OptionGroup => Boolean(g))}
           onClose={() => setDialog(null)} onAdd={(unit, opts, note, q) => void addLine(dialog.product, unit, opts, note, q)} />
@@ -402,7 +421,7 @@ export function TabScreen({ meta, onMeta, table, title, tabs, allTabs, waiter, c
           <div className="grid gap-2">
             {!dialog.line.sent ? (
               <>
-                <button type="button" disabled={busy} onClick={() => void run([ev({ type: "void", lineId: dialog.line.lineId, reason: "gönderilmeden silindi" })])} className={btn}>Sil</button>
+                <button type="button" disabled={busy} onClick={() => { const line = dialog.line; void run([ev({ type: "void", lineId: line.lineId, reason: "gönderilmeden silindi" })]).then((ok) => { if (ok) armUndo(line); }); }} className={btn}>Sil</button>
                 <button type="button" disabled={busy} onClick={() => openDialog({ k: "note", line: dialog.line })} className={btn}>Not ekle / değiştir</button>
               </>
             ) : dialog.line.paidMilli === 0 && (

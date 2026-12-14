@@ -11,6 +11,8 @@ import { SaleScreen, PayDialog, type OnSale, type OnPay, type PrintView } from "
 import { SalonScreen } from "@/components/kasa/SalonScreen";
 import { TabScreen } from "@/components/kasa/TabScreen";
 import { KasaScreen } from "@/components/kasa/KasaScreen";
+import { FirstRunTips } from "@/components/kasa/FirstRunTips";
+import { RegisterSetupForm } from "@/components/kasa/RegisterSetupForm";
 import { KitchenScreen } from "@/components/kasa/KitchenScreen";
 import { DeliveryBoard } from "@/components/kasa/DeliveryBoard";
 import { RefundScreen } from "@/components/kasa/RefundScreen";
@@ -141,7 +143,8 @@ export default function OnizlemePage() {
 
       {frame("Satış ekranı — market", <SaleScreen categories={cats} products={marketProducts} market onPay={okSale} onReceipt={noop} prints={{} as Record<string, PrintView>} autoFocusSearch={false} />, 640)}
       {frame("Satış ekranı — restoran", <SaleScreen categories={cats} products={restProducts} market={false} onPay={okSale} onReceipt={noop} prints={{} as Record<string, PrintView>} autoFocusSearch={false} />, 640)}
-      {frame("Salon (masa planı)", <SalonScreen areas={areas} tables={tables} tabs={tabs} now={now} onOpen={noop} callsEnabled={false} />, 480)}
+      {frame("Salon (masa planı) + ilk kullanım", <><FirstRunTips tenant="Yerel Demo" role="kasa" /><SalonScreen areas={areas} tables={tables} tabs={tabs} now={now} onOpen={noop} callsEnabled={false} /></>, 560)}
+      {frame("Kasa kurulumu (1. adım)", <div className="p-5"><RegisterSetupForm name="Mehmet Kasiyer" paired={false} pairedDeviceId={null} /></div>, 620)}
       {frame("Adisyon (masa detayı)", <TabScreen meta={meta} onMeta={noop} table={tables[0]} title="M1" tabs={[masaTab]} allTabs={tabs} waiter={{ id: "s1", name: "Ayşe Garson", role: "garson" }} canPay add={noAdd} now={now} onBill={noop} onBack={noop} />, 640)}
       {frame("Kasa hesap ekranı (sade)", <KasaScreen meta={meta} table={tables[0]} tabs={[masaTab]} waiter={{ id: "s2", name: "Mehmet Kasiyer", role: "kasiyer" }} canPay add={noAdd} now={now} onBill={noop} onAdvanced={noop} onBack={noop} />, 640)}
       {frame("Mutfak ekranı", <KitchenScreen meta={meta} tabs={tabs} now={now} add={noAdd} />, 480)}
