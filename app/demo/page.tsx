@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, Bot, Mic, Sparkles, Utensils } from "lucide-react";
+import { ArrowRight, Bot, Mic, Monitor, Sparkles, Utensils } from "lucide-react";
 import { SkipToContent } from "@/components/SkipToContent";
 
 export const metadata: Metadata = {
@@ -9,6 +9,13 @@ export const metadata: Metadata = {
 };
 
 const DEMOS = [
+  {
+    href: "/demo/kasa-alistirma",
+    icon: Monitor,
+    title: "Kasa alıştırması",
+    desc: "Garson siparişi, mutfağa gönderim ve hesabı kapatmayı gerçek ekranlarda dene. Kayıt tutulmaz.",
+    tag: "Kayıt yok",
+  },
   {
     href: "/demo/ai-siparis",
     icon: Utensils,
