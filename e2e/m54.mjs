@@ -70,7 +70,7 @@ try {
   await admin.goto(`${BASE}/yonetim/platformlar`);
   await admin.getByRole("combobox").click();
   await admin.getByRole("option", { name: "Kiosk / QR" }).click();
-  await admin.getByRole("button", { name: "Bağla" }).click();
+  await admin.getByRole("button", { name: "Bağla", exact: true }).click();
   await admin.getByTestId("kiosk-qr").waitFor();
   const codeText = await admin.locator("code", { hasText: "/menu/" }).first().innerText();
   const menuPath = codeText.match(/\/menu\/[^\s]+/)?.[0];

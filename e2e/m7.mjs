@@ -167,6 +167,7 @@ try {
   await kasa.fill("input[name=amount]", "0");
   await kasa.getByRole("button", { name: "Vardiyayı aç" }).click();
   await kasa.getByRole("button", { name: "M1, Boş" }).click();
+  await kasa.getByRole("button", { name: "Sipariş ekle" }).click();
   if (await kasa.getByRole("button", { name: /^(Un|Kıyma|Harç)\b/ }).count()) throw new Error("hammadde kasada görünüyor");
   const dlg = kasa.getByRole("dialog", { name: "Lahmacun" });
   await kasa.getByRole("button", { name: /Lahmacun 120,00/ }).first().click();

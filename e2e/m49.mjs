@@ -175,6 +175,7 @@ try {
   // — Kasa: S1'e S2'yi birleştir —
   await kasa.getByRole("button", { name: /^S1,/ }).click();
   await kasa.getByTestId("tab-remaining").getByText("100,00 ₺").waitFor();
+  await kasa.getByRole("button", { name: "Düzenle" }).click();
   await kasa.getByRole("button", { name: "Birleştir" }).click();
   const mergeDlg = kasa.getByRole("dialog", { name: "Masayı birleştir" });
   await mergeDlg.getByRole("button", { name: /^S2/ }).click();
@@ -184,7 +185,7 @@ try {
   await kasa.getByTestId("tab-remaining").getByText("180,00 ₺").waitFor();
 
   // — Bahşişli ödeme: 180 + 20 = 200 kart —
-  await kasa.getByRole("button", { name: "Hesap al / böl", exact: true }).click();
+  await kasa.getByRole("button", { name: "Hesabı kapat", exact: true }).click();
   await kasa.getByRole("button", { name: "Öde 180,00 ₺" }).click();
   await kasa.getByRole("textbox", { name: /Bahşiş/ }).fill("20");
   await kasa.getByRole("button", { name: "Tamamı kart" }).click();

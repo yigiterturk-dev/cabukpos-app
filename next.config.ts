@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // next dev'in AGENTS.md'ye otomatik "upgrade reminders" eklemesini kapat (depo temiz kalsın).
+  experimental: { agentUpgrade: false },
   allowedDevOrigins: ["127.0.0.1"],
   async headers() {
     const security = [

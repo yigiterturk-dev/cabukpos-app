@@ -10,6 +10,7 @@ import { kasaFmt } from "@/components/kasa/kasa-format";
 import { SaleScreen, PayDialog, type OnSale, type OnPay, type PrintView } from "@/components/kasa/SaleScreen";
 import { SalonScreen } from "@/components/kasa/SalonScreen";
 import { TabScreen } from "@/components/kasa/TabScreen";
+import { KasaScreen } from "@/components/kasa/KasaScreen";
 import { KitchenScreen } from "@/components/kasa/KitchenScreen";
 import { DeliveryBoard } from "@/components/kasa/DeliveryBoard";
 import { RefundScreen } from "@/components/kasa/RefundScreen";
@@ -142,6 +143,7 @@ export default function OnizlemePage() {
       {frame("Satış ekranı — restoran", <SaleScreen categories={cats} products={restProducts} market={false} onPay={okSale} onReceipt={noop} prints={{} as Record<string, PrintView>} autoFocusSearch={false} />, 640)}
       {frame("Salon (masa planı)", <SalonScreen areas={areas} tables={tables} tabs={tabs} now={now} onOpen={noop} callsEnabled={false} />, 480)}
       {frame("Adisyon (masa detayı)", <TabScreen meta={meta} onMeta={noop} table={tables[0]} title="M1" tabs={[masaTab]} allTabs={tabs} waiter={{ id: "s1", name: "Ayşe Garson", role: "garson" }} canPay add={noAdd} now={now} onBill={noop} onBack={noop} />, 640)}
+      {frame("Kasa hesap ekranı (sade)", <KasaScreen meta={meta} table={tables[0]} tabs={[masaTab]} waiter={{ id: "s2", name: "Mehmet Kasiyer", role: "kasiyer" }} canPay add={noAdd} now={now} onBill={noop} onAdvanced={noop} onBack={noop} />, 640)}
       {frame("Mutfak ekranı", <KitchenScreen meta={meta} tabs={tabs} now={now} add={noAdd} />, 480)}
       {frame("Paket panosu", <DeliveryBoard loaded meta={meta} onMeta={noop} tabs={tabs} now={now} add={noAdd} waiter={{ id: "s2", name: "Mehmet Kasiyer", role: "kasiyer" }} onNew={noop} onOpen={noop} onBill={noop} />, 560)}
       {frame("Kurye ekranı", <CourierScreen meta={meta} courier={{ id: "s3", name: "Ali Kurye" }} tabs={tabs} now={now} add={noAdd} onDeliver={async () => {}} onCloseShift={noop} />, 480)}

@@ -35,6 +35,7 @@ import { SaleScreen, type OnSale, type PrintView } from "./SaleScreen";
 import { onSyncNow, registerKasaSw, registerOutboxPeriodicDrain, registerOutboxSync } from "./sw-register";
 import { SalonScreen } from "./SalonScreen";
 import { TabScreen } from "./TabScreen";
+import { KasaScreen } from "./KasaScreen";
 import { GarsonScreen } from "./GarsonScreen";
 import { loadDraft } from "./garson-draft";
 import { BillScreen } from "./BillScreen";
@@ -52,7 +53,7 @@ import { BugunScreen } from "./BugunScreen";
 import { KolayScreen } from "./KolayScreen";
 import { beep } from "./beep";
 
-type View = { name: "home" } | { name: "sale" } | { name: "bugun" } | { name: "tab"; tableId: string } | { name: "bill"; tabId: string } | { name: "receipt"; sale: LocalSale } | { name: "gun-sonu" } | { name: "closed" } | { name: "iade" } | { name: "cekmece" } | { name: "safe-drop" }
+type View = { name: "home" } | { name: "sale" } | { name: "bugun" } | { name: "tab"; tableId: string } | { name: "tab-full"; tableId: string } | { name: "bill"; tabId: string } | { name: "receipt"; sale: LocalSale } | { name: "gun-sonu" } | { name: "closed" } | { name: "iade" } | { name: "cekmece" } | { name: "safe-drop" }
   | { name: "paket" } | { name: "yeni-paket" } | { name: "ptab"; tabId: string } | { name: "kurye-kapat" } | { name: "kurye-gun-sonu"; by: string }; // M6
 type PrintState = PrintView & { jobId?: string | null };
 
@@ -932,11 +933,14 @@ export function KasaApp({ paired = false }: { paired?: boolean }) {
   const waiter = { ...cashier, role: staffRole };
   const tables = meta.catalog.tables ?? [];
   const salonView = () => {
-    if (view.name === "tab") {
+    if (view.name === "tab" || view.name === "tab-full") {
       const table = tables.find((t) => t.id === view.tableId);
       if (!table) return null;
       if (role === "garson") return <GarsonScreen key={table.id} meta={meta} onMeta={setMeta} table={table} tabs={openTabsByTable(tabsApi.tabs).get(table.id) ?? []} allTabs={tabsApi.tabs} waiter={waiter} add={tabsApi.add} onBack={() => setView({ name: "home" })} />;
-      return <TabScreen key={table.id} meta={meta} onMeta={setMeta} table={table} title={table.name} tabs={openTabsByTable(tabsApi.tabs).get(table.id) ?? []} allTabs={tabsApi.tabs} waiter={waiter} canPay={role === "kasa" && Boolean(meta.shift)} add={tabsApi.add} now={now}
+      const tableTabs = openTabsByTable(tabsApi.tabs).get(table.id) ?? [];
+      if (view.name === "tab" && role === "kasa") return <KasaScreen key={table.id} meta={meta} table={table} tabs={tableTabs} waiter={waiter} canPay={Boolean(meta.shift)} add={tabsApi.add} now={now}
+        onBill={(tabId) => setView({ name: "bill", tabId })} onAdvanced={() => setView({ name: "tab-full", tableId: table.id })} onBack={() => setView({ name: "home" })} />;
+      return <TabScreen key={table.id} meta={meta} onMeta={setMeta} table={table} title={table.name} tabs={tableTabs} allTabs={tabsApi.tabs} waiter={waiter} canPay={role === "kasa" && Boolean(meta.shift)} add={tabsApi.add} now={now}
         onBill={(tabId) => setView({ name: "bill", tabId })} onBack={() => setView({ name: "home" })} />;
     }
     if (view.name === "bill") {
