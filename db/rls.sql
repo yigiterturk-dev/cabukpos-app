@@ -230,3 +230,11 @@ alter function public_menu_by_brand(uuid, text) owner to current_user;
 alter function public_product_photo(uuid, uuid) owner to current_user;
 alter function fiscal_pending_tenants() owner to current_user;
 alter function report_due_tenants(text, timestamptz) owner to current_user;
+-- Sahip değişince eski sahibin örtük EXECUTE hakkı düşer; uygulama rolüne açıkça ver.
+grant execute on function fiscal_doc_by_token(text) to cabukpos_app;
+grant execute on function public_menu_by_store(uuid) to cabukpos_app;
+grant execute on function public_tab_events(uuid, uuid) to cabukpos_app;
+grant execute on function public_menu_by_brand(uuid, text) to cabukpos_app;
+grant execute on function public_product_photo(uuid, uuid) to cabukpos_app;
+grant execute on function fiscal_pending_tenants() to cabukpos_app;
+grant execute on function report_due_tenants(text, timestamptz) to cabukpos_app;
