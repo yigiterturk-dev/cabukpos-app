@@ -1,7 +1,7 @@
 "use client";
 // Garson sipariş ekranı: ürüne dokun → − adet + → altta sabit "Mutfağa gönder" → masalara dön.
 // Kasadaki TabScreen'den farkı: seçimler gönderilene dek cihazda taslaktır; indirim/ikram/ödeme burada yok.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ChevronUp, Minus, MoreHorizontal, Plus, Search, X } from "lucide-react";
 import { HorizontalScrollRegion } from "@/components/HorizontalScrollRegion";
 import { addDraft, draftCount, draftEvents, draftTotal, stepDraft, DRAFT_MAX_QTY, type DraftLine } from "@/lib/core/draft";
@@ -50,13 +50,16 @@ export function GarsonScreen({ meta, onMeta, table, tabs, allTabs, waiter, add, 
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
+  useEffect(() => { window.scrollTo(0, 0); }, []); // masa listesi kaydırılmışken açılınca üstten başlasın
   const open = (next: Open | null) => { setError(null); setDialog(next); };
 
   const { categories, products: all } = meta.catalog;
   const groups = meta.catalog.optionGroups ?? [];
   const tables = meta.catalog.tables ?? [];
   const needle = normalizeSearchText((query ?? "").trim());
-  const products = all.filter((p) => p.kind === "adet" && (needle ? normalizeSearchText(p.name).includes(needle) : cat === null || p.categoryId === cat));
+  const catOrder = (p: KasaProduct) => { const i = categories.findIndex((c) => c.id === p.categoryId); return i < 0 ? categories.length : i; };
+  const products = all.filter((p) => p.kind === "adet" && (needle ? normalizeSearchText(p.name).includes(needle) : cat === null || p.categoryId === cat))
+    .sort((a, b) => catOrder(a) - catOrder(b)); // "Tümü" ve arama: kategori sırasıyla
   const live = tab?.lines.filter((l) => !l.voided) ?? [];
   const waiting = live.filter((l) => !l.sent && l.productId !== null); // kasadan girilip gönderilmemiş
   const ready = tab?.tickets.filter((k) => k.status === "hazir") ?? [];
