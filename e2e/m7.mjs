@@ -99,7 +99,7 @@ try {
   await admin.getByTestId("supplier-Toptancı").waitFor();
 
   await admin.goto(`${BASE}/yonetim/alislar`);
-  await choose(admin, admin.getByRole("combobox").first(), "Toptancı");
+  await choose(admin, admin.getByRole("combobox", { name: "Tedarikçi", exact: true }), "Toptancı");
   await admin.fill("input[name=docNo]", "F-1");
   await admin.getByRole("button", { name: "+ Kalem" }).click();
   const rows = admin.getByTestId("purchase-row");
