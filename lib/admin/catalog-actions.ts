@@ -7,6 +7,7 @@ import { requireWriter } from "@/lib/auth/session";
 import { audit } from "@/lib/audit";
 import { scopedStoreId } from "@/lib/admin/store-scope";
 import { parseProduct, type ProductValue } from "./catalog";
+import { parsePhoto } from "./photo";
 import { parseProductCsv, type ProductCsvRow } from "@/lib/core/product-csv";
 
 export type CatalogState = { error?: string; field?: string; savedAt?: number };
@@ -53,9 +54,13 @@ export async function saveProduct(id: string | null, _: CatalogState, form: Form
   const a = await requireWriter();
   if (id && !UUID.test(id)) return { error: "Ürün bulunamadı." };
   const f: Record<string, string> = {};
-  for (const k of ["name", "price", "vatRate", "categoryId", "barcodes", "kind", "plu", "trackStock", "quick", "sellable", "unit", "cost", "minStock", "yieldMilli"]) f[k] = String(form.get(k) ?? "");
+  for (const k of ["name", "description", "price", "vatRate", "categoryId", "barcodes", "kind", "plu", "trackStock", "quick", "sellable", "unit", "cost", "minStock", "yieldMilli"]) f[k] = String(form.get(k) ?? "");
   const p = parseProduct(f);
   if (!p.ok) return { error: p.error, field: p.field };
+  const photoRaw = String(form.get("photo") ?? "");
+  const removePhoto = form.get("removePhoto") === "on";
+  const photo = photoRaw ? parsePhoto(photoRaw) : null;
+  if (photo && !photo.ok) return { error: photo.error, field: "photo" };
   const P = schema.products;
   const salon = form.has("stationId"); // yalnız restoran formunda gelir
   const stationId = String(form.get("stationId") ?? "").trim() || null;
@@ -126,7 +131,16 @@ export async function saveProduct(id: string | null, _: CatalogState, form: Form
       await tx.insert(R).values({ tenantId: a.tenantId, storeId, productId, stationId })
         .onConflictDoUpdate({ target: [R.storeId, R.productId], set: { stationId } });
     }
-    await audit(tx, a.tenantId, `user:${a.id}`, id ? "product.update" : "product.create", { id, name: p.value.name, price: p.value.price });
+    if (productId) {
+      const I = schema.productImages;
+      if (photo && photo.ok) {
+        await tx.insert(I).values({ tenantId: a.tenantId, productId, mime: photo.value.mime, data: photo.value.data, updatedAt: new Date() })
+          .onConflictDoUpdate({ target: I.productId, set: { mime: photo.value.mime, data: photo.value.data, updatedAt: new Date() } });
+      } else if (removePhoto) {
+        await tx.delete(I).where(eq(I.productId, productId));
+      }
+    }
+    await audit(tx, a.tenantId, `user:${a.id}`, id ? "product.update" : "product.create", { id, name: p.value.name, price: p.value.price, photo: photo && photo.ok ? "set" : removePhoto ? "clear" : "keep" });
     return null;
   });
   if (err) return err;

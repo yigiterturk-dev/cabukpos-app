@@ -4,7 +4,10 @@ import type { Buyer, ChannelModes } from "../lib/core/fiscal";
 import { DEFAULT_MODES } from "../lib/core/fiscal";
 import type { RemovedLine } from "../lib/core/cart";
 import type { OkcSaleData } from "../lib/core/okc";
-import { pgTable, pgEnum, uuid, text, integer, boolean, timestamp, jsonb, uniqueIndex, index, bigserial, check, date, primaryKey } from "drizzle-orm/pg-core";
+import { pgTable, pgEnum, uuid, text, integer, boolean, timestamp, jsonb, uniqueIndex, index, bigserial, check, date, primaryKey, customType } from "drizzle-orm/pg-core";
+
+/** Ürün fotoğrafı baytları (bytea). Katalog sorguları bu kolonu seçmez; yalnız fotoğraf rotası okur. */
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType() { return "bytea"; } });
 
 export const vertical = pgEnum("vertical", ["restoran", "market"]);
 export const userRole = pgEnum("user_role", ["sahip", "mudur"]);
@@ -242,6 +245,7 @@ export const products = pgTable("products", {
   tenantId: tenantRef(),
   categoryId: uuid("category_id").references(() => categories.id, { onDelete: "set null" }),
   name: text("name").notNull(),
+  description: text("description"), // QR menü açıklaması (yalnız menüde görünür)
   price: integer("price").notNull(), // tartılıda kg fiyatı
   vatRate: integer("vat_rate").notNull(),
   barcodes: text("barcodes").array().notNull().default([]),
@@ -262,6 +266,15 @@ export const products = pgTable("products", {
   yieldMilli: integer("yield_milli"), // ara ürün: bir parti
   createdAt: ts("created_at").notNull().defaultNow(),
 }, (t) => [index("products_tenant_idx").on(t.tenantId), uniqueIndex("products_plu_uq").on(t.tenantId, t.plu)]);
+
+/** Ürün başına tek QR menü fotoğrafı. Ayrı tablo: katalog eşitlemesi megabayt taşımaz. */
+export const productImages = pgTable("product_images", {
+  tenantId: tenantRef(),
+  productId: uuid("product_id").primaryKey().references(() => products.id, { onDelete: "cascade" }),
+  mime: text("mime").notNull(),
+  data: bytea("data").notNull(),
+  updatedAt: ts("updated_at").notNull().defaultNow(),
+}, (t) => [index("product_images_tenant_idx").on(t.tenantId)]);
 
 /** Şube bazlı ürün görünürlüğü. Satır yoksa kiracı varsayılanı geçerli; active=false → yalnız bu şubede gizli (86). */
 export const storeProductSettings = pgTable("store_product_settings", {

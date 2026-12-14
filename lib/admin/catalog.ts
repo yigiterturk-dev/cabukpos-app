@@ -2,7 +2,7 @@
 import { isVatRate, parseTL, type VatRate } from "@/lib/core/money";
 import { parseQty, STOCK_UNITS, type StockUnit } from "@/lib/core/stock";
 
-export type ProductValue = { name: string; price: number; vatRate: VatRate; categoryId: string | null; barcodes: string[]; kind: "adet" | "tartili"; plu: string | null; trackStock: boolean; quick: boolean;
+export type ProductValue = { name: string; description: string | null; price: number; vatRate: VatRate; categoryId: string | null; barcodes: string[]; kind: "adet" | "tartili"; plu: string | null; trackStock: boolean; quick: boolean;
   /** M7: false = hammadde / ara ürün (kasada yok, stok takipli). cost kuruş/birim, minStock ve yieldMilli qtyMilli. */
   sellable: boolean; unit: StockUnit; cost: number | null; minStock: number | null; yieldMilli: number | null };
 type Out = { ok: true; value: ProductValue } | { ok: false; error: string; field: string };
@@ -13,6 +13,8 @@ const on = (v?: string) => v === "on" || v === "true";
 export function parseProduct(f: Record<string, string>): Out {
   const name = (f.name ?? "").trim();
   if (name.length < 2 || name.length > 80) return { ok: false, error: "Ürün adı 2-80 karakter.", field: "name" };
+  const description = (f.description ?? "").trim().replace(/\s+/g, " ") || null;
+  if (description && description.length > 300) return { ok: false, error: "Açıklama en fazla 300 karakter.", field: "description" };
   const sellable = f.sellable === undefined || f.sellable === "" || on(f.sellable);
   const price = !sellable && !(f.price ?? "").trim() ? 0 : parseTL(f.price ?? "");
   if (price === null || (sellable && price <= 0) || price < 0 || price > 10_000_000) return { ok: false, error: "Fiyat geçersiz (ör. 25,00).", field: "price" };
@@ -37,7 +39,7 @@ export function parseProduct(f: Record<string, string>): Out {
   const yieldMilli = !sellable && (f.yieldMilli ?? "").trim() ? parseQty(f.yieldMilli, unit) : null;
   if (!sellable && (f.yieldMilli ?? "").trim() && yieldMilli === null) return { ok: false, error: `Parti miktarı ${qtyErr} olmalı.`, field: "yieldMilli" };
   return { ok: true, value: {
-    name, price, vatRate: vat, categoryId, barcodes: [...new Set(parts)], kind: sellable ? kind : "adet", plu: sellable ? plu : null,
+    name, description, price, vatRate: vat, categoryId, barcodes: [...new Set(parts)], kind: sellable ? kind : "adet", plu: sellable ? plu : null,
     trackStock: sellable ? on(f.trackStock) : true, quick: sellable && on(f.quick), sellable, unit, cost, minStock, yieldMilli,
   } };
 }

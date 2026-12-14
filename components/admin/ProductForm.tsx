@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -13,11 +14,89 @@ const fieldErrorProps = (s: CatalogState, f: string) => s.field === f && s.error
   ? { "aria-invalid": true as const, "aria-describedby": `catalog-${f}-error` }
   : {};
 
-export type ProductInitial = { id: string; name: string; price: number; vatRate: number; categoryId: string | null; barcodes: string[]; kind: "adet" | "tartili"; plu: string | null; trackStock: boolean; quick: boolean; stationId?: string | null; optionGroupIds?: string[];
+export type ProductInitial = { id: string; name: string; description?: string | null; hasPhoto?: boolean; photoAt?: number | null; price: number; vatRate: number; categoryId: string | null; barcodes: string[]; kind: "adet" | "tartili"; plu: string | null; trackStock: boolean; quick: boolean; stationId?: string | null; optionGroupIds?: string[];
   sellable: boolean; unit: StockUnit; cost: number | null; minStock: number | null; yieldMilli: number | null };
 /** Restoran: ürüne bağlanabilecek istasyonlar ve seçenek grupları. */
 export type SalonChoices = { stations: Option[]; groups: Option[]; storeId: string | null };
-const FIELDS = ["name", "price", "vatRate", "categoryId", "barcodes", "kind", "plu", "unit", "cost", "minStock", "yieldMilli"];
+const FIELDS = ["name", "description", "price", "vatRate", "categoryId", "barcodes", "kind", "plu", "unit", "cost", "minStock", "yieldMilli", "photo"];
+const MAX_PHOTO_EDGE = 1200;
+
+/** Fotoğrafı tarayıcıda küçültüp JPEG veri URL'ine çevirir (yükleme ~50–250 KB kalır). */
+async function photoToDataUrl(file: File): Promise<string> {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("JPEG, PNG ya da WebP seçin.");
+  if (file.size > 12_000_000) throw new Error("Dosya çok büyük (en fazla 12 MB).");
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const scale = Math.min(1, MAX_PHOTO_EDGE / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth * scale));
+    const h = Math.max(1, Math.round(img.naturalHeight * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Fotoğraf işlenemedi; başka bir tarayıcı deneyin.");
+    ctx.drawImage(img, 0, 0, w, h);
+    return canvas.toDataURL("image/jpeg", 0.82);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function PhotoField({ initial, storeId, error }: { initial?: ProductInitial; storeId?: string | null; error?: boolean }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const [remove, setRemove] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const existing = !draft && !remove && initial?.hasPhoto && storeId
+    ? `/menu/${storeId}/foto/${initial.id}?v=${initial.photoAt ?? 0}`
+    : null;
+  const preview = draft ?? existing;
+  return (
+    <div className="sm:col-span-2">
+      <div className="mb-1.5 text-sm font-medium">Menü fotoğrafı</div>
+      <div className="flex flex-wrap items-start gap-3">
+        <div className={`grid size-24 shrink-0 place-items-center overflow-hidden rounded-xl border ${error ? "border-bad" : "border-line"} bg-surface-2`}>
+          {preview ? <img src={preview} alt="Ürün fotoğrafı önizlemesi" className="size-full object-cover" /> : <span className="px-2 text-center text-xs text-muted">Fotoğraf yok</span>}        </div>
+        <div className="min-w-0 flex-1 space-y-2">
+          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            setBusy(true);
+            setNotice(null);
+            try {
+              const url = await photoToDataUrl(file);
+              setDraft(url);
+              setRemove(false);
+              setNotice("Fotoğraf hazır; kaydedince menüye yansır.");
+            } catch (err) {
+              setNotice(err instanceof Error ? err.message : "Fotoğraf işlenemedi.");
+              if (fileRef.current) fileRef.current.value = "";
+            } finally {
+              setBusy(false);
+            }
+          }} className="block w-full max-w-sm text-sm text-ink-2 file:mr-3 file:min-h-11 file:rounded-lg file:border file:border-line file:bg-surface file:px-3 file:text-sm file:font-medium file:text-ink hover:file:bg-surface-2" />
+          <p className="text-xs text-muted">Kare ya da yatay çekim en iyi görünür. Yüklemede 1200 piksele küçültülür.</p>
+          <div className="flex flex-wrap items-center gap-3 text-sm">
+            {draft && <button type="button" onClick={() => { setDraft(null); setNotice(null); if (fileRef.current) fileRef.current.value = ""; }} className="min-h-11 underline outline-none hover:text-ink focus-visible:ring-4 focus-visible:ring-brand-ring/60">Seçimi kaldır</button>}
+            {!draft && initial?.hasPhoto && (
+              <label className="flex min-h-11 items-center gap-2">
+                <input type="checkbox" name="removePhoto" checked={remove} onChange={(e) => { setRemove(e.target.checked); setNotice(null); }} className="size-4 accent-[var(--color-brand)]" />
+                Fotoğrafı kaldır
+              </label>
+            )}
+            {notice && <span role="status" className="text-xs text-muted">{notice}</span>}
+          </div>
+        </div>
+      </div>
+      <input type="hidden" name="photo" value={draft ?? ""} />
+      {error && <p id="catalog-photo-error" className="mt-1 text-sm text-bad" role="alert" aria-live="assertive">Fotoğraf yüklenemedi; yeniden deneyin.</p>}
+    </div>
+  );
+}
 const money = (k: number | null | undefined) => (k == null ? "" : formatPlain(k));
 const qty = (q: number | null | undefined, u: StockUnit) => (q == null ? "" : formatQty(q, u).replace(/ (kg|lt)$/, ""));
 
@@ -62,6 +141,7 @@ function Fields({ s, initial, categories, salon, pending, currencyUnit }: { s: C
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <div><Field label="Ürün adı" hint="2–80 karakter"><Input name="name" defaultValue={initial?.name} minLength={2} maxLength={80} pattern=".*\S.*\S.*" required {...fieldErrorProps(s, "name")} /></Field><Err s={s} f="name" /></div>
+      <div className="sm:col-span-2"><Field label="Menü açıklaması" hint="İsteğe bağlı · en fazla 300 karakter · QR menüde ürünün altında görünür"><Textarea name="description" rows={2} maxLength={300} defaultValue={initial?.description ?? ""} {...fieldErrorProps(s, "description")} /></Field><Err s={s} f="description" /></div>
       <div>
         <RadioCards name="sellable" value={sellable ? "true" : "false"} set={(v) => { setSellable(v === "true"); setUnitValuesReviewed(false); }} label="Kasada satılır" items={[["true", "Evet"], ["false", "Hayır (hammadde / ara ürün)"]]} />
       </div>
@@ -113,6 +193,7 @@ function Fields({ s, initial, categories, salon, pending, currencyUnit }: { s: C
         </>
       )}
       </>)}
+      {sellable && <PhotoField initial={initial} storeId={salon?.storeId} error={s.field === "photo" && !!s.error} />}
       {stockUnitChanged && (
         <div className="rounded-lg border border-warn/30 bg-warn-soft p-3 text-sm text-warn sm:col-span-2 lg:col-span-1">
           <p role="status" aria-live="polite">Stok birimi değişti. Maliyet, kritik stok sınırı ve parti miktarını yeni {uLabel} birimine göre kontrol edin.</p>

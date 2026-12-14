@@ -9,7 +9,7 @@ import type { PayIntent, TabEv } from "@/lib/core/tab";
 import { upsertCustomer } from "@/lib/sync/apply";
 import { categoryStationForStore, loadStoreStationRoutes, productStationForStore } from "@/lib/core/station-routing";
 
-export type MenuItem = { id: string; name: string; price: Kurus; categoryId: string | null; kind: "adet" | "tartili" };
+export type MenuItem = { id: string; name: string; description: string | null; price: Kurus; categoryId: string | null; kind: "adet" | "tartili"; imageAt: number | null };
 export type MenuData = { tenant: string; vertical: "restoran" | "market"; store: string; categories: { id: string; name: string }[]; products: MenuItem[]; tables: { id: string; name: string }[] };
 
 export async function menuByStore(storeId: string): Promise<MenuData | null> {

@@ -47,13 +47,14 @@ export default async function Urunler({ searchParams }: { searchParams: Promise<
   const salon = restoran ? { stations, groups, storeId } : undefined;
   const catName = new Map(cats.map((c) => [c.id, c.name]));
   const editing = prods.find((p) => p.id === duzenle);
+  const editingPhoto = editing ? (await withTenant(a.tenantId, (tx) => tx.select({ at: schema.productImages.updatedAt }).from(schema.productImages).where(eq(schema.productImages.productId, editing.id)).limit(1)))[0] ?? null : null;
   const needle = normalizeSearchText(q.trim());
   const shown = prods.filter((p) => p.sellable !== raw && (!needle || normalizeSearchText(p.name).includes(needle) || p.barcodes.some((barcode) => barcode.includes(q.trim()))));
   const options = cats.map((c) => ({ value: c.id, label: c.name }));
   const encodedQuery = q.trim() ? encodeURIComponent(q.trim()) : "";
   const querySuffix = encodedQuery ? `&q=${encodedQuery}` : "";
   const soldTabHref = encodedQuery ? `/yonetim/urunler?q=${encodedQuery}` : "/yonetim/urunler";
-  const productInitial = editing && { stationId: productStationForStore(editing.id, editing.stationId, editing.categoryId ? categoryStations.get(editing.categoryId) ?? null : null, routes), optionGroupIds: links.filter((l) => l.productId === editing.id).map((l) => l.groupId), id: editing.id, name: editing.name, price: editing.price, vatRate: editing.vatRate, categoryId: editing.categoryId, barcodes: editing.barcodes, kind: editing.kind, plu: editing.plu, trackStock: editing.trackStock, quick: editing.quick, sellable: editing.sellable, unit: editing.unit, cost: editing.cost, minStock: editing.minStock, yieldMilli: editing.yieldMilli };
+  const productInitial = editing && { stationId: productStationForStore(editing.id, editing.stationId, editing.categoryId ? categoryStations.get(editing.categoryId) ?? null : null, routes), optionGroupIds: links.filter((l) => l.productId === editing.id).map((l) => l.groupId), id: editing.id, name: editing.name, description: editing.description, hasPhoto: Boolean(editingPhoto), photoAt: editingPhoto ? Math.floor(editingPhoto.at.getTime() / 1000) : null, price: editing.price, vatRate: editing.vatRate, categoryId: editing.categoryId, barcodes: editing.barcodes, kind: editing.kind, plu: editing.plu, trackStock: editing.trackStock, quick: editing.quick, sellable: editing.sellable, unit: editing.unit, cost: editing.cost, minStock: editing.minStock, yieldMilli: editing.yieldMilli };
   return (
     <>
       <ListWorkspace key={editing?.id ?? "new"} title="Ürünler" description="Fiyatlar KDV dahil. Kasada satıştaki ürünler görünür." editing={Boolean(editing)} closeHref={raw ? `/yonetim/urunler?tur=hammadde${querySuffix}` : soldTabHref} panels={[
