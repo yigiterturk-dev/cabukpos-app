@@ -11,6 +11,7 @@ import { stockUnitOf } from "@/lib/core/stock";
 import { categoryStationForStore, loadStoreStationRoutes, productStationForStore } from "@/lib/core/station-routing";
 import { CategoryForm, ProductForm } from "@/components/admin/ProductForm";
 import { BulkPhotoForm } from "@/components/admin/BulkPhotoForm";
+import { MenuPasteForm } from "@/components/admin/MenuPasteForm";
 import { ProductImportForm } from "@/components/admin/ProductImportForm";
 import { ConfirmActionForm } from "@/components/admin/ConfirmActionForm";
 import { PendingActionForm } from "@/components/admin/PendingActionForm";
@@ -65,6 +66,7 @@ export default async function Urunler({ searchParams }: { searchParams: Promise<
       <ListWorkspace key={editing?.id ?? "new"} title="Ürünler" description="Fiyatlar KDV dahil. Kasada satıştaki ürünler görünür." editing={Boolean(editing)} closeHref={raw ? `/yonetim/urunler?tur=hammadde${querySuffix}` : soldTabHref} panels={[
         { id: "product", label: "Ürün ekle", title: editing ? `Düzenle: ${editing.name}` : "Ürün ekle", size: "lg", content: <ProductForm key={editing?.id ?? "yeni"} categories={options} salon={salon} initial={productInitial} currencyUnit={currencyUnit} /> },
         { id: "import", label: "CSV aktar", title: "Toplu ürün aktar", size: "lg", content: <ProductImportForm /> },
+        { id: "paste", label: "Menüyü yapıştır", title: "Menü metninden ürün aktar", size: "lg", content: <MenuPasteForm /> },
         { id: "photos", label: "Toplu fotoğraf", title: "Toplu ürün fotoğrafı", size: "lg", content: <BulkPhotoForm products={prods.filter((p) => p.sellable).map((p) => ({ id: p.id, name: p.name }))} /> },
         { id: "categories", label: "Kategoriler", title: "Kategoriler", size: "lg", content: <><p className="mb-4 text-sm text-muted">Kasadaki sekmeler. Kategori silinince ürünler kategorisiz kalır.</p>
             {cats.length > 0 && (

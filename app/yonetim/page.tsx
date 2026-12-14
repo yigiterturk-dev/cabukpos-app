@@ -15,6 +15,7 @@ import { initialEvents } from "@/lib/tabs/stream";
 import { Badge, buttonClass, Card, Empty, PageHeader, TABLE_HEAD } from "@/components/ui";
 import { HorizontalScrollRegion } from "@/components/HorizontalScrollRegion";
 import { OrnekMenuButton } from "@/components/admin/OrnekMenuButton";
+import { ShareSummaryButton } from "@/components/admin/ShareSummaryButton";
 
 export const dynamic = "force-dynamic";
 const CHANNEL: Record<string, string> = { kasa: "Kasa", masa: "Masa", paket: "Paket", platform: "Platform" };
@@ -102,6 +103,14 @@ export default async function Bugun() {
   // Türkiye saatiyle selam: panoya her gelişte küçük bir sıcaklık dokunuşu.
   const hour = Number(new Intl.DateTimeFormat("tr-TR", { hour: "numeric", hour12: false, timeZone: "Europe/Istanbul" }).format(new Date()));
   const selam = hour >= 5 && hour < 12 ? "Günaydın" : hour >= 12 && hour < 18 ? "İyi günler" : hour >= 18 && hour < 23 ? "İyi akşamlar" : "İyi geceler";
+  const shareText = [
+    `${dateLabel} · gün özeti`,
+    `Ciro: ${formatTL(sum.now.gross)}`,
+    `Fiş: ${sum.now.count}`,
+    sum.now.avg === null ? null : `Ortalama: ${formatTL(sum.now.avg)}`,
+    restoran ? `Açık adisyon: ${open.length}${open.length ? ` · ${formatTL(openTotal)}` : ""}` : null,
+    "— ÇabukPOS",
+  ].filter(Boolean).join("\n");
 
   return (
     <>
@@ -110,6 +119,7 @@ export default async function Bugun() {
         desc={`${dateLabel} · iadeler düşülmüş brüt rakamlar`}
         actions={
           <div className="flex flex-wrap gap-2">
+            <ShareSummaryButton text={shareText} />
             <Link href="/kasa" className={buttonClass("primary")}><Monitor aria-hidden className="size-4" />Kasa ekranı</Link>
             <Link href="/yonetim/raporlar" className={buttonClass("secondary")}><ChartColumn aria-hidden className="size-4" />Tüm raporlar</Link>
           </div>

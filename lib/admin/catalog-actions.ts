@@ -169,6 +169,55 @@ export async function saveProductPhoto(productId: string, dataUrl: string): Prom
   return { ok: true };
 }
 
+export type PasteImportState = { error?: string; imported?: number; skipped?: string[]; savedAt?: number };
+
+/** Yapıştırılan menü metninden gelen satırları ürün olarak ekler (kategorileri ada göre bulur/oluşturur). */
+export async function importPastedProducts(payload: string): Promise<PasteImportState> {
+  const a = await requireWriter();
+  let rows: { name?: unknown; price?: unknown; category?: unknown }[];
+  try { rows = JSON.parse(payload); } catch { return { error: "Liste okunamadı; sayfayı yenileyip tekrar deneyin." }; }
+  if (!Array.isArray(rows) || rows.length === 0) return { error: "Aktarılacak satır yok." };
+  if (rows.length > 300) return { error: "Tek seferde en fazla 300 ürün aktarılabilir." };
+  const prepared: { value: ProductValue; category: string | null }[] = [];
+  for (const row of rows) {
+    const name = String(row.name ?? "").trim();
+    const price = String(row.price ?? "").trim();
+    const p = parseProduct({ name, price, vatRate: "10", barcodes: "", kind: "adet", sellable: "true" });
+    if (!p.ok) return { error: `${name || "Satır"}: ${p.error}` };
+    const category = String(row.category ?? "").trim().slice(0, 40) || null;
+    prepared.push({ value: p.value, category });
+  }
+  const result = await withTenant(a.tenantId, async (tx) => {
+    const C = schema.categories, P = schema.products;
+    const cats = await tx.select({ id: C.id, name: C.name }).from(C);
+    const catId = new Map(cats.map((c) => [c.name.toLocaleLowerCase("tr").trim(), c.id]));
+    const existing = new Set((await tx.select({ name: P.name }).from(P)).map((x) => x.name.toLocaleLowerCase("tr").trim()));
+    const skipped: string[] = [];
+    let imported = 0;
+    for (const item of prepared) {
+      const key = item.value.name.toLocaleLowerCase("tr").trim();
+      if (existing.has(key)) { skipped.push(item.value.name); continue; }
+      let categoryId: string | null = null;
+      if (item.category) {
+        const ckey = item.category.toLocaleLowerCase("tr").trim();
+        categoryId = catId.get(ckey) ?? null;
+        if (!categoryId) {
+          const [created] = await tx.insert(C).values({ tenantId: a.tenantId, name: item.category }).returning({ id: C.id });
+          categoryId = created.id;
+          catId.set(ckey, categoryId);
+        }
+      }
+      await tx.insert(P).values({ tenantId: a.tenantId, ...item.value, categoryId, sort: 0, costAt: null });
+      existing.add(key);
+      imported += 1;
+    }
+    await audit(tx, a.tenantId, `user:${a.id}`, "product.import", { source: "paste", imported, skipped: skipped.length });
+    return { imported, skipped };
+  });
+  revalidatePath("/yonetim/urunler");
+  return { ...result, savedAt: Date.now() };
+}
+
 export async function importProducts(_: ProductImportState, form: FormData): Promise<ProductImportState> {
   const a = await requireWriter();
   const upload = form.get("file");
