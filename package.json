@@ -66,13 +66,12 @@
     "follow-redirects": "^1.16.3",
     "jose": "^6.2.12",
     "lucide-react": "^1.48.0",
-    "next": "16.4.1",
+    "next": "16.5.1",
     "postgres": "^3.4.9",
     "qrcode": "^1.5.4",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "zod": "4.6.6",
-    "follow-redirects": "^1.16.3"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@cabukpos/acme-client-native": "file:vendor/acme-client-native",
@@ -85,7 +84,7 @@
     "drizzle-kit": "^0.31.11",
     "esbuild": "^0.28.2",
     "eslint": "^9",
-    "eslint-config-next": "16.4.1",
+    "eslint-config-next": "16.5.1",
     "fake-indexeddb": "^6.2.5",
     "playwright-core": "^1.63.0",
     "tailwindcss": "^4",
