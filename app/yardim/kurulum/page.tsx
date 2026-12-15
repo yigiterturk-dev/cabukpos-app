@@ -47,7 +47,7 @@ export default function KurulumRehberi() {
       <header className="flex flex-wrap items-center gap-3 print:hidden">
         <Link href="/" className="inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight"><LogoMark size="sm" />menemen.</Link>
         <Link href="/yardim" className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-medium text-ink-2 outline-none hover:bg-surface-2 focus-visible:ring-4 focus-visible:ring-brand-ring/60">Yardım merkezi</Link>
-        <a href="/kilavuz/cabukpos-kurulum.pdf" download className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-medium text-ink-2 outline-none hover:bg-surface-2 focus-visible:ring-4 focus-visible:ring-brand-ring/60"><FileText aria-hidden className="size-4" />PDF indir</a>
+        <a href="/kilavuz/menemen-kurulum.pdf" download className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-medium text-ink-2 outline-none hover:bg-surface-2 focus-visible:ring-4 focus-visible:ring-brand-ring/60"><FileText aria-hidden className="size-4" />PDF indir</a>
       </header>
 
       <section className="mt-8 print:mt-0">
