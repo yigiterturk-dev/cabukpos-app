@@ -82,7 +82,6 @@ export function LoginForm() {
       {displayState.error && <p ref={errorRef} id={mfaError ? "login-mfa-error" : credentialsError ? "login-credentials-error" : undefined} tabIndex={-1} className="break-words text-sm text-bad outline-none focus-visible:ring-4 focus-visible:ring-bad/30" role="alert" aria-live="assertive">{displayState.error}</p>}
       <Button type="submit" disabled={pending} size="lg" className="w-full">{pending ? "Giriş yapılıyor…" : "Giriş yap"}</Button>
       {pending && <p className="sr-only" role="status" aria-live="polite">Oturum açılıyor.</p>}
-      <p className="text-center text-sm text-muted">Yeni misiniz? <Link href="/kayit" className="font-medium text-brand hover:underline">İşletme hesabı açın</Link></p>
     </form>
   );
 }

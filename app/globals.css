@@ -183,3 +183,6 @@ html.dark body {
 @media print {
   html.dark { --color-canvas: #ffffff; --color-surface: #ffffff; --color-ink: #000000; --color-ink-2: #333333; --color-muted: #666666; }
 }
+
+/* Logo PNG koyu mürekkep; koyu temada açığa çevir */
+html.dark .logo-ink { filter: invert(1); }
