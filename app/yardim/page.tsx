@@ -33,7 +33,10 @@ export default function Yardim() {
       <SkipToContent />
       <header className="flex flex-wrap items-center gap-3">
           <Link href="/" className="inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight"><LogoMark size="sm" />ÇabukPOS</Link>
-        <Link href="/giris" className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-medium text-ink-2 outline-none hover:bg-surface-2 focus-visible:ring-4 focus-visible:ring-brand-ring/60">Panele git<ArrowRight aria-hidden className="size-4" /></Link>
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <Link href="/yardim/kurulum" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand-action px-3 text-sm font-semibold text-white outline-none hover:bg-brand-action-hover focus-visible:ring-4 focus-visible:ring-brand-ring/60">5 dakikada kurulum</Link>
+          <Link href="/giris" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-medium text-ink-2 outline-none hover:bg-surface-2 focus-visible:ring-4 focus-visible:ring-brand-ring/60">Panele git<ArrowRight aria-hidden className="size-4" /></Link>
+        </div>
       </header>
 
       <section className="mt-8">
