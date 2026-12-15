@@ -44,7 +44,7 @@ const ctx = { tenantId: tenant.id, storeId: f.store.id };
 test("kurye hesabı gerçek karma ödemeyi, para üstünü, iadeyi ve gece yarısını ayırır", async () => {
   const report = await courierAccount(ctx, "2026-10-24");
   assert.equal(report.rows.length, 1, "kasa cihazı ve başka şube rapora girmez");
-  assert.deepEqual(report.daily.byMethod, { nakit: 3000, kart: 10000, online: 30000, yemek_karti: 0, hediye_karti: 0 });
+  assert.deepEqual(report.daily.byMethod, { nakit: 3000, kart: 10000, online: 30000, yemek_karti: 0, hediye_karti: 0, veresiye: 0 });
   assert.equal(report.daily.refundTotal, 2000);
   assert.equal(report.reviewCount, 1, "inceleme bekleyen gerçek tahsilat gizlenmez");
   assert.equal(report.rows[0].summary.expectedCash, 18000, "önceki gün tahsilatı vardiya nakdine dahildir");

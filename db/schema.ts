@@ -13,7 +13,7 @@ export const vertical = pgEnum("vertical", ["restoran", "market"]);
 export const userRole = pgEnum("user_role", ["sahip", "mudur"]);
 export const staffRole = pgEnum("staff_role", ["kasiyer", "mudur", "garson", "kurye"]);
 export const deviceRole = pgEnum("device_role", ["kasa", "garson", "mutfak", "kurye"]);
-export const payMethod = pgEnum("pay_method", ["nakit", "kart", "yemek_karti", "online", "hediye_karti"]);
+export const payMethod = pgEnum("pay_method", ["nakit", "kart", "yemek_karti", "online", "hediye_karti", "veresiye"]);
 export const saleChannel = pgEnum("sale_channel", ["kasa", "masa", "paket", "platform"]);
 export const saleStatus = pgEnum("sale_status", ["kapandi", "iptal", "iade"]);
 export const productKind = pgEnum("product_kind", ["adet", "tartili"]);
@@ -288,6 +288,20 @@ export const storeProductSettings = pgTable("store_product_settings", {
   minStock: integer("min_stock"), // şube bazlı kritik stok eşiği (qtyMilli); null = products.min_stock varsayılanı
   updatedAt: ts("updated_at").notNull().defaultNow(),
 }, (t) => [uniqueIndex("store_product_settings_uq").on(t.storeId, t.productId)]);
+
+/** Cari (veresiye) defteri: satışta borç, tahsilatta alacak. Bakiye = borç − tahsilat. */
+export const customerLedger = pgTable("customer_ledger", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: tenantRef(),
+  storeId: uuid("store_id").notNull().references(() => stores.id, { onDelete: "cascade" }),
+  customerId: uuid("customer_id").notNull().references(() => customers.id, { onDelete: "cascade" }),
+  saleId: uuid("sale_id").references(() => sales.id, { onDelete: "set null" }),
+  kind: text("kind").notNull(), // borc | tahsilat
+  amount: integer("amount").notNull(),
+  note: text("note"),
+  createdBy: uuid("created_by").references(() => staff.id, { onDelete: "set null" }),
+  createdAt: ts("created_at").notNull().defaultNow(),
+}, (t) => [index("customer_ledger_customer_idx").on(t.tenantId, t.customerId, t.createdAt), check("customer_ledger_kind_ck", sql`${t.kind} in ('borc','tahsilat')`), check("customer_ledger_amount_ck", sql`${t.amount} > 0`)]);
 
 /** Müşteri memnuniyeti: sipariş sonrası ekrandan 1–5 yıldız + isteğe bağlı not. */
 export const feedback = pgTable("feedback", {

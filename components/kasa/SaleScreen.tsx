@@ -12,7 +12,7 @@ import type { KasaProduct } from "@/lib/offline/state";
 import type { Buyer } from "@/lib/core/fiscal";
 import { InvoiceForm } from "./InvoiceForm";
 import { SmsReceiptForm } from "./SmsReceiptForm";
-import { ArrowRight, Banknote, CheckCircle2, ChevronDown, ChevronRight, CreditCard, FileText, Plus, Printer, Scale, ScanBarcode, ShoppingBasket, Trash2, Utensils, X } from "lucide-react";
+import { ArrowRight, Banknote, CheckCircle2, ChevronDown, ChevronRight, CreditCard, FileText, HandCoins, Plus, Printer, Scale, ScanBarcode, ShoppingBasket, Trash2, Utensils, X } from "lucide-react";
 import { Badge, Button, Dialog, IconButton, Kbd } from "@/components/ui";
 import { capDiscount, pointsValue, type SaleExtrasInput } from "@/lib/loyalty";
 import { categoryTone } from "@/lib/ui/categoryTone";
@@ -48,6 +48,7 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
   const [cash, setCash] = useState("");
   const [card, setCard] = useState<string | null>(null);
   const [meal, setMeal] = useState<string | null>(null);
+  const [veresiye, setVeresiye] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const [buyer, setBuyer] = useState<Buyer | null>(null);
@@ -112,7 +113,7 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
   const payBase = Math.max(0, grand - giftApplied); // nakit/kart/yemek kartına kalan
   const payments: Payment[] = [];
   const add = (method: Payment["method"], v: string | null) => { const k = v === null ? null : parse(v); if (k) payments.push({ method, amount: k }); };
-  add("nakit", cash); add("kart", card); add("yemek_karti", meal);
+  add("nakit", cash); add("kart", card); add("yemek_karti", meal); add("veresiye", veresiye);
   if (giftApplied > 0) payments.push({ method: "hediye_karti", amount: giftApplied });
   const s = settle(grand, payments);
   const paid = payments.reduce((sum, payment) => sum + payment.amount, 0);
@@ -137,12 +138,12 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
     const frame = window.requestAnimationFrame(() => document.getElementById(submitButtonId)?.focus());
     return () => window.cancelAnimationFrame(frame);
   }, [error, pending, submitButtonId]);
-  const all = (m: "nakit" | "kart" | "yemek_karti") => { setError(null); const v = bare(payBase); setCash(m === "nakit" ? v : ""); setCard(m === "kart" ? v : null); setMeal(m === "yemek_karti" ? v : null); };
+  const all = (m: "nakit" | "kart" | "yemek_karti" | "veresiye") => { setError(null); const v = bare(payBase); setCash(m === "nakit" ? v : ""); setCard(m === "kart" ? v : null); setMeal(m === "yemek_karti" ? v : null); setVeresiye(m === "veresiye" ? v : null); };
   const other = (card === null ? 0 : parse(card) ?? 0) + (meal === null ? 0 : parse(meal) ?? 0);
   const due = Math.max(0, payBase - other); // nakitle kapanacak kalan
   const setCashK = (k: number) => { setError(null); setCash(bare(k)); };
   const full = bare(payBase);
-  const mode = payBase > 0 && (cash === full && card === null && meal === null ? "nakit" : !cash && card === full && meal === null ? "kart" : !cash && card === null && meal === full ? "yemek_karti" : null);
+  const mode = payBase > 0 && (cash === full && card === null && meal === null && veresiye === null ? "nakit" : !cash && card === full && meal === null && veresiye === null ? "kart" : !cash && card === null && meal === full && veresiye === null ? "yemek_karti" : !cash && card === null && meal === null && veresiye === full ? "veresiye" : null);
   const extrasSummary = [
     cust?.name,
     coupon ? `Kupon ${coupon.code}` : null,
@@ -157,6 +158,7 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
   };
   const submit = () => start(async () => {
     setError(null);
+    if (veresiye && !cust?.customerId) { setError("Veresiye için müşteri seçin; telefonla arayıp “Müşteriyi bul”a bas."); return; }
     const extras: SaleExtrasInput | undefined = cust || coupon || redeemDiscount > 0 || gift
       ? {
           customerId: cust?.customerId ?? null,
@@ -266,6 +268,7 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
     { m: "nakit" as const, label: giftApplied ? "Kalanı nakit" : "Tamamı nakit", Icon: Banknote },
     { m: "kart" as const, label: giftApplied ? "Kalanı kart" : "Tamamı kart", Icon: CreditCard },
     { m: "yemek_karti" as const, label: giftApplied ? "Kalanı yemek kartı" : "Tamamı yemek kartı", Icon: Utensils },
+    { m: "veresiye" as const, label: giftApplied ? "Kalanı veresiye" : "Tamamı veresiye", Icon: HandCoins },
   ];
   const amount = "tabular h-14 flex-1 rounded-xl border border-line bg-surface px-4 text-right text-2xl font-semibold outline-none transition-[border-color,box-shadow] hover:border-line-strong focus:border-brand focus:ring-4 focus:ring-brand-ring/50";
   return (
@@ -277,9 +280,9 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
       </>}>
       <fieldset disabled={pending || loyaltyBusy !== null} aria-busy={pending || loyaltyBusy !== null} className="m-0 grid min-w-0 gap-5 border-0 p-0 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-3">
-          <div role="group" aria-label={giftApplied ? "Hediye kartından kalan tutar için ödeme yöntemi" : "Ödeme yöntemini seçin"} className="grid gap-2 sm:grid-cols-3">
+          <div role="group" aria-label={giftApplied ? "Hediye kartından kalan tutar için ödeme yöntemi" : "Ödeme yöntemini seçin"} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {METHODS.map(({ m, label, Icon }) => (
-              <button key={m} type="button" disabled={payBase <= 0} onClick={() => all(m)} aria-pressed={mode === m} aria-label={label}
+              <button key={m} type="button" disabled={payBase <= 0} onClick={() => { if (m === "veresiye" && !cust?.customerId) { setError("Veresiye için önce müşteriyi bul: telefonu gir, “Müşteriyi bul”a bas."); document.getElementById(customerPhoneInputId)?.focus(); return; } all(m); }} aria-pressed={mode === m} aria-label={label}
                 className={`press flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl border px-3 py-3 text-center outline-none transition-[background-color,border-color,box-shadow] duration-[var(--dur-base)] focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:cursor-not-allowed disabled:opacity-40 ${mode === m ? "border-brand bg-brand-soft text-brand ring-2 ring-brand-ring" : "border-line bg-surface shadow-rest hover:border-line-strong hover:bg-surface-2"}`}>
                 <Icon aria-hidden className="size-7" />
                 <span className="text-base font-semibold leading-tight">{(label.replace(/^(Tamamı|Kalanı) /, "").charAt(0).toLocaleUpperCase("tr")) + label.replace(/^(Tamamı|Kalanı) /, "").slice(1)}</span>
@@ -287,6 +290,9 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
               </button>
             ))}
           </div>
+          {veresiye && (
+            <p className="rounded-xl border border-line bg-surface-2 px-3 py-2 text-sm text-ink-2">Veresiye · <span className="font-medium text-ink">{cust?.name ?? "Müşteri seçilmedi"}</span> <span className="tabular">({TL(parse(veresiye) ?? 0)})</span>{!cust && <span className="text-bad"> — müşteri gerekli</span>}</p>
+          )}
           <Button variant="secondary" className="min-h-12 w-full" disabled={payBase <= 0} onClick={() => {
             const cashPart = Math.min(payBase, Math.max(0, parse(cash) ?? 0));
             setCash(cashPart > 0 && cashPart < payBase ? bare(cashPart) : "");

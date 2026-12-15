@@ -17,7 +17,7 @@ export const countCash = (b: CashBreakdown): Kurus =>
   Object.entries(b).reduce((s, [v, n]) => s + Number(v) * Math.max(0, Math.floor(n ?? 0)), 0);
 
 export function summarizeShift(openingCash: Kurus, sales: ShiftSale[], drops: Kurus[] = []) {
-  const byMethod: Record<PayMethod, Kurus> = { nakit: 0, kart: 0, yemek_karti: 0, online: 0, hediye_karti: 0 };
+  const byMethod: Record<PayMethod, Kurus> = { nakit: 0, kart: 0, yemek_karti: 0, online: 0, hediye_karti: 0, veresiye: 0 };
   const byRate = new Map<VatRate, Kurus>();
   let gross = 0, saleCount = 0, refundCount = 0, refundTotal = 0;
   for (const s of sales) {

@@ -62,7 +62,7 @@ export const tabEv = z.discriminatedUnion("type", [
 ]);
 const paidLine = z.object({ lineId: uuid, qtyMilli: z.number().int().min(1).max(MAX_CART_LINE_QTY_MILLI), discount: kurus });
 
-const payMethod = z.enum(PAY_METHODS.map((m) => m.value) as ["nakit", "kart", "yemek_karti", "online", "hediye_karti"]);
+const payMethod = z.enum(PAY_METHODS.map((m) => m.value) as ["nakit", "kart", "yemek_karti", "online", "hediye_karti", "veresiye"]);
 
 export const syncDoc = z.discriminatedUnion("kind", [
   z.object({

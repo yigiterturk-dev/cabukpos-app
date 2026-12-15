@@ -75,8 +75,9 @@ export const PAY_INTENTS: { value: PayIntent; label: string }[] = [
 ];
 export const intentLabel = (v: DeliveryMethod | null) => v === "karma" ? "Karma ödeme" : PAY_INTENTS.find((x) => x.value === v)?.label ?? "";
 export function deliveryPaymentMethod(payments: Payment[]): DeliveryMethod {
-  const methods = [...new Set(payments.filter(p => p.amount > 0).map(p => p.method))];
-  return methods.length === 1 && methods[0] !== "hediye_karti" ? methods[0] : "karma";
+  const methods = [...new Set(payments.filter(p => p.amount > 0 && p.method !== "veresiye").map(p => p.method))];
+  const first = methods[0];
+  return methods.length === 1 && first !== "hediye_karti" && first !== "veresiye" ? first as DeliveryMethod : "karma";
 }
 
 /** Kuryenin üzerindeki nakit: teslim ettiği, nakit tahsil edilmiş siparişlerin toplamı. */

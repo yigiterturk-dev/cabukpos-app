@@ -224,6 +224,15 @@ async function write(tx: Tx, ctx: DeviceCtx, doc: SaleDoc | RefundDoc, c: Checke
   const recLines = c.lines.map((l) => ({ productId: l.known ? l.productId : null, qtyMilli: l.qtyMilli, options: l.options }));
   await tx.insert(schema.saleLines).values(c.lines.map((l, i) => ({ tenantId: ctx.tenantId, saleId: doc.id, productId: l.known ? l.productId : null, name: l.name, unitPrice: l.unitPrice, vatRate: l.vatRate, qtyMilli: l.qtyMilli, total: lineTotal(l), options: l.options ?? null, note: l.note ?? null, discount: l.discount ?? 0, cost: lineCost(recLines[i], r.byProduct, r.byOption, r.costOf) })));
   await tx.insert(schema.payments).values(payments.map((p) => ({ tenantId: ctx.tenantId, saleId: doc.id, method: p.method, amount: p.amount })));
+  // Veresiye satış → cari borç defteri (müşteri zorunlu; yoksa denetime yazılır).
+  const veresiyeAmount = payments.filter((p) => p.method === "veresiye").reduce((sum, p) => sum + p.amount, 0);
+  if (veresiyeAmount > 0) {
+    if (extra.customerId) {
+      await tx.insert(schema.customerLedger).values({ tenantId: ctx.tenantId, storeId: ctx.storeId, customerId: extra.customerId, saleId: doc.id, kind: "borc", amount: veresiyeAmount, note: "veresiye satış", createdBy: doc.staffId });
+    } else {
+      c.reasons.push("veresiye müşterisiz");
+    }
+  }
   const sign = extra.status === "iade" ? 1 : -1;
   const actor = `staff:${doc.staffId}`;
   const moves: (typeof schema.stockMovements.$inferInsert)[] = [];
@@ -533,11 +542,17 @@ async function applyRefund(tx: Tx, ctx: DeviceCtx, doc: RefundDoc): Promise<stri
   }
   // #33: asıl satış indirimliyse iade tutarına da oransal indirim yansır — aksi hâlde müşteri fazla para alır.
   const refundGoods = serverGoods ?? totals(c.lines).total;
-  const [origSale] = await tx.select({ total: schema.sales.total, tip: schema.sales.tip, discount: schema.sales.discount }).from(schema.sales).where(eq(schema.sales.id, doc.refundOf));
+  const [origSale] = await tx.select({ total: schema.sales.total, tip: schema.sales.tip, discount: schema.sales.discount, customerId: schema.sales.customerId }).from(schema.sales).where(eq(schema.sales.id, doc.refundOf));
   const origGoods = origSale ? origSale.total - origSale.tip : 0;
   const refundDiscount = origSale && origGoods > 0 ? Math.floor((refundGoods * origSale.discount) / origGoods) : 0;
   if (doc.payments[0].amount !== refundGoods - refundDiscount) c.reasons.push("iade ödemesi toplamla eşleşmiyor");
   await write(tx, ctx, doc, c, doc.payments, 0, { status: "iade", refundOf: doc.refundOf, approvedBy: doc.approvedBy, discount: refundDiscount });
+  // Veresiye satışın iadesi → cari alacağı azaltır (tahsilat kaydı).
+  const [veresiyePaid] = await tx.select({ amount: sql<number>`coalesce(sum(${schema.payments.amount}), 0)::int` }).from(schema.payments).where(and(eq(schema.payments.saleId, doc.refundOf), eq(schema.payments.method, "veresiye")));
+  const veresiyeCredit = Math.min(veresiyePaid?.amount ?? 0, refundGoods - refundDiscount);
+  if (veresiyeCredit > 0 && origSale?.customerId) {
+    await tx.insert(schema.customerLedger).values({ tenantId: ctx.tenantId, storeId: ctx.storeId, customerId: origSale.customerId, saleId: doc.id, kind: "tahsilat", amount: veresiyeCredit, note: "iade", createdBy: doc.staffId });
+  }
   await reverseSaleExtras(tx, ctx, doc);
   await onRefund(tx, ctx.tenantId, doc.refundOf, doc.id);
   return null;

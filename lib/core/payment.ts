@@ -6,12 +6,13 @@ export const PAY_METHODS = [
   { value: "kart", label: "Kart" },
   { value: "yemek_karti", label: "Yemek kartı", rare: true },
   { value: "hediye_karti", label: "Hediye kartı", rare: true },
+  { value: "veresiye", label: "Veresiye", rare: true, refundable: false },
   // M6: platformda/online ödenmiş paket; kasada seçilemez, raporda yalnız varsa görünür
   { value: "online", label: "Online", rare: true, internal: true },
 ] as const;
 /** Raporda gösterilecek yöntemler: sık olanlar her zaman, seyrekler yalnız tutar varsa. */
 export const shownMethods = (byMethod: Record<PayMethod, Kurus>) => PAY_METHODS.filter((m) => !("rare" in m) || byMethod[m.value] !== 0);
-export const SELECTABLE_METHODS = PAY_METHODS.filter((m) => !("internal" in m));
+export const SELECTABLE_METHODS = PAY_METHODS.filter((m) => !("internal" in m) && !("refundable" in m));
 export type PayMethod = (typeof PAY_METHODS)[number]["value"];
 export type Payment = { method: PayMethod; amount: Kurus };
 /** Payment amounts must fit the maximum serialized sync amount (1.000.000,00). */
