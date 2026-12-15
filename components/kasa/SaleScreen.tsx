@@ -12,7 +12,7 @@ import type { KasaProduct } from "@/lib/offline/state";
 import type { Buyer } from "@/lib/core/fiscal";
 import { InvoiceForm } from "./InvoiceForm";
 import { SmsReceiptForm } from "./SmsReceiptForm";
-import { ArrowRight, Banknote, CheckCircle2, ChevronDown, ChevronRight, CreditCard, FileText, HandCoins, Plus, Printer, Scale, ScanBarcode, ShoppingBasket, Trash2, Utensils, X } from "lucide-react";
+import { ArrowRight, Banknote, CheckCircle2, ChevronDown, ChevronRight, CreditCard, FileText, Plus, Printer, Scale, ScanBarcode, ShoppingBasket, Trash2, Utensils, X } from "lucide-react";
 import { Badge, Button, Dialog, IconButton, Kbd } from "@/components/ui";
 import { capDiscount, pointsValue, type SaleExtrasInput } from "@/lib/loyalty";
 import { categoryTone } from "@/lib/ui/categoryTone";
@@ -268,7 +268,6 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
     { m: "nakit" as const, label: giftApplied ? "Kalanı nakit" : "Tamamı nakit", Icon: Banknote },
     { m: "kart" as const, label: giftApplied ? "Kalanı kart" : "Tamamı kart", Icon: CreditCard },
     { m: "yemek_karti" as const, label: giftApplied ? "Kalanı yemek kartı" : "Tamamı yemek kartı", Icon: Utensils },
-    { m: "veresiye" as const, label: giftApplied ? "Kalanı veresiye" : "Tamamı veresiye", Icon: HandCoins },
   ];
   const amount = "tabular h-14 flex-1 rounded-xl border border-line bg-surface px-4 text-right text-2xl font-semibold outline-none transition-[border-color,box-shadow] hover:border-line-strong focus:border-brand focus:ring-4 focus:ring-brand-ring/50";
   return (
@@ -280,29 +279,27 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
       </>}>
       <fieldset disabled={pending || loyaltyBusy !== null} aria-busy={pending || loyaltyBusy !== null} className="m-0 grid min-w-0 gap-5 border-0 p-0 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-3">
-          <div role="group" aria-label={giftApplied ? "Hediye kartından kalan tutar için ödeme yöntemi" : "Ödeme yöntemini seçin"} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div role="group" aria-label={giftApplied ? "Hediye kartından kalan tutar için ödeme yöntemi" : "Ödeme yöntemini seçin"} className="grid grid-cols-3 gap-2">
             {METHODS.map(({ m, label, Icon }) => (
-              <button key={m} type="button" disabled={payBase <= 0} onClick={() => { if (m === "veresiye" && !cust?.customerId) { setError("Veresiye için önce müşteriyi bul: telefonu gir, “Müşteriyi bul”a bas."); document.getElementById(customerPhoneInputId)?.focus(); return; } all(m); }} aria-pressed={mode === m} aria-label={label}
-                className={`press flex min-h-24 flex-col items-center justify-center gap-1 rounded-xl border px-3 py-3 text-center outline-none transition-[background-color,border-color,box-shadow] duration-[var(--dur-base)] focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:cursor-not-allowed disabled:opacity-40 ${mode === m ? "border-brand bg-brand-soft text-brand ring-2 ring-brand-ring" : "border-line bg-surface shadow-rest hover:border-line-strong hover:bg-surface-2"}`}>
-                <Icon aria-hidden className="size-7" />
-                <span className="text-base font-semibold leading-tight">{(label.replace(/^(Tamamı|Kalanı) /, "").charAt(0).toLocaleUpperCase("tr")) + label.replace(/^(Tamamı|Kalanı) /, "").slice(1)}</span>
-                <span className={`text-[11px] font-medium leading-tight ${mode === m ? "text-brand/80" : "text-muted"}`}>{giftApplied ? "kalan" : "tutarın tamamı"}</span>
+              <button key={m} type="button" disabled={payBase <= 0} onClick={() => all(m)} aria-pressed={mode === m} aria-label={label}
+                className={`press flex min-h-20 flex-col items-center justify-center gap-2 rounded-xl border px-3 py-3 text-center outline-none transition-[background-color,border-color,color] duration-[var(--dur-base)] focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:cursor-not-allowed disabled:opacity-40 ${mode === m ? "border-ink bg-ink text-canvas" : "border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-2"}`}>
+                <Icon aria-hidden className="size-6" strokeWidth={1.75} />
+                <span className="text-[15px] font-medium leading-tight">{(label.replace(/^(Tamamı|Kalanı) /, "").charAt(0).toLocaleUpperCase("tr")) + label.replace(/^(Tamamı|Kalanı) /, "").slice(1)}</span>
               </button>
             ))}
           </div>
           {veresiye && (
             <p className="rounded-xl border border-line bg-surface-2 px-3 py-2 text-sm text-ink-2">Veresiye · <span className="font-medium text-ink">{cust?.name ?? "Müşteri seçilmedi"}</span> <span className="tabular">({TL(parse(veresiye) ?? 0)})</span>{!cust && <span className="text-bad"> — müşteri gerekli</span>}</p>
           )}
-          <Button variant="secondary" className="min-h-12 w-full" disabled={payBase <= 0} onClick={() => {
-            const cashPart = Math.min(payBase, Math.max(0, parse(cash) ?? 0));
-            setCash(cashPart > 0 && cashPart < payBase ? bare(cashPart) : "");
-            setCard(cashPart > 0 && cashPart < payBase ? bare(payBase - cashPart) : "");
-            setMeal(null); setError(null);
-            requestAnimationFrame(() => document.querySelector<HTMLInputElement>('input[name="amount-nakit"]')?.focus());
-          }} aria-pressed={card !== null && cash !== "" && mode === null}>Nakit + kart · Parçalı ödeme</Button>
           {card !== null && <p className="text-xs text-muted">Nakit ve kart tutarını ayrı girin. Kalanı kartla tamamlayabilirsiniz.</p>}
           {giftApplied > 0 && <p className="text-xs text-muted" role="status" aria-live="polite">{payBase > 0 ? `Hediye kartı ${TL(giftApplied)} karşıladı; kalan ${TL(payBase)} tutar seçilen yöntemle alınır.` : `Hediye kartı ${TL(giftApplied)} ile tutarın tamamı karşılandı; ek ödeme yok.`}</p>}
           <label className="flex items-center gap-3"><span className="w-24 shrink-0 text-sm font-medium text-ink-2 sm:w-28">Alınan nakit ({currencyUnit(currency)})</span><input name="amount-nakit" inputMode="decimal" maxLength={12} value={cash} onChange={(e) => { setCash(e.target.value); setError(null); }} onKeyDown={submitFromAmount} placeholder="0,00" aria-invalid={cashInvalid || undefined} aria-describedby={cashInvalid ? amountErrorId : undefined} className={`${amount} min-w-0 ${cashInvalid ? "border-bad focus:border-bad focus:ring-bad/50" : ""}`} /></label>
+          {due > 0 && (
+            <div className="flex flex-wrap items-center gap-2 sm:pl-[7.75rem]" role="group" aria-label={`Nakit hızlı tutar seçenekleri (${currencyUnit(currency)})`}>
+                            <Button variant="secondary" size="sm" className="min-h-11" onClick={() => setCashK(due)}>Tam tutar</Button>
+              {quickCash(due).map((k) => <Button key={k} variant="secondary" size="sm" className="min-h-11 tabular" onClick={() => setCashK(k)}>{bare(k).replace(",00", "")} {currencyUnit(currency)}</Button>)}
+            </div>
+          )}
           {card !== null && <label className="flex items-center gap-3"><span className="w-24 shrink-0 text-sm font-medium text-ink-2 sm:w-28">Kart ({currencyUnit(currency)})</span><input ref={cardAmountRef} name="amount-kart" inputMode="decimal" maxLength={12} value={card} onChange={(e) => { setCard(e.target.value); setError(null); }} onKeyDown={submitFromAmount} aria-invalid={cardInvalid || undefined} aria-describedby={cardInvalid ? amountErrorId : undefined} className={`${amount} min-w-0 ${cardInvalid ? "border-bad focus:border-bad focus:ring-bad/50" : ""}`} /><IconButton label="Kartı kaldır" onClick={() => { setCard(null); setError(null); requestAnimationFrame(() => addCardRef.current?.focus()); }}><X aria-hidden className="size-5" /></IconButton></label>}
           {meal !== null && <label className="flex items-center gap-3"><span className="w-24 shrink-0 text-sm font-medium text-ink-2 sm:w-28">Yemek kartı ({currencyUnit(currency)})</span><input ref={mealAmountRef} name="amount-yemek_karti" inputMode="decimal" maxLength={12} value={meal} onChange={(e) => { setMeal(e.target.value); setError(null); }} onKeyDown={submitFromAmount} aria-invalid={mealInvalid || undefined} aria-describedby={mealInvalid ? amountErrorId : undefined} className={`${amount} min-w-0 ${mealInvalid ? "border-bad focus:border-bad focus:ring-bad/50" : ""}`} /><IconButton label="Yemek kartını kaldır" onClick={() => { setMeal(null); setError(null); requestAnimationFrame(() => addMealRef.current?.focus()); }}><X aria-hidden className="size-5" /></IconButton></label>}
           <div className="flex flex-wrap items-center gap-3">
@@ -315,14 +312,14 @@ export function PayDialog({ total, onPay, onClose, onDone, currency }: { total: 
               {tip && <IconButton label="Bahşişi kaldır" onClick={() => { setTip(""); setError(null); }}><X aria-hidden className="size-5" /></IconButton>}
             </div>
           </div>
-          {due > 0 && (
-            <div className="flex flex-wrap items-center gap-2 sm:pl-[7.75rem]" role="group" aria-label={`Nakit hızlı tutar seçenekleri (${currencyUnit(currency)})`}>
-              <span className="w-full text-xs text-muted sm:w-auto">Hızlı tutar</span>
-              <Button variant="secondary" size="sm" className="min-h-12" onClick={() => setCashK(due)}>Tam tutar</Button>
-              {quickCash(due).map((k) => <Button key={k} variant="secondary" size="sm" className="min-h-12 tabular" onClick={() => setCashK(k)}>{bare(k).replace(",00", "")} {currencyUnit(currency)}</Button>)}
-            </div>
-          )}
-          <div className="flex flex-wrap gap-2 pt-1">
+          <div className="flex flex-wrap gap-1 border-t border-line pt-3">
+            <Button variant="ghost" size="sm" className="min-h-12" disabled={payBase <= 0} onClick={() => {
+            const cashPart = Math.min(payBase, Math.max(0, parse(cash) ?? 0));
+            setCash(cashPart > 0 && cashPart < payBase ? bare(cashPart) : "");
+            setCard(cashPart > 0 && cashPart < payBase ? bare(payBase - cashPart) : "");
+            setMeal(null); setError(null);
+            requestAnimationFrame(() => document.querySelector<HTMLInputElement>('input[name="amount-nakit"]')?.focus());
+          }} aria-pressed={card !== null && cash !== "" && mode === null}>Parçalı ödeme</Button>
             <Button variant="secondary" size="sm" className="min-h-12" disabled={cashInvalid || mealInvalid || payBase <= 0} onClick={() => {
               setCard(bare(Math.max(0, payBase - (parse(cash) ?? 0) - (meal === null ? 0 : parse(meal) ?? 0))));
               setError(null); requestAnimationFrame(() => cardAmountRef.current?.focus());

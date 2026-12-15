@@ -50,12 +50,12 @@ export default async function AbonelikFatura({ params }: { params: Promise<{ tok
         <article className="space-y-6">
           <header className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
             <div>
-              <div className="text-lg font-bold">{kunye.name}</div>
+              <div className="text-lg font-semibold">{kunye.name}</div>
               <div className="whitespace-pre-line">{kunye.address}</div>
               <div className="text-muted">{seller.taxOffice ? `${kunye.taxOffice} V.D. · ` : ""}{seller.taxId.length === 11 ? "TCKN" : "VKN"} {kunye.taxId}</div>
             </div>
             <div className="text-right">
-              <h1 className="text-xl font-bold tracking-wide">e-ARŞİV FATURA</h1>
+              <h1 className="text-xl font-semibold tracking-wide">e-ARŞİV FATURA</h1>
               <dl className="mt-2 grid grid-cols-[auto_auto] justify-end gap-x-3 gap-y-0.5">
                 <dt className="text-muted">Fatura no</dt><dd className="font-mono" data-testid="fiscal-number">{d.number}</dd>
                 <dt className="text-muted">Tarih</dt><dd>{dt(d.issuedAt ?? d.payment.paidAt ?? d.payment.createdAt)}</dd>
@@ -63,7 +63,7 @@ export default async function AbonelikFatura({ params }: { params: Promise<{ tok
             </div>
           </header>
           <section>
-            <h2 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">Alıcı</h2>
+            <h2 className="mb-1 text-sm font-medium text-muted">Alıcı</h2>
             <div className="font-medium">{d.buyer.name}</div>
             {d.buyer.address && <div className="whitespace-pre-line">{d.buyer.address}</div>}
             <div className="text-muted">{d.buyer.taxId.length === 10 ? "VKN" : "TCKN"} {d.buyer.taxId}</div>
@@ -85,7 +85,7 @@ export default async function AbonelikFatura({ params }: { params: Promise<{ tok
           </HorizontalScrollRegion>
           <div className="ml-auto w-full max-w-xs space-y-1 tabular-nums">
             <div className="flex justify-between"><span className="text-muted">KDV %20 (matrah {formatTL(netOf(d.payment.amount))})</span><span>{formatTL(d.payment.amount - netOf(d.payment.amount))}</span></div>
-            <div className="flex justify-between border-t border-line pt-1 text-base font-bold"><span>Genel toplam</span><span>{formatTL(d.payment.amount)}</span></div>
+            <div className="flex justify-between border-t border-line pt-1 text-base font-semibold"><span>Genel toplam</span><span>{formatTL(d.payment.amount)}</span></div>
           </div>
           <footer className="border-t border-line pt-3 text-xs text-muted">
             <div>ETTN: <span className="font-mono" data-testid="fiscal-ettn">{d.ettn}</span></div>

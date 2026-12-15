@@ -1,4 +1,5 @@
 "use client";
+import { kasaToast } from "./KasaToast";
 // Garson sipariş ekranı: ürüne dokun → − adet + → altta sabit "Mutfağa gönder" → masalara dön.
 // Kasadaki TabScreen'den farkı: seçimler gönderilene dek cihazda taslaktır; indirim/ikram/ödeme burada yok.
 import { useEffect, useRef, useState } from "react";
@@ -80,6 +81,7 @@ export function GarsonScreen({ meta, onMeta, table, tabs, allTabs, waiter, add, 
     const list = draftEvents(draft, waiting, Boolean(tab), () => crypto.randomUUID());
     if (!list.length || !(await run(list.map((e) => ev(e))))) return;
     setDraft([]);
+    if (list.some((e) => e.type === "send")) kasaToast(`${table.name} · mutfağa gönderildi`);
     onBack();
   };
   const put = (p: KasaProduct, unitPrice: number, options: DraftLine["options"], note: string | null, qty: number) => {

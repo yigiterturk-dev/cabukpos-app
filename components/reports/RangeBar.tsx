@@ -21,13 +21,12 @@ export function RangeBar({ sekme, range, csv, print = false, extra = {} }: { sek
         </nav>
       </div>
       <div className="flex min-w-0 flex-col gap-3 lg:ml-auto lg:shrink-0 lg:flex-row lg:items-end">
-        <form key={`${range.bas}-${range.bit}`} className="flex min-w-0 flex-wrap items-end gap-2">
+        <form key={`${range.bas}-${range.bit}`} className="flex min-w-0 flex-wrap items-end gap-2" title="Gelecek tarih seçilemez; 366 günü aşan aralık kısaltılır">
           <input type="hidden" name="sekme" value={sekme} />
           {Object.entries(extra).map(([k, v]) => v && <input key={k} type="hidden" name={k} value={v} />)}
           <label className="flex flex-col gap-1"><span className="text-xs text-muted">Başlangıç</span><input type="date" name="bas" max={today} defaultValue={range.bas} className="min-h-11 rounded-lg border border-line bg-surface px-3 py-2 outline-none focus:border-brand focus:ring-4 focus:ring-brand-ring/50" /></label>
           <label className="flex flex-col gap-1"><span className="text-xs text-muted">Bitiş</span><input type="date" name="bit" max={today} defaultValue={range.bit} className="min-h-11 rounded-lg border border-line bg-surface px-3 py-2 outline-none focus:border-brand focus:ring-4 focus:ring-brand-ring/50" /></label>
           <button type="submit" className={buttonClass("primary")}>Göster</button>
-          <p className="basis-full text-xs text-muted">Gelecek tarih seçilemez. Ters tarih aralığı otomatik sıralanır; 366 günü aşan aralık bitiş tarihinden geriye doğru kısaltılır.</p>
         </form>
         <span className="flex flex-wrap items-center gap-2">
           {print && <PrintButton />}

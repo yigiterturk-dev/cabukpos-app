@@ -100,7 +100,7 @@ function CodeBox({ s }: { s: DeviceState }) {
   return (
     <div ref={codeRef} tabIndex={-1} className="mt-4 rounded-xl border border-brand bg-brand-soft p-4 outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60" role="status" aria-live="polite">
       <div className="text-sm">{s.deviceName} için eşleme kodu</div>
-      <div data-testid="pairing-code" className="mt-1 font-mono text-3xl font-bold tracking-[0.3em] text-brand">{s.code}</div>
+      <div data-testid="pairing-code" className="mt-1 font-mono text-3xl font-semibold tracking-[0.3em] text-brand">{s.code}</div>
       <p className="mt-2 text-sm text-ink-2">Kasa cihazında <b>/kasa</b> adresini açıp bu kodu yazın. {new Date(s.expiresAt!).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" })} saatine kadar geçerli.</p>
     </div>
   );

@@ -5,7 +5,7 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-bricolage), var(--font-geist-sans), sans-serif;
+  --font-display: var(--font-geist-sans), sans-serif;
 }
 
 @theme {
@@ -13,33 +13,33 @@
   --color-canvas: #ffffff;
 
   /* Yüzeyler: kart neredeyse beyaz, dolgular kâğıdın tonlarında */
-  --color-surface: #fffefb;
-  --color-surface-2: #f7f4ee;
-  --color-surface-3: #eee8dc;
+  --color-surface: #ffffff;
+  --color-surface-2: #f5f5f4;
+  --color-surface-3: #eaeae8;
 
   /* Çizgi: sıcak gri-bej */
-  --color-line: #e5ded0;
-  --color-line-strong: #d2c8b4;
+  --color-line: #e3e3e1;
+  --color-line-strong: #c9c9c6;
 
   /* Mürekkep: espresso */
-  --color-ink: #241f19;
-  --color-ink-2: #5b5142;
-  --color-muted: #716656;
+  --color-ink: #141414;
+  --color-ink-2: #3b3b39;
+  --color-muted: #5c5c59;
 
   /* Marka: menemen — mürekkep siyahı, kare çerçeve; renk yalnız anlam taşır */
   /* Text and filled controls share a WCAG AA-safe brand color on light surfaces. */
-  --color-brand: #1c1814;
+  --color-brand: #141414;
   --color-brand-hover: #000000;
-  --color-brand-action: #1c1814;
+  --color-brand-action: #141414;
   --color-brand-action-hover: #000000;
-  --color-brand-soft: #f1eee8;
-  --color-brand-ring: #d8d1c4;
+  --color-brand-soft: #f0f0ef;
+  --color-brand-ring: #c9c9c6;
 
   /* Koyu krom: espresso yan panel */
-  --color-espresso: #221c15;
-  --color-espresso-2: #2e261c;
-  --color-cream: #ece4d4;
-  --color-cream-muted: #a2957f;
+  --color-espresso: #151515;
+  --color-espresso-2: #232323;
+  --color-cream: #f4f4f3;
+  --color-cream-muted: #b8b8b4;
 
   /* Anlam: metin ve yüzey çiftleri WCAG AA kontrastını korur. */
   --color-ok: #177245;
@@ -57,9 +57,9 @@
   --color-info-soft: #e8f2f8;
 
   /* Sıcak, katmanlı gölgeler — 3 kademeli yükseklik (dinlenme / yükseltilmiş / örtü) */
-  --shadow-rest: 0 1px 1px rgb(62 44 20 / 0.05), 0 1px 3px rgb(62 44 20 / 0.05);
-  --shadow-raised: 0 2px 4px -1px rgb(62 44 20 / 0.08), 0 8px 20px -6px rgb(62 44 20 / 0.10);
-  --shadow-overlay: 0 18px 48px -12px rgb(40 24 8 / 0.34), 0 6px 16px -6px rgb(40 24 8 / 0.18);
+  --shadow-rest: 0 1px 1px rgb(20 20 20 / 0.05), 0 1px 3px rgb(20 20 20 / 0.05);
+  --shadow-raised: 0 2px 4px -1px rgb(20 20 20 / 0.08), 0 8px 20px -6px rgb(20 20 20 / 0.10);
+  --shadow-overlay: 0 18px 48px -12px rgb(10 10 10 / 0.34), 0 6px 16px -6px rgb(10 10 10 / 0.18);
   /* geriye dönük adlar */
   --shadow-card: var(--shadow-rest);
   --shadow-pop: var(--shadow-overlay);
@@ -134,30 +134,30 @@ button:focus-visible, a:focus-visible, [role=tab]:focus-visible { outline: 2px s
 /* Printable invoices intentionally stay on white paper even when the app theme is dark. */
 .print-paper {
   color-scheme: light;
-  --color-ink: #241f19;
-  --color-ink-2: #5b5142;
-  --color-muted: #716656;
+  --color-ink: #141414;
+  --color-ink-2: #3b3b39;
+  --color-muted: #5c5c59;
 }
 
 /* #46: koyu tema — espresso gecesinde sıcak turuncu. Tercih localStorage "tema": acik | koyu | sistem (varsayılan). */
 html.dark {
   color-scheme: dark;
-  --color-canvas: #17120d;
-  --color-surface: #1e1913;
-  --color-surface-2: #251f17;
-  --color-surface-3: #2c251b;
-  --color-line: #3a3225;
-  --color-line-strong: #4d4230;
-  --color-ink: #ece4d4;
-  --color-ink-2: #c7bba3;
-  --color-muted: #9c927c;
-  --color-brand: #f2ece2;
+  --color-canvas: #111111;
+  --color-surface: #181818;
+  --color-surface-2: #1f1f1f;
+  --color-surface-3: #272727;
+  --color-line: #333333;
+  --color-line-strong: #454545;
+  --color-ink: #f0f0ef;
+  --color-ink-2: #c8c8c5;
+  --color-muted: #9d9d99;
+  --color-brand: #f4f4f3;
   --color-brand-hover: #ffffff;
   /* Filled dark controls keep white labels in both themes. */
-  --color-brand-action: #1c1814;
+  --color-brand-action: #141414;
   --color-brand-action-hover: #000000;
-  --color-brand-soft: #2b2620;
-  --color-brand-ring: #4b4438;
+  --color-brand-soft: #262626;
+  --color-brand-ring: #4a4a4a;
   --color-ok: #3fc483;
   --color-ok-soft: #14291c;
   --color-ok-action: #14663f;
@@ -186,3 +186,8 @@ html.dark body {
 
 /* Logo PNG koyu mürekkep; koyu temada açığa çevir */
 html.dark .logo-ink { filter: invert(1); }
+
+/* Kasa onay bildirimi: kısa yükselip belirir */
+@keyframes kasa-toast-in { from { opacity: 0; transform: translateY(6px); } }
+.kasa-toast { animation: kasa-toast-in var(--dur-base) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .kasa-toast { animation: none; } }

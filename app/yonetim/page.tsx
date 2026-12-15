@@ -26,10 +26,7 @@ function Stat({ label, value, now, before, testId }: { label: string; value: str
   const Trend = p === null ? Minus : p < 0 ? ArrowDownRight : p > 0 ? ArrowUpRight : Minus;
   return (
     <Card className="relative overflow-hidden p-5">
-      <div className="flex items-center justify-between gap-2">
-        <div className="text-xs font-semibold text-muted">{label}</div>
-        <span className="rounded-full bg-surface-3 px-2 py-1 text-[11px] font-medium text-muted">Bugün</span>
-      </div>
+      <div className="text-sm font-medium text-muted">{label}</div>
       <div className="mt-2 font-display text-[32px] font-semibold leading-none tracking-[-0.02em] tabular" data-testid={testId}>{value}</div>
       <div className={`mt-2 inline-flex items-center gap-1 text-xs tabular ${p === null ? "text-muted" : p < 0 ? "text-bad" : p > 0 ? "text-ok" : "text-muted"}`}>
         <Trend aria-hidden className="size-3.5" />
@@ -148,8 +145,8 @@ export default async function Bugun() {
         </Card>
       )}
       {!setupSteps.every((step) => step.done) && (
-        <Card className="mb-6 overflow-hidden border-brand-ring bg-brand-soft/30" data-testid="setup-guide">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-brand-ring/70 px-5 py-4">
+        <Card className="mb-6 overflow-hidden" data-testid="setup-guide">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-5 py-4">
             <div className="min-w-0 flex-1">
               <h2 className="break-words font-semibold">{selam}, {a.name.split(/\s+/)[0]} <span className="ml-1 text-sm font-normal text-muted">({setupDone}/{setupSteps.length} adım tamam)</span></h2>
               <p className="mt-1 break-words text-sm text-ink-2">Kasayı satışa hazırlamak için {setupSteps.length - setupDone} kısa adım kaldı. {nextSetupStep ? `Sıradaki: ${nextSetupStep.label}.` : ""} Her adım bir sayfa — doldur, dön, devam et.</p>
@@ -157,15 +154,15 @@ export default async function Bugun() {
             </div>
             <Link href={nextSetupStep?.href ?? "/kasa"} aria-label={nextSetupStep ? `Kuruluma devam et: ${nextSetupStep.label}` : "Kasayı aç"} className={`${buttonClass("primary", "lg")} shrink-0`}>Kuruluma devam et<ArrowRight aria-hidden className="size-4" /></Link>
           </div>
-          <div className="grid gap-px bg-brand-ring/60 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
             {setupSteps.map(({ label, href, done, Icon }, index) => (
-              <Link key={label} href={href} className="group flex items-center gap-3 bg-surface/75 px-5 py-4 outline-none transition hover:bg-surface focus-visible:ring-4 focus-visible:ring-brand-ring/60">
+              <Link key={label} href={href} className="group flex items-center gap-3 bg-surface px-5 py-4 outline-none transition-colors hover:bg-surface-2 focus-visible:ring-4 focus-visible:ring-brand-ring/60">
                 <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${done ? "bg-ok-soft text-ok" : "bg-brand-soft text-brand"}`}>
                   {done ? <CheckCircle2 aria-hidden className="size-5" /> : <Icon aria-hidden className="size-5" />}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs text-muted">Adım {index + 1}</span>
-                  <span className={`block text-sm font-medium ${done ? "text-muted line-through" : "text-ink"}`}>{label}</span>
+                  <span className={`block text-sm font-medium ${done ? "text-muted" : "text-ink"}`}>{label}</span>
                 </span>
                 {!done && <ArrowRight aria-hidden className="size-4 text-muted transition-transform group-hover:translate-x-0.5" />}
               </Link>

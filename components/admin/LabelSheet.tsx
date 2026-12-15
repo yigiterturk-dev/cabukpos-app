@@ -73,7 +73,7 @@ export function LabelSheet({ items, currency = "TRY" }: { items: LabelItem[]; cu
             <div className="line-clamp-2 text-[11pt] font-semibold leading-tight">{i.name}</div>
             <div className="flex items-end justify-between gap-2">
               <div>
-                <div className="tabular text-[20pt] font-bold leading-none">{formatMoney(i.price, currency)}</div>
+                <div className="tabular text-[20pt] font-semibold leading-none">{formatMoney(i.price, currency)}</div>
                 {i.kind === "tartili" && <div className="text-[8pt]">kg fiyatı{i.plu ? ` · PLU ${i.plu}` : ""}</div>}
               </div>
               {i.barcode && <Bars code={i.barcode} />}

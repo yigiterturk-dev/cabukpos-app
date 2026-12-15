@@ -24,7 +24,7 @@ function NavItem({ item, path, active, onSelect }: { item: NavItemData; path: st
       data-testid={`nav-${item.href.replaceAll("/", "-").replace(/^-/, "root")}`}
       className={`group flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm outline-none transition-[background-color,color,box-shadow] focus-visible:ring-4 focus-visible:ring-brand-ring/60 ${on ? "bg-white/[0.1] font-semibold text-cream shadow-rest ring-1 ring-inset ring-white/10" : "font-medium text-cream-muted hover:bg-white/[0.06] hover:text-cream"}`}
     >
-      <Icon aria-hidden className={`size-[18px] shrink-0 ${on ? "text-brand" : "text-cream-muted/80 group-hover:text-cream"}`} />
+      <Icon aria-hidden className={`size-[18px] shrink-0 ${on ? "text-cream" : "text-cream-muted group-hover:text-cream"}`} />
       <span className="truncate">{item.label}</span>
       {item.badge ? <span aria-label={`${item.badge} açık adisyon`} className="ml-auto min-w-5 shrink-0 rounded-full bg-brand-action px-1.5 text-center text-[10px] font-semibold leading-5 text-white">{item.badge > 99 ? "99+" : item.badge}</span> : on && <span aria-hidden className="ml-auto size-1.5 shrink-0 rounded-full bg-brand-action" />}
     </Link>
@@ -77,7 +77,7 @@ export function Nav({ vertical, storeCount, allStores, openTabs = 0, onNavigate:
   return (
     <nav aria-label="Yönetim" className="space-y-1">
       <div className="relative mb-3">
-        <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-cream-muted/70" />
+        <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-cream-muted" />
         <input
           ref={searchRef}
           value={q}

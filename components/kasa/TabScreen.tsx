@@ -1,4 +1,5 @@
 "use client";
+import { kasaToast } from "./KasaToast";
 import { staffCan, type StaffPermission } from "@/lib/core/staff-permissions";
 // Masa adisyonu: ürün ızgarası (seçenek penceresi), adisyon satırları, mutfağa gönder, taşı, ikram/indirim/iptal (müdür onayı), hesap.
 // Her dokunuş bir adisyon olayıdır (yerel + giden kutusu) → çökmede kaybolmaz, diğer cihazlara akışla gider.
@@ -227,12 +228,13 @@ export function TabScreen({ meta, onMeta, table, title, tabs, allTabs, waiter, c
       else if (events.some((event) => event.type === "send")) {
         const count = events.reduce((total, event) => total + (event.type === "send" ? event.lineIds.length : 0), 0);
         setActionNotice(`${count} ürün mutfağa gönderildi.`);
-      } else if (events.some((event) => event.type === "bill")) setActionNotice("Hesap isteği gönderildi.");
+        kasaToast(`${count} ürün mutfağa gönderildi`);
+      } else if (events.some((event) => event.type === "bill")) { setActionNotice("Hesap isteği gönderildi."); kasaToast("Hesap isteği gönderildi"); }
       else if (events.some((event) => event.type === "kitchen")) setActionNotice("Hazır ürün teslim edildi.");
       else if (events.some((event) => event.type === "discount")) setActionNotice("Adisyon indirimi kaydedildi.");
       else if (events.some((event) => event.type === "comp")) setActionNotice("İkram kaydedildi.");
       else if (events.some((event) => event.type === "merge" || event.type === "merge_away")) setActionNotice("Adisyonlar birleştirildi.");
-      else if (events.some((event) => event.type === "move")) setActionNotice("Masa taşındı.");
+      else if (events.some((event) => event.type === "move")) { setActionNotice("Masa taşındı."); kasaToast("Masa taşındı"); }
       else if (events.some((event) => event.type === "void")) setActionNotice("Ürün adisyondan kaldırıldı.");
       else if (events.some((event) => event.type === "close")) setActionNotice("Masa kapatıldı.");
       setDialog(null);

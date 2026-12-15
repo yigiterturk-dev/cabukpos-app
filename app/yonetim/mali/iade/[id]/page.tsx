@@ -44,7 +44,7 @@ export default async function IadeBelgesi({ params }: { params: Promise<{ id: st
       <Card className="mx-auto max-w-3xl p-8 print:border-0 print:p-0 print:shadow-none">
         {rn?.kind === "tutanak" ? (
           <article data-testid="refund-a4">
-            <h1 className="text-center text-xl font-bold tracking-wide">{rn.title}</h1>
+            <h1 className="text-center text-xl font-semibold tracking-wide">{rn.title}</h1>
             <dl className="mt-6 grid grid-cols-[minmax(8rem,10rem)_minmax(0,1fr)] gap-y-1.5 text-sm">
               {rn.rows.map(([k, v]) => <div key={k} className="contents"><dt className="text-muted">{k}</dt><dd className="break-all font-medium">{v}</dd></div>)}
             </dl>

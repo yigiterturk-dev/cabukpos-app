@@ -69,7 +69,7 @@ export default async function Raporlar({ searchParams }: { searchParams: Promise
 
   return (
     <>
-      <PageHeader title="Raporlar" desc={`${DESC[tab.key]}${tab.key === "musteriler" ? " · İşletme geneli" : storeName ? ` · ${storeName}` : " · Şube oluşturun"}`} />
+      <PageHeader title="Raporlar" desc={tab.key === "musteriler" ? "İşletme geneli" : storeName ?? "Şube oluşturun"} />
       <div className="mb-4 flex flex-wrap gap-2"><Link href="/yonetim/platform-hesap" className={buttonClass("secondary")}>Platform hakedişi</Link><Link href="/yonetim/kurye-hesap" className={buttonClass("secondary")}>Kurye hesabı</Link></div>
       {critical.length > 0 && (
         <Card className="mb-6 border-bad/25 bg-bad-soft p-4" data-testid="critical-card">
@@ -82,6 +82,7 @@ export default async function Raporlar({ searchParams }: { searchParams: Promise
           {REPORT_TABS.map((t) => <Link key={t.key} href={reportHref(t.key, t.range ? range : undefined)} aria-current={t.key === tab.key ? "page" : undefined} className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg border px-3 py-2 text-sm outline-none transition-colors focus-visible:ring-4 focus-visible:ring-brand-ring/60 ${t.key === tab.key ? "border-brand bg-brand-soft font-medium text-brand" : "border-line text-ink-2 hover:bg-surface-2"}`}>{t.label}</Link>)}
         </HorizontalScrollRegion>
       </nav>
+      <p className="mb-4 max-w-3xl text-sm text-muted">{DESC[tab.key]}</p>
       {tab.key === "musteriler" ? (
         <div className="mb-4"><Link className="inline-flex min-h-11 items-center rounded-lg border border-line px-3 py-2 text-sm outline-none hover:bg-surface-2 focus-visible:ring-4 focus-visible:ring-brand-ring/60" href="/yonetim/raporlar/csv?sekme=musteriler" download>CSV indir</Link></div>
       ) : tab.range ? <RangeBar sekme={tab.key} range={range} csv={tab.csv ? tab.key : null} print extra={tab.key === "urunler" ? { sirala: sp.sirala } : tab.key === "personel" ? { kisi: kisi ?? undefined } : {}} /> : null}

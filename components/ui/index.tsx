@@ -80,7 +80,7 @@ export function PageHeader({ title, desc, actions }: { title: string; desc?: str
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0 flex-1">
-        <h1 className="break-words font-display text-[26px] font-bold leading-tight tracking-[-0.02em] md:text-[30px]">{title}</h1>
+        <h1 className="break-words font-display text-[26px] font-semibold leading-tight tracking-[-0.02em] md:text-[30px]">{title}</h1>
         {desc && <p className="mt-1 max-w-3xl break-words text-sm text-muted">{desc}</p>}
       </div>
       {actions && <div className="flex max-w-full shrink-0 flex-wrap items-center justify-end gap-2">{actions}</div>}
@@ -111,10 +111,10 @@ export function Empty({ icon, action, children }: { icon?: ReactNode; action?: R
 
 /** Marka işareti: kor turuncu kare içinde Ç. Tüm yüzeylerde aynı. */
 export function LogoMark({ size = "md", className = "" }: { size?: "sm" | "md" | "lg"; className?: string }) {
-  const s = { sm: "size-7 rounded-[4px] text-xs border", md: "size-9 rounded-[5px] text-sm border-2", lg: "size-14 rounded-[7px] text-xl border-2" }[size];
-  return (
-    <span aria-hidden className={`grid shrink-0 place-items-center border-ink bg-surface font-display font-extrabold leading-none tracking-[-0.08em] text-ink shadow-rest ${s} ${className}`}>m.</span>
-  );
+  const s = { sm: "size-7", md: "size-9", lg: "size-14" }[size];
+  // Gerçek logo; beyaz zemin koyu yan panelde de okunur kalsın diye
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/menemen-logo.png" alt="" aria-hidden className={`shrink-0 rounded-[3px] bg-white object-contain p-px ${s} ${className}`} />;
 }
 
 /** Yönetim tablosu başlık satırı (thead) sınıfı: tüm listelerde aynı. */
@@ -166,7 +166,7 @@ export function StatCard({ label, value, hint, icon, tone = "neutral", className
       {icon && <span aria-hidden className={`grid size-10 shrink-0 place-items-center rounded-xl [&>svg]:size-5 ${TONE_CHIP[tone]}`}>{icon}</span>}
       <div className="min-w-0">
         <p className="truncate text-xs font-medium text-muted" title={label}>{label}</p>
-        <p className="tabular truncate font-display text-2xl font-bold leading-tight tracking-tight" title={typeof value === "string" ? value : undefined}>{value}</p>
+        <p className="tabular truncate font-display text-2xl font-semibold leading-tight tracking-tight" title={typeof value === "string" ? value : undefined}>{value}</p>
         {hint && <p className="truncate text-xs text-muted" title={typeof hint === "string" ? hint : undefined}>{hint}</p>}
       </div>
     </div>
@@ -182,7 +182,7 @@ export function ActionTile({ icon, title, desc, onClick, tone = "neutral", disab
       className={`press group flex flex-col items-start gap-3 rounded-2xl border border-line bg-surface p-4 text-left shadow-rest outline-none transition-[transform,box-shadow,border-color] duration-[var(--dur-base)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:border-line-strong hover:shadow-raised focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:pointer-events-none disabled:opacity-40 ${className}`}>
       <span aria-hidden className={`grid size-11 place-items-center rounded-xl [&>svg]:size-6 ${TONE_CHIP[tone]}`}>{icon}</span>
       <span className="min-w-0 max-w-full">
-        <span className="flex min-w-0 flex-wrap items-center gap-2 font-display text-lg font-bold tracking-tight">
+        <span className="flex min-w-0 flex-wrap items-center gap-2 font-display text-lg font-semibold tracking-tight">
           <span className="min-w-0 break-words">{title}</span>
           {badge && <span className="shrink-0">{badge}</span>}
         </span>

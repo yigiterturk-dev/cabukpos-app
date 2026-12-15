@@ -31,7 +31,7 @@ export default async function Fatura({ params }: { params: Promise<{ token: stri
     <main className="print-paper mx-auto w-full max-w-3xl bg-white px-4 py-8 text-sm text-ink print:max-w-none print:py-0">
       <style>{`@media print { @page { size: A4; margin: 14mm } body { background: #fff } }`}</style>
       {test && <div className="mb-4 rounded-lg border border-warn/40 bg-warn-soft p-3 text-center font-semibold text-warn" data-testid="test-band">TEST — mali değeri yoktur</div>}
-      {cancelled && <div className="mb-4 rounded-lg border border-bad/40 bg-bad-soft p-3 text-center text-lg font-bold tracking-wide text-bad">İPTAL EDİLDİ</div>}
+      {cancelled && <div className="mb-4 rounded-lg border border-bad/40 bg-bad-soft p-3 text-center text-lg font-semibold tracking-wide text-bad">İPTAL EDİLDİ</div>}
       {!ready ? (
         <section className="rounded-xl border border-line p-8 text-center">
           <h1 className="text-lg font-semibold">Faturanız hazırlanıyor</h1>
@@ -42,12 +42,12 @@ export default async function Fatura({ params }: { params: Promise<{ token: stri
         <article className="space-y-6">
           <header className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
             <div>
-              <div className="text-lg font-bold">{d.seller.name}</div>
+              <div className="text-lg font-semibold">{d.seller.name}</div>
               {d.seller.address && <div className="whitespace-pre-line">{d.seller.address}</div>}
               <div className="text-muted">{d.seller.taxOffice ? `${d.seller.taxOffice} V.D. · ` : ""}{d.seller.taxId?.length === 11 ? "TCKN" : "VKN"} {d.seller.taxId}</div>
             </div>
             <div className="text-right">
-              <h1 className="text-xl font-bold tracking-wide">e-ARŞİV FATURA</h1>
+              <h1 className="text-xl font-semibold tracking-wide">e-ARŞİV FATURA</h1>
               <dl className="mt-2 grid grid-cols-[auto_auto] justify-end gap-x-3 gap-y-0.5">
                 <dt className="text-muted">Fatura no</dt><dd className="font-mono" data-testid="fiscal-number">{d.number}</dd>
                 <dt className="text-muted">Tarih</dt><dd>{dt(d.issuedAt ?? d.sale.createdAt)}</dd>
@@ -56,7 +56,7 @@ export default async function Fatura({ params }: { params: Promise<{ token: stri
             </div>
           </header>
           <section>
-            <h2 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">Alıcı</h2>
+            <h2 className="mb-1 text-sm font-medium text-muted">Alıcı</h2>
             <div className="font-medium">{d.buyer.name}</div>
             {d.buyer.address && <div className="whitespace-pre-line">{d.buyer.address}</div>}
             <div className="text-muted">{d.buyer.taxId.length === 10 ? "VKN" : "TCKN"} {d.buyer.taxId}</div>
@@ -86,7 +86,7 @@ export default async function Fatura({ params }: { params: Promise<{ token: stri
             ))}
             {!!d.sale.tip && <div className="flex justify-between"><span className="text-muted">Bahşiş (bu belgeye dahil değildir)</span><span>{formatTL(d.sale.tip)}</span></div>}
             {!!d.sale.discount && <div className="flex justify-between"><span className="text-muted">İndirim (kupon/puan)</span><span>-{formatTL(d.sale.discount)}</span></div>}
-            <div className="flex justify-between border-t border-line pt-1 text-base font-bold"><span>Genel toplam</span><span>{formatTL(d.sale.total - (d.sale.tip ?? 0) - d.sale.discount)}</span></div>
+            <div className="flex justify-between border-t border-line pt-1 text-base font-semibold"><span>Genel toplam</span><span>{formatTL(d.sale.total - (d.sale.tip ?? 0) - d.sale.discount)}</span></div>
           </div>
           <footer className="border-t border-line pt-3 text-xs text-muted">
             <div>ETTN: <span className="font-mono" data-testid="fiscal-ettn">{d.ettn}</span></div>

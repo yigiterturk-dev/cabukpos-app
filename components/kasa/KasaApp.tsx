@@ -228,7 +228,7 @@ function MoneyForm({ label, hint, submit, pendingMessage, onSubmit, defaultValue
         }
       }}
     >
-      <Field label={label} hint={hint ?? `En fazla 1.000.000 ${currencyUnit(currency)}.${positive ? " Sıfırdan büyük olmalı." : ""}`}><Input ref={amountRef} name="amount" inputMode="decimal" maxLength={12} value={amount} onChange={(e) => { setAmount(e.target.value); setError(null); setAmountInvalid(false); }} disabled={busy} aria-invalid={amountInvalid || undefined} aria-describedby={amountInvalid ? errorId : undefined} className={`tabular h-14 text-right text-2xl font-semibold disabled:cursor-wait disabled:opacity-50 ${amountInvalid ? "border-bad focus:border-bad focus:ring-bad/40" : ""}`} required /></Field>
+      <Field label={label} hint={hint ?? `En fazla 1.000.000 ${currencyUnit(currency)}.${positive ? " Sıfırdan büyük olmalı." : ""}`}><Input ref={amountRef} name="amount" inputMode="decimal" placeholder="0,00" autoFocus maxLength={12} value={amount} onChange={(e) => { setAmount(e.target.value); setError(null); setAmountInvalid(false); }} disabled={busy} aria-invalid={amountInvalid || undefined} aria-describedby={amountInvalid ? errorId : undefined} className={`tabular h-14 text-right text-2xl font-semibold disabled:cursor-wait disabled:opacity-50 ${amountInvalid ? "border-bad focus:border-bad focus:ring-bad/40" : ""}`} required /></Field>
       {error && <p id={errorId} className="break-words text-sm text-bad" role="alert" aria-live="assertive">{error}</p>}
       {busy && <p className="sr-only" role="status" aria-live="polite">{pendingMessage}</p>}
       <Button id={submitButtonId} type="submit" size="lg" disabled={busy} className="w-full">{busy ? "Kaydediliyor…" : submit}</Button>
@@ -414,8 +414,8 @@ function Receipt({ meta, sale, onBack, onPrinted }: { meta: Meta; sale: LocalSal
       {msg && <p className="p-2 text-center text-sm print:hidden" role="status">{msg}</p>}
       <article className="mx-auto my-6 w-[80mm] bg-surface p-[4mm] font-mono shadow-card print:shadow-none text-[12px] leading-snug print:my-0 print:p-[4mm]">
         <header className="text-center">
-          <div className="text-[14px] font-bold">{d.tenantName}</div>
-          {sale.refund && <div className="mt-1 text-[14px] font-bold">İADE FİŞİ</div>}
+          <div className="text-[14px] font-semibold">{d.tenantName}</div>
+          {sale.refund && <div className="mt-1 text-[14px] font-semibold">İADE FİŞİ</div>}
           {d.storeName && <div>{d.storeName}</div>}
           {d.storeAddress && <div>{d.storeAddress}</div>}
         </header>
@@ -440,14 +440,14 @@ function Receipt({ meta, sale, onBack, onPrinted }: { meta: Meta; sale: LocalSal
           <thead><tr><th scope="col" className="text-left font-normal">Oran</th><th scope="col" className="text-right font-normal">Matrah</th><th scope="col" className="text-right font-normal">KDV</th></tr></thead>
           <tbody>{sale.vat.map((v) => <tr key={v.rate}><td>%{v.rate}</td><td className="text-right">{TL(v.net)}</td><td className="text-right">{TL(v.vat)}</td></tr>)}</tbody>
         </table>
-        <div className="mt-1 flex justify-between border-t border-dashed border-ink pt-1 text-[14px] font-bold"><span>{sale.refund ? "İADE TOPLAMI" : "TOPLAM"}</span><span>{TL(sale.total)}</span></div>
+        <div className="mt-1 flex justify-between border-t border-dashed border-ink pt-1 text-[14px] font-semibold"><span>{sale.refund ? "İADE TOPLAMI" : "TOPLAM"}</span><span>{TL(sale.total)}</span></div>
         <div className="mt-1">
           {sale.payments.map((p) => <div key={p.method} className="flex justify-between"><span>{sale.refund ? `İade (${payLabel(p.method)})` : payLabel(p.method)}</span><span>{TL(p.amount)}</span></div>)}
           {sale.change > 0 && <div className="flex justify-between"><span>Para üstü</span><span>{TL(sale.change)}</span></div>}
         </div>
         {fiscal && (
           <div className="mt-2 border-t border-dashed border-ink pt-1" data-testid="receipt-fiscal">
-            {fiscal.title && <div className="text-center font-bold">{fiscal.title}</div>}
+            {fiscal.title && <div className="text-center font-semibold">{fiscal.title}</div>}
             {fiscal.rows.map(([k, v]) => <div key={k} className="flex justify-between gap-2"><span>{k}</span><span className="text-right">{v}</span></div>)}
             {fiscal.notes.map((n) => <div key={n} className="break-all">{n}</div>)}
             {!fiscal.notes.some((n) => n.includes(fiscal.url)) && <a href={fiscal.url} className="block break-all underline print:no-underline">{fiscal.url}</a>}
@@ -456,7 +456,7 @@ function Receipt({ meta, sale, onBack, onPrinted }: { meta: Meta; sale: LocalSal
         {rn?.kind === "note" && <p className="mt-2 border-t border-dashed border-ink pt-1">{rn.text}</p>}
         {rn?.kind === "tutanak" && (
           <div className="mt-2 border-t border-dashed border-ink pt-1" data-testid="refund-note">
-            <div className="text-center font-bold">{rn.title}</div>
+            <div className="text-center font-semibold">{rn.title}</div>
             {rn.rows.map(([k, v]) => <div key={k} className="flex justify-between gap-2"><span>{k}</span><span className="break-all text-right">{v}</span></div>)}
             <p className="mt-1">{rn.statement}</p>
             {rn.sign.map((s) => <div key={s} className="mt-4 flex gap-1"><span>{s}:</span><span className="flex-1 border-b border-dotted border-ink" /></div>)}
@@ -1064,7 +1064,7 @@ export function KasaApp({ paired = false }: { paired?: boolean }) {
         {header}
         <Center card title="Vardiya kapalı" sub="Satışa başlamak için kasadaki nakdi girip vardiyayı açın.">
           {d.billing && <p data-testid="kasa-billing" className="mb-4 rounded-[10px] bg-warn-soft px-3 py-2 text-sm text-warn">{d.billing.state === "deneme" || d.billing.state === "aktif" ? `Abonelik ${d.billing.daysLeft} gün sonra bitiyor.` : "Abonelik sona erdi. Satış devam eder; yöneticinize haber verin."}</p>}
-          <MoneyForm label={`Kasadaki açılış nakdi (${currencyUnit(d.currency)})`} currency={d.currency} submit="Vardiyayı aç" pendingMessage="Vardiya açılıyor, lütfen bekleyin." defaultValue="0" onSubmit={async (k) => { setMeta(await openShiftLocal(cashier.id, k)); void sync.current?.kick(); }} />
+          <MoneyForm label={`Kasadaki açılış nakdi (${currencyUnit(d.currency)})`} currency={d.currency} submit="Vardiyayı aç" pendingMessage="Vardiya açılıyor, lütfen bekleyin." onSubmit={async (k) => { setMeta(await openShiftLocal(cashier.id, k)); void sync.current?.kick(); }} />
         </Center>
       </>
     );
