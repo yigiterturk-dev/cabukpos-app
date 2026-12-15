@@ -6,7 +6,7 @@ import { getDb, schema, withTenant, closeDb } from "@/db";
 import { applyDoc } from "@/lib/sync/apply";
 import type { SaleDoc, TabDoc } from "@/lib/sync/docs";
 
-const EMAIL = process.argv[2] ?? "m9a-1790938395311@ornek.com";
+const EMAIL = process.argv[2] ?? "menemen@example.com";
 const DAYS = Number(process.env.DAYS ?? 30);
 const DEVICE_NAME = process.env.DEMO_DEVICE_NAME ?? "Kasa 1";
 const latestToday = new Date(Date.now() - 40 * 60_000); // leave room for refund timestamps
@@ -38,18 +38,13 @@ const kasiyer = selectedStaff.find((s) => s.role === "kasiyer") ?? selectedStaff
 const mudur = selectedStaff.find((s) => s.role === "mudur");
 if (!mudur) throw new Error("müdür yok");
 
-const ekstra: Array<[string, number]> = [["Lahmacun", 18000], ["Pide", 16000], ["Künefe", 22000], ["Çay", 2000]];
-await withTenant(tenantId, async (tx) => {
-  for (const [name, price] of ekstra) {
-    const had = await tx.select({ id: schema.products.id }).from(schema.products).where(and(eq(schema.products.tenantId, tenantId), eq(schema.products.name, name)));
-    if (!had.length) await tx.insert(schema.products).values({ tenantId, name, price, vatRate: 10 });
-  }
-});
 const menu = await withTenant(tenantId, (tx) =>
-  tx.select({ id: schema.products.id, name: schema.products.name, price: schema.products.price }).from(schema.products)
-    .where(and(eq(schema.products.tenantId, tenantId), eq(schema.products.sellable, true), eq(schema.products.active, true), eq(schema.products.vatRate, 10))));
+  tx.select({ id: schema.products.id, name: schema.products.name, price: schema.products.price, vatRate: schema.products.vatRate }).from(schema.products)
+    .where(and(eq(schema.products.tenantId, tenantId), eq(schema.products.sellable, true), eq(schema.products.active, true))));
 if (menu.length < 3) throw new Error("menü çok boş");
-const AGIRLIK: Array<[string, number]> = [["Adana", 5], ["Lahmacun", 4], ["Pide", 2], ["Künefe", 2], ["Ayran", 3], ["Çay", 4]];
+// Menemen kafe: sabah ağırlıklı; menemen + çay en çok satan.
+const AGIRLIK: Array<[string, number]> = [["Sucuklu Menemen", 6], ["Sade Menemen", 5], ["Kaşarlı Menemen", 4], ["Pastırmalı Menemen", 2], ["Kavurmalı Menemen", 2],
+  ["Sahanda Yumurta", 2], ["Omlet", 2], ["Kaşarlı Tost", 2], ["Simit", 3], ["Beyaz Peynir Porsiyon", 2], ["Çay", 8], ["Türk Kahvesi", 3], ["Ayran", 2], ["Portakal Suyu", 2]];
 const havuz = menu.map((m) => ({ m, w: AGIRLIK.find(([n]) => n === m.name)?.[1] ?? 1 }));
 const urunSec = () => {
   const toplam = havuz.reduce((a, h) => a + h.w, 0);
@@ -69,11 +64,11 @@ const [son] = await db.select({ receiptNo: schema.sales.receiptNo }).from(schema
 if (son) receiptSeq = Number((/-0*(\d+)$/.exec(son.receiptNo))?.[1] ?? 0);
 const no = () => ++receiptSeq;
 
-type Satir = { lineId: string; productId: string; name: string; unitPrice: number; vatRate: 10; qtyMilli: number };
+type Satir = { lineId: string; productId: string; name: string; unitPrice: number; vatRate: SaleDoc["lines"][number]["vatRate"]; qtyMilli: number };
 const satirlar = (): Satir[] =>
   Array.from({ length: 1 + rnd(4) }, () => {
     const m = urunSec();
-    return { lineId: uuid(), productId: m.id, name: m.name, unitPrice: m.price, vatRate: 10 as const, qtyMilli: Math.random() < 0.25 ? 2000 : 1000 };
+    return { lineId: uuid(), productId: m.id, name: m.name, unitPrice: m.price, vatRate: m.vatRate as Satir["vatRate"], qtyMilli: m.name === "Çay" ? (1 + rnd(3)) * 1000 : Math.random() < 0.25 ? 2000 : 1000 };
   });
 const total = (ls: Satir[]) => ls.reduce((a, l) => a + Math.round((l.unitPrice * l.qtyMilli) / 1000), 0);
 const yontem = (): "nakit" | "kart" | "yemek_karti" => { const r = Math.random(); return r < 0.55 ? "kart" : r < 0.9 ? "nakit" : "yemek_karti"; };
@@ -87,23 +82,23 @@ for (let d = DAYS; d >= 0; d--) {
   const saat = (h: number, m: number) => { const t = new Date(gun); t.setHours(h, m, rnd(60)); return d === 0 && t > latestToday ? new Date(latestToday) : t; };
 
   const shiftId = uuid();
-  const shiftDoc = { kind: "shift_open" as const, id: shiftId, staffId: kasiyer.id, at: iso(saat(10, rnd(20))), openingCash: 50000 };
+  const shiftDoc = { kind: "shift_open" as const, id: shiftId, staffId: kasiyer.id, at: iso(saat(7, 30 + rnd(15))), openingCash: 50000 };
   const rs = await applyDoc(ctx, shiftDoc as never);
   if (!rs.ok) throw new Error(`shift_open: ${rs.error}`);
 
-  const adet = 8 + rnd(9);
+  const hafta = [0, 6].includes(gun.getDay()); // hafta sonu kahvaltı kalabalığı
+  const adet = hafta ? 22 + rnd(12) : 12 + rnd(9);
   let nakit = 50000;
   const gununKartSatilari: Array<{ sale: SaleDoc; at: string }> = [];
 
   for (let i = 0; i < adet; i++) {
-    const ogle = Math.random() < 0.35;
-    const t = ogle ? saat(11, 30 + rnd(150)) : saat(18, rnd(210));
+    const t = Math.random() < 0.7 ? saat(8, rnd(240)) : saat(12, rnd(240)); // 08-12 yoğun, 12-16 sakin
     const yont = yontem();
     const ls = satirlar();
     const tutar = total(ls);
     if (yont === "nakit") nakit += tutar;
     const r = Math.random();
-    const kanal = r < 0.55 ? "masa" : r < 0.75 ? "paket" : "kasa";
+    const kanal = r < 0.75 ? "masa" : r < 0.85 ? "paket" : "kasa";
     const staffId = Math.random() < 0.7 ? kasiyer.id : mudur.id;
 
     const sale: SaleDoc = {
@@ -121,7 +116,7 @@ for (let d = DAYS; d >= 0; d--) {
       if (!r1.ok) throw new Error(`tab open: ${r1.error}`);
       for (const [j, l] of ls.entries()) {
         const ev: TabDoc = { kind: "tab", id: uuid(), tabId, tableId, at: iso(new Date(t.getTime() - (5 - Math.min(j, 4)) * 60_000)), staffId, approvedBy: null,
-          ev: { type: "add", lineId: l.lineId, productId: l.productId, name: l.name, unitPrice: l.unitPrice, vatRate: 10, qtyMilli: l.qtyMilli, options: [], note: null, stationId: null } };
+          ev: { type: "add", lineId: l.lineId, productId: l.productId, name: l.name, unitPrice: l.unitPrice, vatRate: l.vatRate, qtyMilli: l.qtyMilli, options: [], note: null, stationId: null } };
         const r2 = await applyDoc(ctx, ev);
         if (!r2.ok) throw new Error(`tab add: ${r2.error}`);
       }
@@ -144,7 +139,7 @@ for (let d = DAYS; d >= 0; d--) {
   }
 
   if (d > 0 || process.env.DEMO_CLOSE_TODAY === "1") {
-    const r5 = await applyDoc(ctx, { kind: "shift_close", id: shiftId, staffId: kasiyer.id, at: iso(d === 0 ? new Date() : saat(23, rnd(50))), countedCash: nakit } as never);
+    const r5 = await applyDoc(ctx, { kind: "shift_close", id: shiftId, staffId: kasiyer.id, at: iso(d === 0 ? new Date() : saat(16, 30 + rnd(25))), countedCash: nakit } as never);
     if (!r5.ok) throw new Error(`shift_close: ${r5.error}`);
   }
   console.log(`gün -${d}: ${adet} satış`);

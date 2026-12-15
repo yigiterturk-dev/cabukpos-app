@@ -109,9 +109,9 @@ export function Empty({ icon, action, children }: { icon?: ReactNode; action?: R
   );
 }
 
-/** Marka işareti: kor turuncu kare içinde Ç. Tüm yüzeylerde aynı. */
+/** Marka işareti: gerçek menemen logosu. Küçük kalınca üç satırlık yazı okunmuyor; sm en az 36px. */
 export function LogoMark({ size = "md", className = "" }: { size?: "sm" | "md" | "lg"; className?: string }) {
-  const s = { sm: "size-7", md: "size-9", lg: "size-14" }[size];
+  const s = { sm: "size-9", md: "size-11", lg: "size-14" }[size];
   // Gerçek logo; beyaz zemin koyu yan panelde de okunur kalsın diye
   // eslint-disable-next-line @next/next/no-img-element
   return <img src="/menemen-logo.png" alt="" aria-hidden className={`shrink-0 rounded-[3px] bg-white object-contain p-px ${s} ${className}`} />;

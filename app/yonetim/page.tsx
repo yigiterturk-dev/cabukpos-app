@@ -131,14 +131,8 @@ export default async function Bugun() {
         }
       />
       {setupSteps.every((step) => step.done) && recent.length <= 1 && (
-        <Card className="relative mb-6 overflow-hidden border-ok/40 bg-ok-soft/30" data-testid="setup-done">
-          {/* Tek seferlik kutlama: küçük konfeti serpintisi (najis-hareket tercihine saygılı). */}
-          <div aria-hidden className="pointer-events-none absolute inset-0 motion-reduce:hidden">
-            {[["6%", "bg-ok"], ["18%", "bg-brand"], ["32%", "bg-brand-action"], ["46%", "bg-ok"], ["60%", "bg-brand"], ["74%", "bg-brand-action"], ["88%", "bg-ok"]].map(([left, dot], i) => (
-              <span key={i} style={{ left, animationDelay: `${i * 90}ms` }} className={`absolute top-1.5 size-1.5 rounded-full opacity-0 ${dot} [animation:setupConfetti_1.3s_ease-out_1_forwards]`} />
-            ))}
-          </div>
-          <div className="relative flex items-center gap-3 px-5 py-4">
+        <Card className="mb-6 border-ok/40 bg-ok-soft/30" data-testid="setup-done">
+          <div className="flex items-center gap-3 px-5 py-4">
             <CheckCircle2 aria-hidden className="size-5 shrink-0 text-ok" />
             <p className="text-sm text-ink-2"><strong className="font-semibold">Kurulum tamam, kasa satışa hazır — Bravo {a.name.split(/\s+/)[0]}!</strong> Bu pano artık günlük işlerini izler; aklına takılan olursa yan menüdeki Yardım ve kurulum sayfasında adım adım anlatım var.</p>
           </div>
