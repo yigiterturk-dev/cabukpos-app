@@ -49,7 +49,7 @@ export default async function Rezervasyonlar({ searchParams }: { searchParams: P
         <nav aria-label="Hızlı gün seçimi" className="flex flex-wrap gap-1">
           {[-1, 0, 1, 2].map((o) => {
             const d = istToday(undefined, o);
-            return <Link key={d} href={`/yonetim/rezervasyonlar?gun=${d}`} aria-current={d === gun ? "date" : undefined} className={`inline-flex min-h-11 items-center rounded-lg border px-3 py-2 text-sm outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 ${d === gun ? "border-brand bg-brand-soft font-medium text-brand" : "border-line hover:bg-surface-2"}`}>{o === 0 ? "Bugün" : o === -1 ? "Dün" : o === 1 ? "Yarın" : d}</Link>;
+            return <Link key={d} href={`/yonetim/rezervasyonlar?gun=${d}`} aria-current={d === gun ? "date" : undefined} className={`inline-flex min-h-11 items-center rounded-lg border px-3 py-2 text-sm outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 ${d === gun ? "border-brand bg-brand-soft font-medium text-brand" : "border-line hover:bg-surface-2"}`}>{o === 0 ? "Bugün" : o === -1 ? "Dün" : o === 1 ? "Yarın" : new Date(`${d}T12:00:00`).toLocaleDateString("tr-TR", { day: "numeric", month: "short", weekday: "short" })}</Link>;
           })}
         </nav>
       </div>

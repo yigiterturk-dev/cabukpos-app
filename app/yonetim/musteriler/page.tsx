@@ -60,7 +60,7 @@ export default async function Musteriler({ searchParams }: { searchParams: Promi
     <>
       <PageHeader title="Müşteriler" desc="Paket siparişlerinden kendiliğinden oluşur: telefon numarası müşteriyi, yeni adres adres defterini doldurur." />
       <HubBar items={visibleChildren(HUBS.find((h) => h.href === "/yonetim/musteriler")!, ctx).filter((i) => i.href !== "/yonetim/musteriler")} />
-      <section aria-label="Müşteri büyüme özeti" className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Müşteri büyüme özeti" className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {[
           ["Toplam müşteri", growth.total, "Telefonu kayıtlı müşteri"],
           ["Son 30 günde aktif", growth.active, "Tekrar sipariş fırsatı"],

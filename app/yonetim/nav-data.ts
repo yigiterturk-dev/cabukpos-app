@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   Armchair, ArrowLeftRight, Boxes, Building2, CalendarClock, ChartColumn, ChefHat,
   CircleHelp, ClipboardList, Contact, CookingPot, CreditCard, Database, Flame, Gift,
-  Globe, HandCoins, Handshake, LayoutDashboard, MapPin, Monitor, MonitorSmartphone, Package,
+  Globe, Handshake, LayoutDashboard, MapPin, Monitor, MonitorSmartphone, Package,
   PackagePlus, Percent, Plug, Printer, Receipt, Settings, ShieldCheck, SlidersHorizontal,
   Star, Store, Tag, Ticket, TrendingUp, UserCog, Warehouse, Clock, Bell,
 } from "lucide-react";
@@ -86,7 +86,6 @@ export const HUBS: NavHub[] = [
       { href: "/yonetim/sadakat", label: "Puan programı", desc: "Müşterilere puan kazandırın ve kullandırın.", icon: Star, allStores: true },
       { href: "/yonetim/kuponlar", label: "Kuponlar", desc: "İndirim kuponu oluşturun ve takip edin.", icon: Ticket, allStores: true },
       { href: "/yonetim/hediyekarti", label: "Hediye kartı", desc: "Hediye kartı satın ve bakiyesini yönetin.", icon: Gift, allStores: true },
-      { href: "/yonetim/cari", label: "Cari hesap", desc: "Veresiye bakiyeleri ve tahsilat.", icon: HandCoins },
       { href: "/yonetim/buyume", label: "Kampanyalar", desc: "Müşteri kazanma kampanyalarını yönetin.", icon: TrendingUp, only: "restoran" },
     ],
   },
