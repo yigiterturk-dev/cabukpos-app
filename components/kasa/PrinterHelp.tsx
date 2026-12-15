@@ -56,7 +56,7 @@ export function PrinterHelp({ meta, cashierName, status, onRefresh }: { meta: Me
             </div>
             <ol className="space-y-3">
               {[
-                ["Ajanı bu bilgisayara kur", "İndir: /indir/cabukpos-agent.cjs. Windows'ta çift tıkla; tepside ÇabukPOS ajanı görünür."],
+                ["Ajanı bu bilgisayara kur", "İndir: /indir/cabukpos-agent.cjs. Windows'ta çift tıkla; tepside menemen. ajanı görünür."],
                 ["Ajanı kasaya bağla", "Yönetim → Donanım → Ajan ekle → çıkan kodu ajan ekranına gir. Bu kasa sayfasını bir kez yenile."],
                 ["Yazıcıyı ekle ve test et", "Yönetim → Donanım → + Yazıcı ekle (adres ör. 192.168.1.50:9100). Sonra aşağıdaki test fişini yazdır."],
               ].map(([title, desc], i) => (

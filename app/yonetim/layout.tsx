@@ -27,7 +27,7 @@ export default async function YonetimLayout({ children }: { children: React.Reac
     <Link href="/yonetim" className="flex min-w-0 flex-1 items-center gap-2.5 px-1">
       <LogoMark size="sm" />
       <span className="min-w-0">
-        <span className={`block font-display text-sm font-semibold leading-tight tracking-tight ${dark ? "text-cream" : "text-ink"}`}>ÇabukPOS</span>
+        <span className={`block font-display text-sm font-semibold leading-tight tracking-tight ${dark ? "text-cream" : "text-ink"}`}>menemen.</span>
         <span className={`block truncate text-xs ${dark ? "text-cream-muted" : "text-muted"}`} title={`${a.tenantName} · ${a.vertical === "restoran" ? "Restoran" : "Market"}`}>{a.tenantName} · {a.vertical === "restoran" ? "Restoran" : "Market"}</span>
       </span>
     </Link>

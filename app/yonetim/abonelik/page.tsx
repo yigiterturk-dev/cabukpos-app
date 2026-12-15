@@ -36,7 +36,7 @@ export default async function Abonelik({ searchParams }: { searchParams: Promise
   const hint = sel?.p.paidAt ? refundWindowOk(sel.p.paidAt, new Date(), await salesSincePayment(a.tenantId, sel.p.paidAt)) : null;
   return (
     <>
-      <PageHeader title="Abonelik" desc="ÇabukPOS aboneliği. Abonelik bitse de kasa satışa devam eder; yalnız yönetim salt okunur olur." />
+      <PageHeader title="Abonelik" desc="menemen. aboneliği. Abonelik bitse de kasa satışa devam eder; yalnız yönetim salt okunur olur." />
       {card?.cardMark && (
         <Card className="mb-4 p-4 text-sm" data-testid="saved-card">
           <div className="flex flex-wrap items-center gap-3">

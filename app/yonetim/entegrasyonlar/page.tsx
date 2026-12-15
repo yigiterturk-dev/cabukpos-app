@@ -21,7 +21,7 @@ export default async function Entegrasyonlar() {
       {owner ? <>
         <Card className="mb-6 p-5"><IntegrationKeyForm /></Card>
         <Card className="mb-6 border-brand/20 bg-brand-soft p-5"><h2 className="font-semibold">Büyüme Merkezi / Laya erişimi</h2><p className="mt-1 mb-4 text-sm text-ink-2">Bu anahtar yalnız PII&apos;siz toplu büyüme özellik paketini okur; günlük satış API&apos;sine erişmez.</p><IntegrationKeyForm scope="growth" /></Card>
-        <Card className="mb-6 p-5"><h2 className="font-semibold">Dış ödeme özeti (YanındaPOS)</h2><p className="mt-1 mb-4 text-sm text-ink-2">YanındaPOS tamamlanmış ödeme özetlerini bu anahtarla ÇabukPOS&apos;a yazar. Satış, fiş veya mali belge oluşturmaz; yalnız mutabakat referansıdır.</p><IntegrationKeyForm scope="payments" /></Card>
+        <Card className="mb-6 p-5"><h2 className="font-semibold">Dış ödeme özeti (YanındaPOS)</h2><p className="mt-1 mb-4 text-sm text-ink-2">YanındaPOS tamamlanmış ödeme özetlerini bu anahtarla menemen.&apos;a yazar. Satış, fiş veya mali belge oluşturmaz; yalnız mutabakat referansıdır.</p><IntegrationKeyForm scope="payments" /></Card>
       </> : <Card className="mb-6 p-4 text-sm text-muted">Anahtarları yalnız işletme sahibi yönetebilir.</Card>}
       {rows.length === 0 ? <Empty>Henüz erişim anahtarı yok.</Empty> : (
         <Card className="divide-y divide-line">

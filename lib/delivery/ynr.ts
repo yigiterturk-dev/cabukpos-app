@@ -1,4 +1,4 @@
-// lib/delivery/ynr.ts — CabukPOS → YNR Kurye köprüsü.
+// lib/delivery/ynr.ts — Menemen → YNR Kurye köprüsü.
 // Sipariş oluşunca dispatchReady=false, mutfak "hazır" olunca dispatchReady=true gönderilir.
 // Kimlik: platform_connections satırı (platform="ynr", şifreli base+token) veya YNR_BASE_URL/YNR_TOKEN.
 import { and, eq } from "drizzle-orm";
@@ -53,7 +53,7 @@ export function buildYnrOrderBody(order: YnrOrder, accountId: string, dispatchRe
     order: {
       customerName: order.customer.name,
       customerPhone: order.customer.phone,
-      pickupAddress: "CabukPOS",
+      pickupAddress: "Menemen",
       pickupLat: 0,
       pickupLng: 0,
       dropoffAddress: order.address,
@@ -126,7 +126,7 @@ export async function notifyYnrReady(tenantId: string, storeId: string, tabId: s
   }, true);
 }
 
-/** CabukPOS iptali YNR'ye bildirir; paket alınmışsa YNR inceleme açar. */
+/** Menemen iptali YNR'ye bildirir; paket alınmışsa YNR inceleme açar. */
 export async function notifyYnrCancel(tenantId: string, storeId: string, tabId: string, reason: string): Promise<YnrResult> {
   const tab = await loadTab(tenantId, tabId);
   if (!tab?.order) return { ok: false, skipped: "siparis_yok" };

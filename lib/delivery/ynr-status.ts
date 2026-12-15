@@ -1,4 +1,4 @@
-// lib/delivery/ynr-status.ts — YNR kurye durumunu polling ile CabukPOS'a ve platforma yansıtır.
+// lib/delivery/ynr-status.ts — YNR kurye durumunu polling ile Menemen'a ve platforma yansıtır.
 // YNR sözleşmesi: GET /api/integrations/orders/status?provider=cabukpos&accountId=<store>&externalOrderId=<id>
 import { and, eq, sql } from "drizzle-orm";
 import { getDb, schema, withTenant } from "@/db";

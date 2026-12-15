@@ -12,7 +12,7 @@ import { HorizontalScrollRegion } from "@/components/HorizontalScrollRegion";
 import { RateLimitNotice } from "@/components/RateLimitNotice";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Abonelik faturası — ÇabukPOS", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Abonelik faturası — menemen.", robots: { index: false, follow: false } };
 
 type Inv = {
   status: "pending" | "issued" | "error"; number: string | null; ettn: string | null; provider: string;
@@ -43,7 +43,7 @@ export default async function AbonelikFatura({ params }: { params: Promise<{ tok
       {!ready || !seller ? (
         <section className="rounded-xl border border-line p-8 text-center">
           <h1 className="text-lg font-semibold">Faturanız hazırlanıyor</h1>
-          <p className="mt-2 text-muted">ÇabukPOS aboneliği ({period}) · {formatTL(d.payment.amount)}</p>
+          <p className="mt-2 text-muted">menemen. aboneliği ({period}) · {formatTL(d.payment.amount)}</p>
           <p className="mt-1 text-muted">Birkaç dakika sonra bu sayfayı yenileyin.</p>
         </section>
       ) : (
@@ -69,7 +69,7 @@ export default async function AbonelikFatura({ params }: { params: Promise<{ tok
             <div className="text-muted">{d.buyer.taxId.length === 10 ? "VKN" : "TCKN"} {d.buyer.taxId}</div>
           </section>
           <dl aria-label="Mal ve hizmet kalemi" className="grid grid-cols-2 gap-x-4 gap-y-2 border-y border-line py-3 text-sm lg:hidden print:hidden">
-            <div className="col-span-2"><dt className="text-xs text-muted">Mal / hizmet</dt><dd className="font-medium">ÇabukPOS aboneliği ({period})</dd></div>
+            <div className="col-span-2"><dt className="text-xs text-muted">Mal / hizmet</dt><dd className="font-medium">menemen. aboneliği ({period})</dd></div>
             <div><dt className="text-xs text-muted">Miktar</dt><dd>1</dd></div>
             <div><dt className="text-xs text-muted">Birim fiyat</dt><dd className="tabular-nums">{formatTL(d.payment.amount)}</dd></div>
             <div><dt className="text-xs text-muted">KDV</dt><dd>%20</dd></div>
@@ -79,7 +79,7 @@ export default async function AbonelikFatura({ params }: { params: Promise<{ tok
           <table aria-label="Fatura kalemleri" className="w-full border-y border-line">
             <thead className="text-left text-xs text-muted"><tr><th scope="col" className="py-2 font-medium">Mal / hizmet</th><th scope="col" className="text-right font-medium">Miktar</th><th scope="col" className="text-right font-medium">Birim fiyat</th><th scope="col" className="text-right font-medium">KDV</th><th scope="col" className="text-right font-medium">Tutar</th></tr></thead>
             <tbody className="tabular-nums">
-              <tr className="border-t border-line"><td className="py-1.5">ÇabukPOS aboneliği ({period})</td><td className="text-right">1</td><td className="text-right">{formatTL(d.payment.amount)}</td><td className="text-right">%20</td><td className="text-right">{formatTL(d.payment.amount)}</td></tr>
+              <tr className="border-t border-line"><td className="py-1.5">menemen. aboneliği ({period})</td><td className="text-right">1</td><td className="text-right">{formatTL(d.payment.amount)}</td><td className="text-right">%20</td><td className="text-right">{formatTL(d.payment.amount)}</td></tr>
             </tbody>
           </table>
           </HorizontalScrollRegion>

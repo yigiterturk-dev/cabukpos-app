@@ -4,14 +4,14 @@ import { ArrowRight, Check, FileText, MonitorPlay, Printer, QrCode, ShoppingBag,
 import { LogoMark } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "5 dakikada kurulum · ÇabukPOS",
-  description: "ÇabukPOS kurulum rehberi: hesap, menü, masa, kasa, yazıcı, QR menü ve ilk satış. Adım adım, tek sayfa.",
+  title: "5 dakikada kurulum · menemen.",
+  description: "menemen. kurulum rehberi: hesap, menü, masa, kasa, yazıcı, QR menü ve ilk satış. Adım adım, tek sayfa.",
 };
 
 const STEPS = [
   {
     n: 1, Icon: Store, title: "Hesap aç, şubeyi seç",
-    body: "cabukpos.com/kayit → işletme adı, tür (restoran/market), e-posta ve şifre. 14 gün ücretsiz, kart istemez. Panelde şube adı ve adresi Şubeler'den düzenlenir.",
+    body: "menemen.217-216-184-199.sslip.io/kayit → işletme adı, tür (restoran/market), e-posta ve şifre. 14 gün ücretsiz, kart istemez. Panelde şube adı ve adresi Şubeler'den düzenlenir.",
     href: "/kayit", cta: "Hesap aç",
   },
   {
@@ -26,7 +26,7 @@ const STEPS = [
   },
   {
     n: 4, Icon: QrCode, title: "Kasayı bağla",
-    body: "Kasa tabletinde cabukpos.com/kasa aç → “Bu cihazı kasa yap” → PIN belirle. Başka cihaz için Yönetim → Cihazlar → Kasa ekle → kodu /kasa/eslestir ekranına gir.",
+    body: "Kasa tabletinde menemen.217-216-184-199.sslip.io/kasa aç → “Bu cihazı kasa yap” → PIN belirle. Başka cihaz için Yönetim → Cihazlar → Kasa ekle → kodu /kasa/eslestir ekranına gir.",
     href: "/kasa", cta: "Kasayı aç",
   },
   {
@@ -45,7 +45,7 @@ export default function KurulumRehberi() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-10 print:max-w-none print:px-0 print:py-0">
       <header className="flex flex-wrap items-center gap-3 print:hidden">
-        <Link href="/" className="inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight"><LogoMark size="sm" />ÇabukPOS</Link>
+        <Link href="/" className="inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight"><LogoMark size="sm" />menemen.</Link>
         <Link href="/yardim" className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-medium text-ink-2 outline-none hover:bg-surface-2 focus-visible:ring-4 focus-visible:ring-brand-ring/60">Yardım merkezi</Link>
         <a href="/kilavuz/cabukpos-kurulum.pdf" download className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-medium text-ink-2 outline-none hover:bg-surface-2 focus-visible:ring-4 focus-visible:ring-brand-ring/60"><FileText aria-hidden className="size-4" />PDF indir</a>
       </header>
@@ -84,7 +84,7 @@ export default function KurulumRehberi() {
         <div className="rounded-[18px] border border-line bg-surface p-5">
           <h2 className="flex items-center gap-2 font-semibold"><MonitorPlay aria-hidden className="size-4 text-brand" />Hazır olanlar</h2>
           <ul className="mt-2 space-y-1.5 text-sm text-ink-2">
-            {["QR menü + WhatsApp sipariş (Şubeler'de numara)", "TV menü ekranı: /menu/<mağaza>/ekran", "Google yorum daveti (Şubeler'de link)", "Offline satış: internet gitse de durmaz", "Alıştırma: cabukpos.com/demo/kasa-alistirma"].map((x) => (
+            {["QR menü + WhatsApp sipariş (Şubeler'de numara)", "TV menü ekranı: /menu/<mağaza>/ekran", "Google yorum daveti (Şubeler'de link)", "Offline satış: internet gitse de durmaz", "Alıştırma: menemen.217-216-184-199.sslip.io/demo/kasa-alistirma"].map((x) => (
               <li key={x} className="flex gap-2"><Check aria-hidden className="mt-0.5 size-4 shrink-0 text-ok" /><span>{x}</span></li>
             ))}
           </ul>
@@ -100,7 +100,7 @@ export default function KurulumRehberi() {
       </section>
 
       <footer className="mt-10 border-t border-line pt-4 text-sm text-muted print:mt-6">
-        Kurulumu biz yapalım: <span className="font-medium text-ink">destek@cabukpos.com</span> · Takıldığında kasa üst şeridindeki “Takıldım”. Bu sayfa yazdırılabilir; PDF’i indirip dükkânda bırakabilirsin.
+        Kurulumu biz yapalım: <span className="font-medium text-ink">destek@menemen.com.tr</span> · Takıldığında kasa üst şeridindeki “Takıldım”. Bu sayfa yazdırılabilir; PDF’i indirip dükkânda bırakabilirsin.
       </footer>
     </main>
   );

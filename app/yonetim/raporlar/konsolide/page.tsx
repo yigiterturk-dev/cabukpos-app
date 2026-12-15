@@ -10,7 +10,7 @@ import { PrintButton } from "@/components/PrintButton";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Aylık konsolide rapor — ÇabukPOS" };
+export const metadata = { title: "Aylık konsolide rapor — menemen." };
 
 export default async function Konsolide({ searchParams }: { searchParams: Promise<{ ay?: string }> }) {
   const a = await requireAdmin();

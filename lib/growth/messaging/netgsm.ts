@@ -27,7 +27,7 @@ export function createNetgsmProvider(enabled: boolean, config: NetgsmConfig | nu
           encoding: "TR",
           // 0 = bilgilendirme (İYS kontrolü yok); 11 bireysel / 12 tacir = ticari, Netgsm İYS onayı olmayanı göndermez.
           iysfilter: kind === "commercial" ? (iysRecipientType() === "TACIR" ? "12" : "11") : "0",
-          appname: "CabukPOS",
+          appname: "Menemen",
         }),
         signal: AbortSignal.timeout(15_000),
       });

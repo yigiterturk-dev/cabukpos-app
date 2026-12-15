@@ -12,7 +12,7 @@ export type PollResult = { fetched: number; created: number; duplicates: number;
 
 function connection(env: NodeJS.ProcessEnv): Conn | null {
   const tenantId = env.TRENDYOL_YEMEK_TENANT_ID?.trim();
-  // ÇabukPOS mağaza kimliği (uuid) — Trendyol'un mağaza numarası DEĞİL.
+  // menemen. mağaza kimliği (uuid) — Trendyol'un mağaza numarası DEĞİL.
   const storeId = env.TRENDYOL_YEMEK_POS_STORE_ID?.trim();
   if (!tenantId || !storeId) return null;
   return {

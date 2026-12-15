@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PracticeClient } from "./PracticeClient";
 
 export const metadata: Metadata = {
-  title: "ÇabukPOS · Kasa alıştırması",
+  title: "menemen. · Kasa alıştırması",
   description: "Garson siparişi ve hesap kapatmayı kayıt olmadan dene. Hiçbir şey kaydedilmez.",
 };
 

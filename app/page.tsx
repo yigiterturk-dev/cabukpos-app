@@ -35,7 +35,7 @@ const STEPS = [
 const FAQ = [
   { q: "İnternet kesilirse ne olur?", a: "Kasa satışa devam eder; fişler cihazda saklanır ve bağlantı gelince otomatik gönderilir. Yönetim paneli ve raporlar internet ister." },
   { q: "Hangi cihazlarda çalışır?", a: "Chrome olan her bilgisayar, tablet ve Android POS cihazında. Yazıcı, çekmece ve terazi için kasadaki Windows ya da Mac bilgisayara ajan kurulur." },
-  { q: "ÇabukPOS yazar kasanın (ÖKC) yerine geçer mi?", a: "Hayır. ÇabukPOS'un bastığı bilgi fişi mali belge değildir; ÖKC'ye tutar girilir ya da e-Arşiv entegratörü üzerinden fatura kesilir. ÖKC entegrasyonu için üretici ortaklığı üzerinde çalışıyoruz." },
+  { q: "menemen. yazar kasanın (ÖKC) yerine geçer mi?", a: "Hayır. menemen.'un bastığı bilgi fişi mali belge değildir; ÖKC'ye tutar girilir ya da e-Arşiv entegratörü üzerinden fatura kesilir. ÖKC entegrasyonu için üretici ortaklığı üzerinde çalışıyoruz." },
   { q: "Verilerim kimde?", a: "Veriler sizindir. İşletmeler birbirinden veritabanı düzeyinde ayrılır; raporlarınızı istediğiniz an CSV olarak indirebilirsiniz." },
   { q: "Abonelik bitince ne olur?", a: "7 gün ek süre verilir, sonra yönetim salt okunur olur. Kasa satışa devam eder, veriler silinmez. Otomatik yenileme ve karttan otomatik çekim yoktur." },
 ];
@@ -75,7 +75,7 @@ export default function Home() {
       <SkipToContent />
       <header className="sticky top-0 z-10 border-b border-line bg-surface">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-3 sm:gap-6 sm:px-4">
-          <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60"><LogoMark size="sm" />ÇabukPOS</Link>
+          <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60"><LogoMark size="sm" />menemen.</Link>
           <nav aria-label="Ana" className="hidden gap-5 text-sm text-ink-2 md:flex">
             <HashLink href="#ozellikler" className="rounded-sm outline-none hover:text-ink focus-visible:ring-4 focus-visible:ring-brand-ring/60">Özellikler</HashLink>
             <HashLink href="#fiyat" className="rounded-sm outline-none hover:text-ink focus-visible:ring-4 focus-visible:ring-brand-ring/60">Fiyat</HashLink>
@@ -97,8 +97,8 @@ export default function Home() {
       <main>
         <section className="mx-auto grid max-w-6xl min-w-0 items-center gap-14 px-4 pb-20 pt-14 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:pt-20">
           <div>
-            <p className="mb-4 inline-flex rounded-full bg-brand-soft px-3 py-1 text-xs font-medium text-brand">Restoran ve market için bulut kasa</p>
-            <h1 id="main-content" tabIndex={-1} className="rounded-sm text-4xl font-semibold leading-[1.1] tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 sm:text-5xl">İnternet gitse de <span className="text-brand">kasa durmaz.</span></h1>
+            <p className="mb-4 inline-flex rounded-full border border-ink/15 bg-brand-soft px-3 py-1 text-xs font-medium text-ink-2">menemen. kasa sistemi</p>
+            <h1 id="main-content" tabIndex={-1} className="rounded-sm text-4xl font-semibold leading-[1.1] tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 sm:text-5xl">Menemen’in kasası. <span className="text-brand">İnternet gitse de durmaz.</span></h1>
             <p className="mt-5 max-w-xl text-lg text-ink-2">Masa, mutfak, paket servis, barkod ve terazi; stok, reçete ve raporlar. Tablette, bilgisayarda ya da POS cihazında, birkaç dakikalık kurulumla.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link data-cta="hero-signup" href="/kayit" className={buttonClass("primary", "lg")}>14 gün ücretsiz deneyin</Link>
@@ -222,7 +222,7 @@ export default function Home() {
       <footer className="border-t border-line py-8">
         <div className="mx-auto max-w-6xl px-4">
           <LegalFooter />
-          <p className="mt-3 text-center text-xs text-muted">© 2026 ÇabukPOS</p>
+          <p className="mt-3 text-center text-xs text-muted">© 2026 menemen.</p>
         </div>
       </footer>
     </div>

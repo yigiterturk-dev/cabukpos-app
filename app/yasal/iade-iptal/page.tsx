@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "İptal ve iade · ÇabukPOS" };
+export const metadata: Metadata = { title: "İptal ve iade · menemen." };
 
 export default function IadeIptal() {
   return (

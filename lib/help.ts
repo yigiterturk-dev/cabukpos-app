@@ -28,7 +28,7 @@ export const HELP_TOPICS: HelpTopic[] = [
     id: "baslangic",
     icon: "baslangic",
     title: "İlk kurulum",
-    summary: "ÇabukPOS'u satışa hazır hale getiren dört adım.",
+    summary: "menemen.'u satışa hazır hale getiren dört adım.",
     steps: [
       "Yönetim → Ürünler'den ürünleri tek tek ekleyin ya da CSV şablonuyla toplu aktarın (Türkçe/İngilizce başlıklar, tırnaklı TL fiyat desteklenir).",
       "Yönetim → Personel'den kasiyer ve müdür personelini, PIN'leriyle oluşturun. Kolay PIN'ler reddedilir.",

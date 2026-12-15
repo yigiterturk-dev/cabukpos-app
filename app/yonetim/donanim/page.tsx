@@ -27,13 +27,13 @@ export default async function Donanim() {
   const rows = (await getDb().select().from(schema.agents).where(eq(schema.agents.tenantId, u.tenantId)).orderBy(asc(schema.agents.createdAt))).filter((r) => canUseStore(u, r.storeId));
   return (
     <>
-      <PageHeader title="Yazıcı ve donanım" desc="Kasadaki bilgisayarda çalışan ÇabukPOS ajanı fiş yazıcısını, para çekmecesini ve teraziyi yönetir." />
+      <PageHeader title="Yazıcı ve donanım" desc="Kasadaki bilgisayarda çalışan menemen. ajanı fiş yazıcısını, para çekmecesini ve teraziyi yönetir." />
       <Card className="mb-6 p-5">
         {activeStoreId ? <AgentCreateForm /> : <div className="space-y-3 text-sm text-muted"><p>Ajan eklemeden önce bir şube oluşturun.</p><Link href="/yonetim/subeler" className={buttonClass("primary")}>Şube ekle</Link></div>}
         <p className="mt-4 break-words rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn" data-testid="lna-note">Kasa ekranında Chrome “yerel ağ erişimi” izni sorduğunda <strong>İzin ver</strong> deyin; aksi halde ajan “kapalı” görünür.</p>
         <div className="mt-4 rounded-lg border border-brand/30 bg-brand-soft px-3 py-3 text-sm">
           <p className="font-medium">Tek yazıcı: ajansız kurulum (önerilen)</p>
-          <p className="mt-1 text-ink-2">Termal yazıcıyı Windows’ta varsayılan yazıcı yapın, dosyayı indirip çift tıklayın. Masaüstüne ve bilgisayar açılışına “ÇabukPOS Kasa” gelir; sipariş gelince sorusuz fiş basar ve öter. Kasaya bir kez giriş yapın. Çekmece ve terazi için ajan gerekir.</p>
+          <p className="mt-1 text-ink-2">Termal yazıcıyı Windows’ta varsayılan yazıcı yapın, dosyayı indirip çift tıklayın. Masaüstüne ve bilgisayar açılışına “menemen. Kasa” gelir; sipariş gelince sorusuz fiş basar ve öter. Kasaya bir kez giriş yapın. Çekmece ve terazi için ajan gerekir.</p>
           <a href="/api/agent/kisayol" download className={`${buttonClass("primary")} mt-2`}>Kasa kısayolunu indir</a>
         </div>
         <div className="mt-4 rounded-lg border border-line bg-surface-2 px-3 py-3 text-sm">
@@ -46,7 +46,7 @@ export default async function Donanim() {
           <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-lg px-2.5 font-medium outline-none hover:bg-surface-2 focus-visible:ring-4 focus-visible:ring-brand-ring/60">Kurulum adımları</summary>
           <ol className="mt-2 list-decimal space-y-1 pl-5">
             <li>Kasadaki bilgisayara Node.js (LTS) kurun.</li>
-            <li><a href="/indir/cabukpos-agent.cjs" download className="font-medium text-brand underline">cabukpos-agent.cjs</a> dosyasını indirip bir klasöre koyun (ör. <code>C:\CabukPOS</code>).</li>
+            <li><a href="/indir/cabukpos-agent.cjs" download className="font-medium text-brand underline">cabukpos-agent.cjs</a> dosyasını indirip bir klasöre koyun (ör. <code>C:\Menemen</code>).</li>
             <li>O klasörde komut satırı açıp <code>node cabukpos-agent.cjs pair KOD</code> yazın.</li>
             <li><code>node cabukpos-agent.cjs install</code> — bilgisayar açılınca ajan kendiliğinden başlar.</li>
             <li>Aşağıda yazıcıyı tanımlayın; <code>node cabukpos-agent.cjs test-print</code> ile deneme fişi basın. Terazi ve çekmece provası: <code>test-scale</code>, <code>test-drawer</code>.</li>

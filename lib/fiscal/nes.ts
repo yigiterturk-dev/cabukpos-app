@@ -117,7 +117,7 @@ export function nesInvoiceXml(
   const subs = [...groups].map(([rate, g]) => `<cac:TaxSubtotal><cbc:TaxableAmount ${amt(g.net)}</cbc:TaxableAmount><cbc:TaxAmount ${amt(g.vat)}</cbc:TaxAmount><cbc:Percent>${rate}</cbc:Percent>${taxCategory(rate)}</cac:TaxSubtotal>`).join("");
   const sendType = o.profile === "EARSIVFATURA" ? `<cac:AdditionalDocumentReference><cbc:ID>ELEKTRONIK</cbc:ID><cbc:IssueDate>${date}</cbc:IssueDate><cbc:DocumentTypeCode>SEND_TYPE</cbc:DocumentTypeCode></cac:AdditionalDocumentReference>` : "";
   const seller: Party = { ...input.seller, taxId: o.sellerVkn };
-  const note = o.sandbox === false ? "" : "<cbc:Note>ÇabukPOS test belgesi (NES sandbox)</cbc:Note>";
+  const note = o.sandbox === false ? "" : "<cbc:Note>menemen. test belgesi (NES sandbox)</cbc:Note>";
   return `<?xml version="1.0" encoding="UTF-8"?>
 <Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"><cbc:UBLVersionID>2.1</cbc:UBLVersionID><cbc:CustomizationID>TR1.2</cbc:CustomizationID><cbc:ProfileID>${o.profile}</cbc:ProfileID><cbc:ID>${o.number}</cbc:ID><cbc:CopyIndicator>false</cbc:CopyIndicator><cbc:UUID>${o.uuid}</cbc:UUID><cbc:IssueDate>${date}</cbc:IssueDate><cbc:IssueTime>${time}</cbc:IssueTime><cbc:InvoiceTypeCode>SATIS</cbc:InvoiceTypeCode>${note}<cbc:DocumentCurrencyCode>TRY</cbc:DocumentCurrencyCode><cbc:LineCountNumeric>${lines.length}</cbc:LineCountNumeric>${sendType}<cac:AccountingSupplierParty>${partyXml(seller)}</cac:AccountingSupplierParty><cac:AccountingCustomerParty>${partyXml(input.buyer)}</cac:AccountingCustomerParty><cac:TaxTotal><cbc:TaxAmount ${amt(vat)}</cbc:TaxAmount>${subs}</cac:TaxTotal><cac:LegalMonetaryTotal><cbc:LineExtensionAmount ${amt(net)}</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount ${amt(net)}</cbc:TaxExclusiveAmount><cbc:TaxInclusiveAmount ${amt(net + vat)}</cbc:TaxInclusiveAmount><cbc:AllowanceTotalAmount currencyID="TRY">0.00</cbc:AllowanceTotalAmount><cbc:PayableAmount ${amt(net + vat)}</cbc:PayableAmount></cac:LegalMonetaryTotal>${lineXml}</Invoice>`;
 }
@@ -165,7 +165,7 @@ export function nesProvider(conn: NesConn): FiscalProvider {
         const xml = nesInvoiceXml(input, { uuid, number, profile, sellerVkn, sandbox: c.sandbox });
         const fd = new FormData();
         fd.append("File", new Blob([xml], { type: "application/xml" }), "belge.xml");
-        const fields: Record<string, string> = { SenderAlias: c.senderAlias, IsDirectSend: "true", PreviewType: "1", SourceApp: "CabukPOS", AutoSaveCompany: "true" };
+        const fields: Record<string, string> = { SenderAlias: c.senderAlias, IsDirectSend: "true", PreviewType: "1", SourceApp: "Menemen", AutoSaveCompany: "true" };
         if (alias) fields.ReceiverAlias = alias;
         for (const [k, v] of Object.entries(fields)) fd.append(k, v);
         await request(c, alias ? "einvoice" : "earchive", "/v1/uploads/document", { method: "POST", body: fd });

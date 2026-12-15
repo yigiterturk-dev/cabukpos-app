@@ -19,7 +19,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 size-96 rounded-full bg-brand-action/30 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-24 size-96 rounded-full bg-brand-action/15 blur-3xl" />
         <Link href="/" className="relative inline-flex items-center gap-2.5 rounded px-1 outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 font-display text-lg font-semibold tracking-tight">
-          <LogoMark />ÇabukPOS
+          <LogoMark />menemen.
         </Link>
         <div className="relative max-w-md">
           <p className="font-display text-4xl font-semibold leading-[1.1] tracking-[-0.02em]">İnternet gitse de <span className="text-brand-action">kasa durmaz.</span></p>
@@ -40,7 +40,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       </aside>
       <main className="flex flex-col px-4 py-8 sm:px-8">
         <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded px-1 font-semibold tracking-tight outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 lg:hidden">
-          <LogoMark size="sm" />ÇabukPOS
+          <LogoMark size="sm" />menemen.
         </Link>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">{children}</div>
         <Link href="/yardim" className="mx-auto mb-2 inline-flex min-h-11 items-center rounded px-1 text-xs text-muted underline outline-none hover:text-ink focus-visible:ring-4 focus-visible:ring-brand-ring/60">Kullanım kılavuzu</Link>

@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SellerBlock } from "@/components/Legal";
 
-export const metadata: Metadata = { title: "Kullanım koşulları · ÇabukPOS" };
+export const metadata: Metadata = { title: "Kullanım koşulları · menemen." };
 
 export default function KullanimKosullari() {
   return (
     <>
       <h1 id="main-content" tabIndex={-1} className="rounded-sm outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60">Kullanım koşulları</h1>
-      <p>Bu koşullar ÇabukPOS bulut satış noktası hizmetinin (“Hizmet”) kullanımını düzenler. Hesap oluşturan işletme (“Kullanıcı”) bu koşulları kabul etmiş sayılır. Hizmeti sunan:</p>
+      <p>Bu koşullar menemen. bulut satış noktası hizmetinin (“Hizmet”) kullanımını düzenler. Hesap oluşturan işletme (“Kullanıcı”) bu koşulları kabul etmiş sayılır. Hizmeti sunan:</p>
       <SellerBlock />
 
       <h2>1. Hizmet</h2>
-      <p>ÇabukPOS; restoran ve marketler için web tabanlı kasa, adisyon, mutfak ekranı, paket servis, stok, reçete, raporlama ve ilgili yönetim araçlarını sunar. Kasa ekranı internet kesintisinde çalışmaya devam eder ve bağlantı gelince verileri eşitler. Yazıcı, para çekmecesi ve terazi için kasadaki bilgisayara kurulan ÇabukPOS ajanı kullanılır.</p>
+      <p>menemen.; restoran ve marketler için web tabanlı kasa, adisyon, mutfak ekranı, paket servis, stok, reçete, raporlama ve ilgili yönetim araçlarını sunar. Kasa ekranı internet kesintisinde çalışmaya devam eder ve bağlantı gelince verileri eşitler. Yazıcı, para çekmecesi ve terazi için kasadaki bilgisayara kurulan menemen. ajanı kullanılır.</p>
 
       <h2>2. Hesap ve güvenlik</h2>
       <ul>
@@ -30,11 +30,11 @@ export default function KullanimKosullari() {
       </ul>
 
       <h2>4. Mali mevzuat</h2>
-      <p>ÇabukPOS&apos;un bastığı <b>bilgi fişi mali belge değildir</b>. ÖKC (yazar kasa) kullanımı, e-Arşiv/e-Fatura düzenleme ve vergi mevzuatından doğan diğer yükümlülükler Kullanıcı&apos;ya aittir. e-Arşiv özelliği, Kullanıcı&apos;nın anlaştığı özel entegratör aracılığıyla çalışır; belgelerin içeriği Kullanıcı&apos;nın girdiği ürün, fiyat ve KDV bilgilerine dayanır.</p>
+      <p>menemen.&apos;un bastığı <b>bilgi fişi mali belge değildir</b>. ÖKC (yazar kasa) kullanımı, e-Arşiv/e-Fatura düzenleme ve vergi mevzuatından doğan diğer yükümlülükler Kullanıcı&apos;ya aittir. e-Arşiv özelliği, Kullanıcı&apos;nın anlaştığı özel entegratör aracılığıyla çalışır; belgelerin içeriği Kullanıcı&apos;nın girdiği ürün, fiyat ve KDV bilgilerine dayanır.</p>
 
       <h2>5. Veriler</h2>
       <ul>
-        <li>Kullanıcı&apos;nın Hizmet&apos;e girdiği satış, ürün, müşteri ve personel verileri Kullanıcı&apos;ya aittir. Bu verilerde Kullanıcı veri sorumlusu, ÇabukPOS veri işleyendir; ayrıntı <Link href="/yasal/kvkk">KVKK ve gizlilik</Link> metnindedir.</li>
+        <li>Kullanıcı&apos;nın Hizmet&apos;e girdiği satış, ürün, müşteri ve personel verileri Kullanıcı&apos;ya aittir. Bu verilerde Kullanıcı veri sorumlusu, menemen. veri işleyendir; ayrıntı <Link href="/yasal/kvkk">KVKK ve gizlilik</Link> metnindedir.</li>
         <li>Raporlar CSV olarak dışa aktarılabilir. Hesap kapatılırsa veriler, yasal saklama yükümlülükleri dışında, 30 gün sonra silinir.</li>
         <li>Kullanıcı, izin verdiği ajans ya da entegrasyonların (ör. ajans anahtarı) verilere erişiminden sorumludur ve bu izinleri dilediği an iptal edebilir.</li>
       </ul>
@@ -49,7 +49,7 @@ export default function KullanimKosullari() {
       </ul>
 
       <h2>8. Değişiklik ve fesih</h2>
-      <p>Koşullar güncellenebilir; önemli değişiklikler yürürlükten önce e-posta ya da panel üzerinden duyurulur. Kullanıcı hesabını dilediği an kapatabilir. Koşullara aykırılıkta ÇabukPOS hesabı bildirimle askıya alabilir ya da kapatabilir.</p>
+      <p>Koşullar güncellenebilir; önemli değişiklikler yürürlükten önce e-posta ya da panel üzerinden duyurulur. Kullanıcı hesabını dilediği an kapatabilir. Koşullara aykırılıkta menemen. hesabı bildirimle askıya alabilir ya da kapatabilir.</p>
 
       <h2>9. Uygulanacak hukuk</h2>
       <p>Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. Uyuşmazlıklarda, tüketici sıfatı taşıyanlar için kanuni tüketici hakem heyetleri ve tüketici mahkemeleri; diğer durumlarda Satıcı&apos;nın merkezinin bulunduğu yer mahkemeleri ve icra daireleri yetkilidir.</p>

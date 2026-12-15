@@ -7,28 +7,31 @@ export type OrnekMenu = { kategoriler: OrnekKategori[] };
 export const ORNEK_MENULER: Record<"restoran" | "market", OrnekMenu> = {
   restoran: {
     kategoriler: [
-      { name: "Çorbalar", urunler: [
-        { name: "Mercimek Çorbası", price: 9500, vatRate: 10 },
-        { name: "Ezogelin Çorbası", price: 9500, vatRate: 10 },
+      { name: "Menemenler", urunler: [
+        { name: "Sade Menemen", price: 12000, vatRate: 10, quick: true },
+        { name: "Sucuklu Menemen", price: 15000, vatRate: 10, quick: true },
+        { name: "Kaşarlı Menemen", price: 14500, vatRate: 10, quick: true },
+        { name: "Pastırmalı Menemen", price: 18000, vatRate: 10 },
+        { name: "Kavurmalı Menemen", price: 17500, vatRate: 10 },
       ] },
-      { name: "Ana Yemekler", urunler: [
-        { name: "Adana Kebap", price: 28500, vatRate: 10 },
-        { name: "Tavuk Şiş", price: 22500, vatRate: 10 },
-        { name: "Köfte Porsiyon", price: 24000, vatRate: 10 },
-        { name: "İskender", price: 32000, vatRate: 10 },
-        { name: "Lahmacun", price: 8500, vatRate: 10 },
-        { name: "Kıymalı Pide", price: 12000, vatRate: 10 },
+      { name: "Yumurtalar", urunler: [
+        { name: "Sahanda Yumurta", price: 8000, vatRate: 10 },
+        { name: "Omlet", price: 9500, vatRate: 10 },
+        { name: "Haşlanmış Yumurta", price: 5000, vatRate: 10 },
+      ] },
+      { name: "Kahvaltılık", urunler: [
+        { name: "Tost", price: 8000, vatRate: 10, quick: true },
+        { name: "Kaşarlı Tost", price: 9500, vatRate: 10, quick: true },
+        { name: "Simit", price: 2500, vatRate: 1, quick: true },
+        { name: "Beyaz Peynir Porsiyon", price: 6000, vatRate: 1 },
+        { name: "Zeytin Porsiyon", price: 4500, vatRate: 1 },
       ] },
       { name: "İçecekler", urunler: [
-        { name: "Ayran", price: 4500, vatRate: 10, quick: true },
-        { name: "Şalgam", price: 4000, vatRate: 10 },
-        { name: "Türk Kahvesi", price: 6000, vatRate: 10 },
+        { name: "Çay", price: 1500, vatRate: 10, quick: true },
+        { name: "Türk Kahvesi", price: 6000, vatRate: 10, quick: true },
+        { name: "Ayran", price: 3000, vatRate: 10, quick: true },
         { name: "Su 0,5 L", price: 1500, vatRate: 1, quick: true },
-      ] },
-      { name: "Tatlılar", urunler: [
-        { name: "Künefe", price: 14000, vatRate: 10 },
-        { name: "Fındık Baklava", price: 12500, vatRate: 10 },
-        { name: "Sütlaç", price: 8500, vatRate: 10 },
+        { name: "Portakal Suyu", price: 7000, vatRate: 10 },
       ] },
     ],
   },

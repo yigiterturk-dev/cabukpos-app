@@ -59,5 +59,5 @@ export function verifyTotp(secret: string, kod: string, now = Date.now()): boole
 }
 
 export function otpauthUrl(secret: string, eposta: string): string {
-  return `otpauth://totp/${encodeURIComponent(`ÇabukPOS:${eposta}`)}?secret=${secret}&issuer=${encodeURIComponent("ÇabukPOS")}&algorithm=SHA1&digits=6&period=30`;
+  return `otpauth://totp/${encodeURIComponent(`menemen.:${eposta}`)}?secret=${secret}&issuer=${encodeURIComponent("menemen.")}&algorithm=SHA1&digits=6&period=30`;
 }

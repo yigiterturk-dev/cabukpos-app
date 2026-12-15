@@ -94,7 +94,7 @@ export default async function Menu({ params, searchParams }: { params: Promise<{
           <a href={menu.googleReviewUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center rounded-full border border-line bg-surface px-5 text-sm font-semibold text-brand outline-none hover:bg-brand-soft focus-visible:ring-4 focus-visible:ring-brand-ring/60">Bizi değerlendir</a>
         </div>
       )}
-      {!conn && <p className="mt-10 text-center text-xs text-muted">ÇabukPOS ile hazırlanmıştır.</p>}
+      {!conn && <p className="mt-10 text-center text-xs text-muted">menemen. ile hazırlanmıştır.</p>}
     </main>
   );
 }

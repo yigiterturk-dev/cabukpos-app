@@ -26,14 +26,14 @@
   --color-ink-2: #5b5142;
   --color-muted: #716656;
 
-  /* Marka: kor turuncu — sıcaklık, enerji, para hareketi */
+  /* Marka: menemen — mürekkep siyahı, kare çerçeve; renk yalnız anlam taşır */
   /* Text and filled controls share a WCAG AA-safe brand color on light surfaces. */
-  --color-brand: #bf4408;
-  --color-brand-hover: #a93f08;
-  --color-brand-action: #bf4408;
-  --color-brand-action-hover: #a93f08;
-  --color-brand-soft: #fdf0e4;
-  --color-brand-ring: #f8d8ba;
+  --color-brand: #1c1814;
+  --color-brand-hover: #000000;
+  --color-brand-action: #1c1814;
+  --color-brand-action-hover: #000000;
+  --color-brand-soft: #f1eee8;
+  --color-brand-ring: #d8d1c4;
 
   /* Koyu krom: espresso yan panel */
   --color-espresso: #221c15;
@@ -151,13 +151,13 @@ html.dark {
   --color-ink: #ece4d4;
   --color-ink-2: #c7bba3;
   --color-muted: #9c927c;
-  --color-brand: #f2731f;
-  --color-brand-hover: #ff8433;
-  /* Filled orange controls need a darker surface behind white labels. */
-  --color-brand-action: #ad4509;
-  --color-brand-action-hover: #a93f08;
-  --color-brand-soft: #38230e;
-  --color-brand-ring: #6b3c14;
+  --color-brand: #f2ece2;
+  --color-brand-hover: #ffffff;
+  /* Filled dark controls keep white labels in both themes. */
+  --color-brand-action: #1c1814;
+  --color-brand-action-hover: #000000;
+  --color-brand-soft: #2b2620;
+  --color-brand-ring: #4b4438;
   --color-ok: #3fc483;
   --color-ok-soft: #14291c;
   --color-ok-action: #14663f;

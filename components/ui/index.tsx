@@ -111,9 +111,9 @@ export function Empty({ icon, action, children }: { icon?: ReactNode; action?: R
 
 /** Marka işareti: kor turuncu kare içinde Ç. Tüm yüzeylerde aynı. */
 export function LogoMark({ size = "md", className = "" }: { size?: "sm" | "md" | "lg"; className?: string }) {
-  const s = { sm: "size-7 rounded-lg text-sm", md: "size-9 rounded-[10px] text-base", lg: "size-14 rounded-2xl text-2xl" }[size];
+  const s = { sm: "size-7 rounded-[4px] text-xs border", md: "size-9 rounded-[5px] text-sm border-2", lg: "size-14 rounded-[7px] text-xl border-2" }[size];
   return (
-    <span aria-hidden className={`grid shrink-0 place-items-center bg-brand-action font-display font-extrabold text-white shadow-rest ring-1 ring-inset ring-white/25 ${s} ${className}`}>Ç</span>
+    <span aria-hidden className={`grid shrink-0 place-items-center border-ink bg-surface font-display font-extrabold leading-none tracking-[-0.08em] text-ink shadow-rest ${s} ${className}`}>m.</span>
   );
 }
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, CircleCheck, ExternalLink, Printer, WifiOff } from "lucide-react";
 import { Card, PageHeader, buttonClass } from "@/components/ui";
 
-export const metadata = { title: "Yardım ve kurulum — ÇabukPOS" };
+export const metadata = { title: "Yardım ve kurulum — menemen." };
 
 const steps = [
   ["Personel ekleyin, PIN belirleyin", "Kasiyer ve yöneticileri ekleyin; herkes kendi PIN'iyle giriş yapsın.", "/yonetim/personel"],

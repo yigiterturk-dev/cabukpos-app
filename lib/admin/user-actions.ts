@@ -25,9 +25,9 @@ async function inviteMail(to: string, name: string, link: string): Promise<boole
   if (!mailReady()) return false;
   return sendEmail({
     to: [to],
-    subject: "ÇabukPOS hesabınıza davet",
-    text: `Merhaba ${name},\n\nÇabukPOS yönetim paneli hesabınız açıldı. Şifrenizi belirlemek için: ${link}\n\nBağlantı 3 gün geçerlidir. Bu daveti beklemiyorsanız bu e-postayı yok sayın.`,
-    html: `<p>Merhaba ${esc(name)},</p><p>ÇabukPOS yönetim paneli hesabınız açıldı. <a href="${esc(link)}">Şifrenizi belirlemek için tıklayın</a>.</p><p>Bağlantı 3 gün geçerlidir. Bu daveti beklemiyorsanız bu e-postayı yok sayın.</p>`,
+    subject: "menemen. hesabınıza davet",
+    text: `Merhaba ${name},\n\nmenemen. yönetim paneli hesabınız açıldı. Şifrenizi belirlemek için: ${link}\n\nBağlantı 3 gün geçerlidir. Bu daveti beklemiyorsanız bu e-postayı yok sayın.`,
+    html: `<p>Merhaba ${esc(name)},</p><p>menemen. yönetim paneli hesabınız açıldı. <a href="${esc(link)}">Şifrenizi belirlemek için tıklayın</a>.</p><p>Bağlantı 3 gün geçerlidir. Bu daveti beklemiyorsanız bu e-postayı yok sayın.</p>`,
   }).catch(() => false);
 }
 

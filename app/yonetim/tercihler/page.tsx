@@ -11,7 +11,7 @@ import { seesAllStores } from "@/lib/core/access";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Tercihler — ÇabukPOS" };
+export const metadata = { title: "Tercihler — menemen." };
 
 export default async function Tercihler() {
   const lang = await getLang();

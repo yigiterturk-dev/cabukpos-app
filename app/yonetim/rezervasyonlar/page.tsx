@@ -12,7 +12,7 @@ import { ReservationForm, ResStatusButtons } from "@/components/admin/Reservatio
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Rezervasyonlar — ÇabukPOS" };
+export const metadata = { title: "Rezervasyonlar — menemen." };
 
 const DAY = 86_400_000;
 

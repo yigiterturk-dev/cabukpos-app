@@ -38,7 +38,7 @@ function KeyBox({ s, scope }: { s: KeyState; scope: "stats" | "growth" | "paymen
       <p className="mt-2 text-sm" role="status" aria-live="polite" aria-atomic="true">
         {copyState === "copied" ? "Anahtar panoya kopyalandı." : copyState === "failed" ? "Kopyalanamadı; anahtarı seçip elle kopyalayın." : copyState === "copying" ? "Anahtar panoya kopyalanıyor." : ""}
       </p>
-      <p className="mt-2 text-sm text-ink-2">{scope === "growth" ? "Büyüme Merkezi/Laya bağlantısında kullanılır. Yalnız toplu, PII'siz büyüme özelliklerini okur; hiçbir şeyi değiştiremez." : scope === "payments" ? "YanındaPOS gibi dış sistemlerin tamamlanmış ödeme özetlerini yazması için kullanılır. Satış, fiş veya mali belge oluşturmaz; yalnız mutabakat referansı yazar." : "Ajans panelinde Bağlantılar → ÇabukPOS alanına yapıştırılır. Anahtar yalnız günlük satış özetini okur; hiçbir şeyi değiştiremez."}</p>
+      <p className="mt-2 text-sm text-ink-2">{scope === "growth" ? "Büyüme Merkezi/Laya bağlantısında kullanılır. Yalnız toplu, PII'siz büyüme özelliklerini okur; hiçbir şeyi değiştiremez." : scope === "payments" ? "YanındaPOS gibi dış sistemlerin tamamlanmış ödeme özetlerini yazması için kullanılır. Satış, fiş veya mali belge oluşturmaz; yalnız mutabakat referansı yazar." : "Ajans panelinde Bağlantılar → menemen. alanına yapıştırılır. Anahtar yalnız günlük satış özetini okur; hiçbir şeyi değiştiremez."}</p>
     </div>
   );
 }

@@ -30,7 +30,7 @@ export async function alertEmail(event: string, detail: Record<string, unknown>)
       body: JSON.stringify({
         from: process.env.MAIL_FROM,
         to: [to],
-        subject: `[ÇabukPOS] ${event}`,
+        subject: `[menemen.] ${event}`,
         text: `${event}\n${new Date().toISOString()}\n\n${JSON.stringify(detail, null, 2)}\n`,
       }),
       signal: AbortSignal.timeout(5_000),

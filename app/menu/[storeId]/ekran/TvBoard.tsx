@@ -69,7 +69,7 @@ export function TvBoard({ storeId, tenant, store, categories, products, currency
           <div className="grid flex-1 place-items-center text-2xl text-cream-muted">Menü henüz hazır değil.</div>
         )}
       </section>
-      <footer className="border-t border-white/10 px-8 py-3 text-right text-sm text-cream-muted">ÇabukPOS · menü</footer>
+      <footer className="border-t border-white/10 px-8 py-3 text-right text-sm text-cream-muted">menemen. · menü</footer>
     </main>
   );
 }

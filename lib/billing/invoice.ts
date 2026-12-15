@@ -1,4 +1,4 @@
-// lib/billing/invoice.ts — #14: SaaS'ın kendi abonelik e-Arşiv faturası (satıcı ÇabukPOS, alıcı kiracı).
+// lib/billing/invoice.ts — #14: SaaS'ın kendi abonelik e-Arşiv faturası (satıcı menemen., alıcı kiracı).
 // RLS'siz tablo; yalnız buradan erişilir. Gerçek entegratör #17'de tek noktadan bağlanır (şimdilik fake-earsiv).
 import { and, eq, inArray, lt, sql } from "drizzle-orm";
 import { getDb, schema, type Tx } from "@/db";
@@ -53,7 +53,7 @@ export async function issueSubscriptionInvoice(invoiceId: string): Promise<boole
     const input: IssueInput = {
       seller,
       buyer: b.data,
-      lines: [{ name: `ÇabukPOS aboneliği (${p.period === "yillik" ? "Yıllık" : "Aylık"})`, qty: 1, unitPrice: p.amount, vatRate: 20, total: p.amount }],
+      lines: [{ name: `menemen. aboneliği (${p.period === "yillik" ? "Yıllık" : "Aylık"})`, qty: 1, unitPrice: p.amount, vatRate: 20, total: p.amount }],
       vat: [{ rate: 20, gross: p.amount, net, vat }],
       discount: 0, total: p.amount, soldAt: at, number,
     };

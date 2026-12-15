@@ -1,4 +1,4 @@
-// Dış ödeme özeti (YanındaPOS → ÇabukPOS): POST /api/v1/payments/external
+// Dış ödeme özeti (YanındaPOS → menemen.): POST /api/v1/payments/external
 // Authorization: Bearer cpk_… (scope=payments). Idempotent: (source, externalId).
 // Satış/fiş/mali belge üretmez; yalnız raporlama/mutabakat referansıdır.
 import { z } from "zod";

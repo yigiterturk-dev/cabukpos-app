@@ -117,7 +117,7 @@ export default async function Bugun() {
     `Fiş: ${sum.now.count}`,
     sum.now.avg === null ? null : `Ortalama: ${formatTL(sum.now.avg)}`,
     restoran ? `Açık adisyon: ${open.length}${open.length ? ` · ${formatTL(openTotal)}` : ""}` : null,
-    "— ÇabukPOS",
+    "— menemen.",
   ].filter(Boolean).join("\n");
 
   return (

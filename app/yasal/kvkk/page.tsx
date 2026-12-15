@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SellerBlock } from "@/components/Legal";
 
-export const metadata: Metadata = { title: "KVKK aydınlatma metni ve gizlilik · ÇabukPOS" };
+export const metadata: Metadata = { title: "KVKK aydınlatma metni ve gizlilik · menemen." };
 
 export default function Kvkk() {
   return (
@@ -12,8 +12,8 @@ export default function Kvkk() {
 
       <h2>1. İki farklı rolümüz</h2>
       <ul>
-        <li><b>Veri sorumlusu olduğumuz veriler:</b> ÇabukPOS hesabı açan işletme yetkililerinin ve bizimle iletişime geçenlerin verileri.</li>
-        <li><b>Veri işleyen olduğumuz veriler:</b> İşletmelerin ÇabukPOS&apos;a girdiği kendi müşteri (ad, telefon, adres, fatura bilgisi), personel (ad, PIN&apos;in geri döndürülemez özeti) ve satış verileri. Bu verilerde veri sorumlusu ilgili işletmedir; talepler öncelikle işletmeye yöneltilmelidir. Biz bu verileri yalnız işletmenin talimatıyla ve Hizmet&apos;i sunmak için işleriz.</li>
+        <li><b>Veri sorumlusu olduğumuz veriler:</b> menemen. hesabı açan işletme yetkililerinin ve bizimle iletişime geçenlerin verileri.</li>
+        <li><b>Veri işleyen olduğumuz veriler:</b> İşletmelerin menemen.&apos;a girdiği kendi müşteri (ad, telefon, adres, fatura bilgisi), personel (ad, PIN&apos;in geri döndürülemez özeti) ve satış verileri. Bu verilerde veri sorumlusu ilgili işletmedir; talepler öncelikle işletmeye yöneltilmelidir. Biz bu verileri yalnız işletmenin talimatıyla ve Hizmet&apos;i sunmak için işleriz.</li>
       </ul>
 
       <h2>2. İşlenen veriler (veri sorumlusu olarak)</h2>

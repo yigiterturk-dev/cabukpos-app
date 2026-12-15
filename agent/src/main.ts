@@ -1,4 +1,4 @@
-// agent/src/main.ts — ÇabukPOS yerel ajanı. Komutlar: pair <kod> [--url], run, install, uninstall, test-print [yazıcı], test-scale, test-drawer [yazıcı].
+// agent/src/main.ts — menemen. yerel ajanı. Komutlar: pair <kod> [--url], run, install, uninstall, test-print [yazıcı], test-scale, test-drawer [yazıcı].
 // Seçenekler: --dir <klasör> (varsayılan %APPDATA%\cabukpos | ~/.config/cabukpos), --port <n>.
 import { execFile } from "node:child_process";
 import path from "node:path";
@@ -31,7 +31,7 @@ async function cmdRun() {
   let s: AgentState = need();
   const hub = createHub({ hubKey: s.hubKey, tenantId: s.tenantId, origin: new URL(s.cloudUrl).origin, config: () => s.config, revoked: () => s.revoked, tabsFile: path.join(dir, "tabs.jsonl") });
   await hub.listenLocal(s.port).catch((e: Error) => die(`127.0.0.1:${s.port} açılamadı: ${e.message}`));
-  log(`ÇabukPOS ajanı ${VERSION} — http://127.0.0.1:${s.port}`);
+  log(`menemen. ajanı ${VERSION} — http://127.0.0.1:${s.port}`);
 
   let tls: Awaited<ReturnType<typeof ensureCert>> = null;
   let tlsServer: { close: () => void } | null = null;
@@ -82,7 +82,7 @@ function pickPrinter(s: AgentState, sel: string | undefined) {
 async function cmdTestPrint(sel: string | undefined) {
   const s = need();
   const p = pickPrinter(s, sel);
-  const e = new EscPos(p.codepage, p.width).align("center").bold(true).line("ÇabukPOS deneme").bold(false).line("Türkçe: ĞÜŞİÖÇ ğüşıöç").line(new Date().toLocaleString("tr-TR")).feed(3).cut();
+  const e = new EscPos(p.codepage, p.width).align("center").bold(true).line("menemen. deneme").bold(false).line("Türkçe: ĞÜŞİÖÇ ğüşıöç").line(new Date().toLocaleString("tr-TR")).feed(3).cut();
   await sendToPrinter(p, e.bytes()).then(() => console.log(`Gönderildi: ${p.name}`), (x: Error) => die(`Yazdırılamadı: ${x.message}`));
 }
 
@@ -105,7 +105,7 @@ async function cmdTestDrawer(sel: string | undefined) {
   );
 }
 
-const TASK = "CabukPOS Ajan";
+const TASK = "Menemen Ajan";
 function cmdInstall(remove: boolean) {
   if (process.platform !== "win32") die("Otomatik başlatma yalnız Windows'ta; Mac/Linux'ta 'run' komutunu servis yöneticinize ekleyin.");
   const a = remove ? ["/delete", "/tn", TASK, "/f"] : ["/create", "/tn", TASK, "/sc", "onlogon", "/rl", "limited", "/f", "/tr", `"${process.execPath}" "${process.argv[1]}" run --dir "${dir}"`];
@@ -123,4 +123,4 @@ else if (cmd === "test-print") void cmdTestPrint(args[1]);
 else if (cmd === "test-scale") void cmdTestScale();
 else if (cmd === "test-drawer") void cmdTestDrawer(args[1]);
 else if (cmd === "install" || cmd === "uninstall") cmdInstall(cmd === "uninstall");
-else console.log(`ÇabukPOS ajanı ${VERSION}\nKomutlar: pair <KOD> [--url URL] · run · install · uninstall · test-print [yazıcı] · test-scale · test-drawer [yazıcı]\nSeçenekler: --dir <klasör> --port <n>`);
+else console.log(`menemen. ajanı ${VERSION}\nKomutlar: pair <KOD> [--url URL] · run · install · uninstall · test-print [yazıcı] · test-scale · test-drawer [yazıcı]\nSeçenekler: --dir <klasör> --port <n>`);

@@ -4,7 +4,7 @@ import { SellerBlock } from "@/components/Legal";
 import { planPrice } from "@/lib/billing/plans";
 import { formatTL } from "@/lib/core/money";
 
-export const metadata: Metadata = { title: "Mesafeli satış sözleşmesi · ÇabukPOS" };
+export const metadata: Metadata = { title: "Mesafeli satış sözleşmesi · menemen." };
 export const dynamic = "force-dynamic";
 
 export default function MesafeliSatis() {
@@ -15,10 +15,10 @@ export default function MesafeliSatis() {
       <h2>1. Taraflar</h2>
       <p><b>Satıcı:</b></p>
       <SellerBlock />
-      <p><b>Alıcı:</b> ÇabukPOS&apos;ta hesap açıp abonelik ödemesi yapan işletme; bilgileri (unvan, adres, vergi bilgisi, e-posta) hesap ve ödeme sırasında verilen bilgilerdir.</p>
+      <p><b>Alıcı:</b> menemen.&apos;ta hesap açıp abonelik ödemesi yapan işletme; bilgileri (unvan, adres, vergi bilgisi, e-posta) hesap ve ödeme sırasında verilen bilgilerdir.</p>
 
       <h2>2. Konu</h2>
-      <p>Sözleşmenin konusu, Alıcı&apos;nın elektronik ortamda satın aldığı ÇabukPOS bulut satış noktası yazılım hizmeti aboneliğinin (aylık ya da yıllık) sunulmasına ilişkin tarafların hak ve yükümlülükleridir. Hizmetin kapsamı <Link href="/yasal/kullanim-kosullari">Kullanım koşulları</Link>nda tanımlıdır.</p>
+      <p>Sözleşmenin konusu, Alıcı&apos;nın elektronik ortamda satın aldığı menemen. bulut satış noktası yazılım hizmeti aboneliğinin (aylık ya da yıllık) sunulmasına ilişkin tarafların hak ve yükümlülükleridir. Hizmetin kapsamı <Link href="/yasal/kullanim-kosullari">Kullanım koşulları</Link>nda tanımlıdır.</p>
 
       <h2>3. Bedel ve ödeme</h2>
       <ul>

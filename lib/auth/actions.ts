@@ -56,8 +56,8 @@ export async function signup(_: AuthState, form: FormData): Promise<AuthState> {
     const baglanti = `${appUrl()}/dogrula?t=${await dogrulaToken({ id: res.userId, email: values.email })}`;
     await sendEmail({
       to: [values.email],
-      subject: "ÇabukPOS e-posta doğrulama",
-      text: `Merhaba ${values.name},\n\nÇabukPOS hesabınızı doğrulamak için: ${baglanti}\n\nBağlantı 24 saat geçerlidir. Bu kaydı siz yapmadıysanız bu e-postayı yok sayın.`,
+      subject: "menemen. e-posta doğrulama",
+      text: `Merhaba ${values.name},\n\nmenemen. hesabınızı doğrulamak için: ${baglanti}\n\nBağlantı 24 saat geçerlidir. Bu kaydı siz yapmadıysanız bu e-postayı yok sayın.`,
       html: `<p>Merhaba ${esc(values.name)},</p><p><a href="${esc(baglanti)}">E-postanızı doğrulamak için tıklayın</a>. Bağlantı 24 saat geçerlidir.</p><p>Bu kaydı siz yapmadıysanız bu e-postayı yok sayın.</p>`,
     }).catch(() => {});
   }
@@ -135,7 +135,7 @@ export async function emailDogrulamaGonderAction(_: AuthState, _form: FormData):
   const baglanti = `${appUrl()}/dogrula?t=${await dogrulaToken({ id: a.id, email: a.email })}`;
   const sent = await sendEmail({
     to: [a.email],
-    subject: "ÇabukPOS e-posta doğrulama",
+    subject: "menemen. e-posta doğrulama",
     text: `Merhaba ${a.name},\n\nE-postanızı doğrulamak için: ${baglanti}\n\nBağlantı 24 saat geçerlidir.`,
     html: `<p>Merhaba ${esc(a.name)},</p><p><a href="${esc(baglanti)}">E-postanızı doğrulamak için tıklayın</a>. Bağlantı 24 saat geçerlidir.</p>`,
   }).catch(() => false);
@@ -200,7 +200,7 @@ export async function requestReset(_: AuthState, form: FormData): Promise<AuthSt
   const link = `${appUrl()}/sifre-yenile?t=${await resetToken(u)}`;
   await sendEmail({
     to: [u.email],
-    subject: "ÇabukPOS şifre yenileme",
+    subject: "menemen. şifre yenileme",
     text: `Merhaba ${u.name},\n\nŞifrenizi yenilemek için: ${link}\n\nBağlantı 1 saat geçerlidir. Bu isteği siz yapmadıysanız bu e-postayı yok sayın.`,
     html: `<p>Merhaba ${esc(u.name)},</p><p><a href="${esc(link)}">Şifrenizi yenilemek için tıklayın</a>. Bağlantı 1 saat geçerlidir.</p><p>Bu isteği siz yapmadıysanız bu e-postayı yok sayın.</p>`,
   });

@@ -8,7 +8,7 @@ export function GET(req: Request) {
   const lines = [
     "@echo off",
     "chcp 65001 >nul",
-    "title CabukPOS ajan kurulumu",
+    "title Menemen ajan kurulumu",
     // Açılışta başlatma görevi (schtasks) yönetici ister → kendini yönetici olarak yeniden açar.
     "net session >nul 2>&1",
     "if errorlevel 1 (",

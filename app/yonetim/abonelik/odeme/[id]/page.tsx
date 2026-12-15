@@ -17,7 +17,7 @@ export default async function PaytrOdeme({ params, searchParams }: { params: Pro
   if (!p || p.status !== "bekliyor") notFound();
   return (
     <Card className="mx-auto max-w-2xl p-4">
-      <h1 className="mb-3 text-lg font-semibold">ÇabukPOS {p.period === "yillik" ? "yıllık" : "aylık"} abonelik · {formatTL(p.amount)}</h1>
+      <h1 className="mb-3 text-lg font-semibold">menemen. {p.period === "yillik" ? "yıllık" : "aylık"} abonelik · {formatTL(p.amount)}</h1>
       <iframe id="paytriframe" src={`https://www.paytr.com/odeme/guvenli/${t}`} className="h-[700px] w-full border-0" title="PayTR güvenli ödeme" />
     </Card>
   );

@@ -26,7 +26,7 @@ export function yemekConfig(env: NodeJS.ProcessEnv = process.env): Config {
   };
 }
 
-/** TRENDYOL_YEMEK_READ_ONLY=1: yalnız GET; kabul/yola çıkış/iptal Trendyol'a gitmez, yalnız ÇabukPOS'ta kalır. */
+/** TRENDYOL_YEMEK_READ_ONLY=1: yalnız GET; kabul/yola çıkış/iptal Trendyol'a gitmez, yalnız menemen.'ta kalır. */
 export const yemekReadOnly = (env: NodeJS.ProcessEnv = process.env) => env.TRENDYOL_YEMEK_READ_ONLY === "1";
 
 export type YemekDeps = { fetch?: typeof fetch; timeoutMs?: number };

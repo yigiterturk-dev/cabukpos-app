@@ -28,7 +28,7 @@ export function tokenFields(k: PaytrKeys, p: CheckoutInput, appUrl: string): Rec
     merchant_oid: oidOf(p.paymentId),
     email: p.email,
     payment_amount: String(p.amount),
-    user_basket: Buffer.from(JSON.stringify([[`ÇabukPOS ${p.period === "yillik" ? "yıllık" : "aylık"} abonelik`, (p.amount / 100).toFixed(2), 1]])).toString("base64"),
+    user_basket: Buffer.from(JSON.stringify([[`menemen. ${p.period === "yillik" ? "yıllık" : "aylık"} abonelik`, (p.amount / 100).toFixed(2), 1]])).toString("base64"),
     no_installment: "1",
     max_installment: "0",
     currency: "TL",

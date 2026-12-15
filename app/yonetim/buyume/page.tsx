@@ -58,14 +58,14 @@ export default async function Buyume({ searchParams }: { searchParams: Promise<{
     <>
       <PageHeader
         title="Büyüme Merkezi"
-        desc="ÇabukPOS işletmeni çalıştırır; Büyüme Merkezi müşteriyi geri getirir."
+        desc="menemen. işletmeni çalıştırır; Büyüme Merkezi müşteriyi geri getirir."
         actions={<Badge tone="brand">Ek hizmet · Yakında</Badge>}
       />
       <Card className="mb-6 overflow-hidden p-6 md:p-8">
         <div className="max-w-2xl">
           <div className="mb-3 grid size-11 place-items-center rounded-xl bg-brand-action text-white"><TrendingUp aria-hidden className="size-6" /></div>
           <h2 className="break-words text-xl font-semibold tracking-tight">Daha çok tekrar siparişi, daha az boşa giden müşteri</h2>
-          <p className="mt-2 max-w-xl break-words text-sm leading-6 text-ink-2">Büyüme Merkezi, ÇabukPOS’taki satış ve müşteri verisini aksiyona çevirir. Müşteri kaydını dışarı taşımadan segmentleri bulur, kampanyayı ölçer ve hangi teklifin işe yaradığını gösterir.</p>
+          <p className="mt-2 max-w-xl break-words text-sm leading-6 text-ink-2">Büyüme Merkezi, menemen.’taki satış ve müşteri verisini aksiyona çevirir. Müşteri kaydını dışarı taşımadan segmentleri bulur, kampanyayı ölçer ve hangi teklifin işe yaradığını gösterir.</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Link href="/yonetim/musteriler" className={buttonClass("secondary")}><Target aria-hidden className="size-4" />Müşteri fırsatlarını gör</Link>
             {contact && <a href={`mailto:${contact}`} className={buttonClass("primary")}><MessageCircle aria-hidden className="size-4" />Erken erişim iste</a>}

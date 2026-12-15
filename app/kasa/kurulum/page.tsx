@@ -14,7 +14,7 @@ export default async function RegisterSetup() {
   const device = await getDevice();
   const conflict = Boolean(device && device.tenantId !== admin.tenantId);
   return <main id="main-content" tabIndex={-1} className="mx-auto min-h-dvh w-full max-w-lg px-4 py-8 outline-none">
-    <div className="mb-5 flex items-center justify-center gap-3"><LogoMark /><span className="font-semibold">ÇabukPOS</span></div>
+    <div className="mb-5 flex items-center justify-center gap-3"><LogoMark /><span className="font-semibold">menemen.</span></div>
     <h1 className="text-center text-2xl font-semibold">Kasayı hazırlayalım</h1>
     <p className="mb-6 mt-2 text-center text-sm text-muted">İki küçük adım: kim kullanacak ve kasa adı. {conflict ? "Önce tarayıcının eski kasa eşlemesini kontrol edin." : device ? "Bu tarayıcı zaten kasa olarak bağlı; ayarları güncellersin." : "Sonunda bu tarayıcı şubenize kasa olarak bağlanır."}</p>
     <Card className="p-6">{conflict && device

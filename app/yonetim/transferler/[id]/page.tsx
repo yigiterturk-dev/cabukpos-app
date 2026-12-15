@@ -11,7 +11,7 @@ import { canUseStore } from "@/lib/core/access";
 import { SHIPMENT_LABELS } from "@/lib/admin/transfer";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Stok transferi — ÇabukPOS" };
+export const metadata = { title: "Stok transferi — menemen." };
 
 export default async function TransferDetail({ params }: { params: Promise<{ id: string }> }) {
   const actor = await requireAdmin();

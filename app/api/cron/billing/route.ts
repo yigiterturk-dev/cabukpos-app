@@ -32,9 +32,9 @@ export async function GET(req: Request) {
     const what = i.state === "deneme" ? "deneme süren" : "aboneliğin";
     const ok = await sendEmail({
       to: owners.map((o) => o.email),
-      subject: `ÇabukPOS ${what} ${i.daysLeft} gün sonra bitiyor`,
-      text: `${t.name} için ÇabukPOS ${what} ${i.daysLeft} gün sonra bitiyor. Kasa satışa devam eder; yönetimi açık tutmak için:\n${url}\n`,
-      html: `<p>${esc(t.name)} için ÇabukPOS ${what} <b>${i.daysLeft} gün</b> sonra bitiyor. Kasa satışa devam eder; yönetimi açık tutmak için:</p><p><a href="${url}">${url}</a></p>`,
+      subject: `menemen. ${what} ${i.daysLeft} gün sonra bitiyor`,
+      text: `${t.name} için menemen. ${what} ${i.daysLeft} gün sonra bitiyor. Kasa satışa devam eder; yönetimi açık tutmak için:\n${url}\n`,
+      html: `<p>${esc(t.name)} için menemen. ${what} <b>${i.daysLeft} gün</b> sonra bitiyor. Kasa satışa devam eder; yönetimi açık tutmak için:</p><p><a href="${url}">${url}</a></p>`,
     });
     if (ok) { await getDb().update(T).set({ billingRemindedEnd: i.endsAt }).where(eq(T.id, t.id)); sent++; }
   }
@@ -48,7 +48,7 @@ export async function GET(req: Request) {
     const c = dunningIcerik(stage);
     const ok = await sendEmail({
       to: owners.map((o) => o.email),
-      subject: `ÇabukPOS: ${c.baslik}`,
+      subject: `menemen.: ${c.baslik}`,
       text: `${t.name} — ${c.kisa} ${c.kalin}\n${url}\n`,
       html: `<p><b>${esc(t.name)}</b> — ${esc(c.kisa)}</p><p>${esc(c.kalin)}</p><p><a href="${url}">${url}</a></p>`,
     });

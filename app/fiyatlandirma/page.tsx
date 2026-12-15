@@ -10,7 +10,7 @@ import { SkipToContent } from "@/components/SkipToContent";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Fiyatlandırma — ÇabukPOS",
+  title: "Fiyatlandırma — menemen.",
   description: "Restoran ve market için bulut kasa fiyatları: taban paket, ek şube ve terminal birim fiyatları, 14 gün ücretsiz deneme.",
   alternates: { canonical: "/fiyatlandirma" },
 };
@@ -33,7 +33,7 @@ export default function Fiyatlandirma() {
       <SkipToContent />
       <header className="sticky top-0 z-10 border-b border-line bg-surface">
         <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
-          <Link href="/" className="inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight"><LogoMark size="sm" />ÇabukPOS</Link>
+          <Link href="/" className="inline-flex min-h-11 items-center gap-2 font-semibold tracking-tight"><LogoMark size="sm" />menemen.</Link>
           <div className="ml-auto flex items-center gap-2 text-sm">
             <Link href="/giris" className={`${buttonClass("ghost", "sm")} min-h-11`}>Giriş</Link>
             <Link href="/kayit" className={`${buttonClass("primary", "sm")} min-h-11`}>Ücretsiz dene</Link>
@@ -82,7 +82,7 @@ export default function Fiyatlandirma() {
         <p className="mt-8 text-sm text-muted">Deneme bitince ödeme yapmazsanız ücret doğmaz. Faturalama, iptal ve iade koşulları: <Link href="/yasal/iade-iptal" className="underline">İptal ve iade</Link>.</p>
       </main>
       <footer className="border-t border-line py-8">
-        <div className="mx-auto max-w-6xl px-4"><LegalFooter /><p className="mt-3 text-center text-xs text-muted">© 2026 ÇabukPOS</p></div>
+        <div className="mx-auto max-w-6xl px-4"><LegalFooter /><p className="mt-3 text-center text-xs text-muted">© 2026 menemen.</p></div>
       </footer>
     </div>
   );

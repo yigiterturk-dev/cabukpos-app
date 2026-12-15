@@ -12,7 +12,7 @@ import { RateLimitNotice } from "@/components/RateLimitNotice";
 import { docByToken } from "./doc";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "e-Arşiv fatura — ÇabukPOS", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "e-Arşiv fatura — menemen.", robots: { index: false, follow: false } };
 
 const dt = (s: string) => new Date(s).toLocaleString("tr-TR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Istanbul" });
 

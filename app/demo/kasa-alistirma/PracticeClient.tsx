@@ -15,13 +15,13 @@ const now0 = Date.now();
 const mkTable = (id: string, areaId: string, name: string): Table => ({ id, areaId, name });
 const tables: Table[] = [mkTable("pr-m1", "pra", "M1"), mkTable("pr-m2", "pra", "M2"), mkTable("pr-m3", "pra", "M3"), mkTable("pr-m4", "pra", "M4")];
 const products = [
-  { id: "pr-p1", name: "Adana Kebap", price: 32000, categoryId: "pr-c1" },
-  { id: "pr-p2", name: "Mercimek Çorba", price: 8500, categoryId: "pr-c1" },
-  { id: "pr-p3", name: "Karışık Pide", price: 26000, categoryId: "pr-c1" },
-  { id: "pr-p4", name: "Künefe", price: 14000, categoryId: "pr-c2" },
-  { id: "pr-p5", name: "Ayran", price: 2500, categoryId: "pr-c3" },
-  { id: "pr-p6", name: "Şalgam", price: 3000, categoryId: "pr-c3" },
-  { id: "pr-p7", name: "Çoban Salata", price: 11000, categoryId: "pr-c4" },
+  { id: "pr-p1", name: "Sucuklu Menemen", price: 15000, categoryId: "pr-c1" },
+  { id: "pr-p2", name: "Kaşarlı Menemen", price: 14500, categoryId: "pr-c1" },
+  { id: "pr-p3", name: "Pastırmalı Menemen", price: 18000, categoryId: "pr-c1" },
+  { id: "pr-p4", name: "Sahanda Yumurta", price: 8000, categoryId: "pr-c2" },
+  { id: "pr-p5", name: "Çay", price: 1500, categoryId: "pr-c3" },
+  { id: "pr-p6", name: "Ayran", price: 3000, categoryId: "pr-c3" },
+  { id: "pr-p7", name: "Kaşarlı Tost", price: 9500, categoryId: "pr-c4" },
   { id: "pr-p8", name: "Türk Kahvesi", price: 6000, categoryId: "pr-c3" },
 ].map((p): KasaProduct => ({ ...p, vatRate: 10, barcodes: [], kind: "adet", plu: null, quick: true, stationId: null, optionGroupIds: [] }));
 
@@ -29,7 +29,7 @@ const meta: Meta = {
   key: "state", v: "practice",
   device: { id: "pr-d", name: "Alıştırma kasası", receiptPrefix: "PR", tenantName: "Alıştırma Restoranı", vertical: "restoran", role: "kasa", stations: [], storeName: "Merkez", storeAddress: "", nextReceiptNo: 1, billing: null },
   catalog: {
-    categories: [{ id: "pr-c1", name: "Ana yemek" }, { id: "pr-c2", name: "Tatlı" }, { id: "pr-c3", name: "İçecek" }, { id: "pr-c4", name: "Başlangıç" }],
+    categories: [{ id: "pr-c1", name: "Menemenler" }, { id: "pr-c2", name: "Yumurtalar" }, { id: "pr-c3", name: "İçecekler" }, { id: "pr-c4", name: "Kahvaltılık" }],
     products,
     staff: [{ id: "pr-s1", name: "Ayşe Garson", role: "garson", pinHash: "" }, { id: "pr-s2", name: "Mehmet Kasiyer", role: "kasiyer", pinHash: "" }],
     areas: [{ id: "pra", name: "Salon" }],

@@ -10,7 +10,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin",
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin", "latin-ext"], weight: ["500", "600", "700", "800"] });
 
 export const metadata: Metadata = {
-  title: "ÇabukPOS",
+  title: "menemen.",
   description: "Restoran ve market için satış noktası",
   robots: indexable() ? { index: true, follow: true } : { index: false, follow: false },
 };
