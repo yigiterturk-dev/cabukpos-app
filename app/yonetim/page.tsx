@@ -72,7 +72,7 @@ export default async function Bugun() {
       .limit(50);
     const feedbackRows = await tx.select({ rating: schema.feedback.rating, note: schema.feedback.note, at: schema.feedback.createdAt })
       .from(schema.feedback)
-      .where(and(gte(schema.feedback.createdAt, new Date(Date.now() - 7 * 86_400_000)), storeId ? eq(schema.feedback.storeId, storeId) : undefined))
+      .where(and(gte(schema.feedback.createdAt, sql`now() - interval '7 days'`), storeId ? eq(schema.feedback.storeId, storeId) : undefined))
       .orderBy(desc(schema.feedback.createdAt))
       .limit(50);
     const review = Number(reviewSales[0]?.value ?? 0) + Number(reviewEvents[0]?.value ?? 0) + Number(rejectedDocs[0]?.value ?? 0);
