@@ -30,6 +30,7 @@ import { ShiftReport, type ShiftReportData } from "@/components/ShiftReport";
 import { PinPad, type Cashier } from "./PinPad";
 import { FirstRunTips } from "./FirstRunTips";
 import { PrinterHelp } from "./PrinterHelp";
+import { StaffTasks } from "./StaffTasks";
 import { minutesSince } from "./useTabs";
 
 const MAX_SYNC_CASH_KURUS = MAX_PAYMENT_KURUS;
@@ -979,7 +980,7 @@ export function KasaApp({ paired = false }: { paired?: boolean }) {
       return <BillScreen tab={tab} tableName={tables.find((t) => t.id === tab.tableId)?.name ?? ""} currency={d.currency} onPay={(part, id, p, b, tip, ex) => onTabPay(tab, part, id, p, b, tip, ex)}
         onReceipt={async (id) => { const s = await kasaDb().sales.get(id); if (s) setView({ name: "receipt", sale: s }); }} onBack={() => setView(tab.closed || !tab.tableId ? { name: "home" } : { name: "tab", tableId: tab.tableId })} />;
     }
-    return <><FirstRunTips tenant={d.tenantName} role={role} /><SalonScreen areas={meta.catalog.areas ?? []} tables={tables} tabs={tabsApi.tabs} tabsLoaded={tabsApi.loaded} now={now} currency={d.currency} hasDraft={role === "garson" ? (id) => loadDraft(id).length > 0 : undefined} onOpen={(tableId) => setView({ name: "tab", tableId })} /></>;
+    return <><FirstRunTips tenant={d.tenantName} role={role} /><StaffTasks cashierId={cashier?.id ?? null} /><SalonScreen areas={meta.catalog.areas ?? []} tables={tables} tabs={tabsApi.tabs} tabsLoaded={tabsApi.loaded} now={now} currency={d.currency} hasDraft={role === "garson" ? (id) => loadDraft(id).length > 0 : undefined} onOpen={(tableId) => setView({ name: "tab", tableId })} /></>;
   };
   // Masa tanımlı değilse restoran kasası da doğrudan hızlı satışta açılır. Paket sekmesi restoran kasasında hep var (M6).
   const hasSalon = restoran && tables.length > 0;

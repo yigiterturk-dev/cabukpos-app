@@ -98,6 +98,7 @@ export const HUBS: NavHub[] = [
     children: [
       { href: "/yonetim/personel", label: "Personel listesi", desc: "Çalışanları ekleyin ve PIN'lerini yönetin.", icon: UserCog },
       { href: "/yonetim/personel-plan", label: "Vardiya planı", desc: "Kim ne zaman çalışacak, planlayın.", icon: CalendarClock },
+      { href: "/yonetim/gorevler", label: "Günlük görevler", desc: "Açılış kontrolü, temizlik ve sayım listeleri.", icon: ClipboardList },
       { href: "/yonetim/devam", label: "Giriş / çıkış kayıtları", desc: "Personelin giriş ve çıkış saatlerini görün.", icon: Clock },
       { href: "/yonetim/kullanicilar", label: "Panel kullanıcıları", desc: "Panele giriş yapan hesapları yönetin.", icon: UserCog, allStores: true },
     ],

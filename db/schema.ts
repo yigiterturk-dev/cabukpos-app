@@ -155,6 +155,21 @@ export const staff = pgTable("staff", {
 });
 
 /** Work roster and staff tasks; independent from financial register shifts. */
+/** Günlük personel görevleri: açılış kontrolü, temizlik, sayım. due_date günü kasada işaretlenir. */
+export const staffTasks = pgTable("staff_tasks", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: tenantRef(),
+  storeId: uuid("store_id").notNull().references(() => stores.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  note: text("note"),
+  dueDate: date("due_date").notNull(),
+  assignedStaffId: uuid("assigned_staff_id").references(() => staff.id, { onDelete: "set null" }),
+  doneAt: ts("done_at"),
+  doneBy: uuid("done_by").references(() => staff.id, { onDelete: "set null" }),
+  createdBy: uuid("created_by").references(() => staff.id, { onDelete: "set null" }),
+  createdAt: ts("created_at").notNull().defaultNow(),
+}, (t) => [index("staff_tasks_store_idx").on(t.tenantId, t.storeId, t.dueDate)]);
+
 export const staffPlans = pgTable("staff_plans", {
   id: uuid("id").primaryKey().defaultRandom(),
   tenantId: tenantRef(),
