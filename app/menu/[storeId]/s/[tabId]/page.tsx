@@ -74,6 +74,12 @@ export default async function Siparis({ params }: { params: Promise<{ storeId: s
         </div>
         <p className="mt-1 text-xs text-muted">Ödeme kasada yapılır.</p>
       </section>
+      {menu.googleReviewUrl && (
+        <section className="mt-6 rounded-[18px] border border-line bg-surface p-5 text-center shadow-card">
+          <p className="text-sm text-ink-2">Deneyimin nasıldı?</p>
+          <a href={menu.googleReviewUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-12 items-center rounded-full border border-line bg-surface px-5 text-sm font-semibold text-brand outline-none hover:bg-brand-soft focus-visible:ring-4 focus-visible:ring-brand-ring/60">Google’da değerlendir</a>
+        </section>
+      )}
       <OrderRefresh closed={st.closed} />
     </main>
   );

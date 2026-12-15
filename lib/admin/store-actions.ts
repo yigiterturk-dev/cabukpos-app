@@ -26,6 +26,18 @@ function franchiseTerms(form: FormData, kind: string): FranchiseTermsResult {
   return { ok: true, values: { royaltyBps: bps, monthlyFee: fee } };
 }
 
+/** Google yorum bağlantısı: http(s) URL; boş = kapalı. */
+function reviewUrlOf(form: FormData): { value: string | null; error?: string } {
+  const raw = text(form, "googleReviewUrl").trim();
+  if (!raw) return { value: null };
+  if (raw.length > 500) return { value: null, error: "Yorum bağlantısı çok uzun (en fazla 500 karakter)." };
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error("protocol");
+  } catch { return { value: null, error: "Geçerli bir bağlantı girin (https:// ile başlasın)." }; }
+  return { value: raw };
+}
+
 /** WhatsApp sipariş hattı: yalnız rakam; 10–15 hane (0'lı ya da 90'lı). Boş = kapalı. */
 function whatsappOf(form: FormData): { value: string | null; error?: string } {
   const raw = text(form, "whatsapp").replace(/[^\d]/g, "");
@@ -42,13 +54,15 @@ export async function createStore(_: StoreFormState, form: FormData): Promise<St
   const kind = text(form, "kind") || "sube";
   const wa = whatsappOf(form);
   if (wa.error) return { error: wa.error, field: "whatsapp" };
+  const rv = reviewUrlOf(form);
+  if (rv.error) return { error: rv.error, field: "googleReviewUrl" };
   if (name.length < 2) return { error: "Şube adı en az 2 karakter olmalı.", field: "name" };
   const kp = storeKindProblem(kind);
   if (kp) return { error: kp, field: "kind" };
   const terms = franchiseTerms(form, kind);
   if (!terms.ok) return terms.state;
   await withTenant(a.tenantId, async (tx) => {
-    await tx.insert(schema.stores).values({ tenantId: a.tenantId, name, address, whatsapp: wa.value, kind: kind as "sube" | "depo", ...terms.values });
+    await tx.insert(schema.stores).values({ tenantId: a.tenantId, name, address, whatsapp: wa.value, googleReviewUrl: rv.value, kind: kind as "sube" | "depo", ...terms.values });
     await audit(tx, a.tenantId, `user:${a.id}`, "store.created", { name, kind, ...terms.values });
   });
   revalidatePath("/yonetim/subeler");
@@ -65,6 +79,8 @@ export async function updateStore(_: StoreFormState, form: FormData): Promise<St
   const kind = text(form, "kind") || "sube";
   const wa = whatsappOf(form);
   if (wa.error) return { error: wa.error, field: "whatsapp" };
+  const rv = reviewUrlOf(form);
+  if (rv.error) return { error: rv.error, field: "googleReviewUrl" };
   if (!UUID.test(storeId)) return { error: "Şube bulunamadı; sayfayı yenileyip yeniden deneyin.", field: "name" };
   if (name.length < 2) return { error: "Şube adı en az 2 karakter olmalı.", field: "name" };
   const kp = storeKindProblem(kind);
@@ -84,7 +100,7 @@ export async function updateStore(_: StoreFormState, form: FormData): Promise<St
       const cp = kindChangeProblem(cur.kind, kind as "sube" | "depo", activity);
       if (cp) return { error: cp, field: "kind" };
     }
-    await tx.update(schema.stores).set({ name, address, whatsapp: wa.value, kind: kind as "sube" | "depo", ...terms.values }).where(eq(schema.stores.id, storeId));
+    await tx.update(schema.stores).set({ name, address, whatsapp: wa.value, googleReviewUrl: rv.value, kind: kind as "sube" | "depo", ...terms.values }).where(eq(schema.stores.id, storeId));
     await audit(tx, a.tenantId, `user:${a.id}`, "store.updated", { storeId, name, kind, ...terms.values });
     return null;
   });

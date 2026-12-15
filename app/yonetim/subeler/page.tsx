@@ -53,7 +53,7 @@ export default async function Subeler({ searchParams }: { searchParams: Promise<
               {s.address && <div className="mt-0.5 break-words text-sm text-muted">{s.address}</div>}
               {s.whatsapp && <div className="mt-0.5 text-sm text-muted">WhatsApp: <span className="tabular">{s.whatsapp}</span></div>}
               {id === s.id && (
-                <StoreUpdateForm action={updateStore} storeId={s.id} name={s.name} address={s.address ?? ""} whatsapp={s.whatsapp ?? ""} kind={s.kind} royaltyBps={s.royaltyBps} monthlyFee={s.monthlyFee} />
+                <StoreUpdateForm action={updateStore} storeId={s.id} name={s.name} address={s.address ?? ""} whatsapp={s.whatsapp ?? ""} googleReviewUrl={s.googleReviewUrl ?? ""} kind={s.kind} royaltyBps={s.royaltyBps} monthlyFee={s.monthlyFee} />
               )}
             </div>
           ))}

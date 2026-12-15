@@ -139,6 +139,7 @@ export const stores = pgTable("stores", {
 
   address: text("address"),
   whatsapp: text("whatsapp"), // müşteri sipariş hattı (yalnız rakam, ülke kodlu ya da 0'lı)
+  googleReviewUrl: text("google_review_url"), // QR menü/ödeme sonrası "Bizi değerlendir" bağlantısı
   createdAt: ts("created_at").notNull().defaultNow(),
 });
 

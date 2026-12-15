@@ -62,7 +62,7 @@ grant execute on function fiscal_doc_by_token(text) to cabukpos_app;
 create or replace function public_menu_by_store(p_store uuid) returns jsonb
 language sql stable security definer set search_path = public as $f$
   select jsonb_build_object(
-    'tenant', t.name, 'vertical', t.vertical, 'store', st.name, 'whatsapp', st.whatsapp,
+    'tenant', t.name, 'vertical', t.vertical, 'store', st.name, 'whatsapp', st.whatsapp, 'googleReviewUrl', st.google_review_url,
     'categories', coalesce((select jsonb_agg(jsonb_build_object('id', c.id, 'name', c.name) order by c.sort, c.name) from categories c where c.tenant_id = st.tenant_id), '[]'::jsonb),
     'products', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'name', p.name, 'description', p.description, 'price', p.price, 'categoryId', p.category_id, 'kind', p.kind, 'imageAt', case when i.updated_at is null then null else (extract(epoch from i.updated_at) * 1000)::bigint end) order by coalesce(c.sort, 9999), p.sort, p.name)
       from products p left join categories c on c.id = p.category_id left join product_images i on i.product_id = p.id
@@ -163,7 +163,7 @@ create policy tenant_isolation on brand_products using (
 create or replace function public_menu_by_brand(p_store uuid, p_slug text) returns jsonb
 language sql stable security definer set search_path = public as $f$
   select jsonb_build_object(
-    'tenant', t.name, 'vertical', t.vertical, 'store', st.name, 'brand', b.name, 'whatsapp', st.whatsapp,
+    'tenant', t.name, 'vertical', t.vertical, 'store', st.name, 'brand', b.name, 'whatsapp', st.whatsapp, 'googleReviewUrl', st.google_review_url,
     'categories', coalesce((select jsonb_agg(jsonb_build_object('id', c.id, 'name', c.name) order by c.sort, c.name)
       from categories c
       where c.tenant_id = st.tenant_id and (b.id is null or not exists (select 1 from brand_products bp where bp.brand_id = b.id)

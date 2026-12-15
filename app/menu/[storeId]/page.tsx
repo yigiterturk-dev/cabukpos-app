@@ -89,6 +89,11 @@ export default async function Menu({ params, searchParams }: { params: Promise<{
       {menu.products.length === 0 && <Empty icon={<UtensilsCrossed aria-hidden />}>Menü henüz boş. Ürünler yönetim paneline eklendiğinde burada görünür.</Empty>}
       {ordering && <Cart storeId={storeId} secret={k ?? ""} vertical={menu.vertical} currency={currency} whatsapp={menu.whatsapp} mode={conn ? "kiosk" : "whatsapp"} />}
       {conn && menu.vertical === "restoran" && menu.tables.length > 0 && <WaiterCall storeId={storeId} secret={k!} tables={menu.tables} />}
+      {menu.googleReviewUrl && (
+        <div className="mt-8 flex justify-center">
+          <a href={menu.googleReviewUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center rounded-full border border-line bg-surface px-5 text-sm font-semibold text-brand outline-none hover:bg-brand-soft focus-visible:ring-4 focus-visible:ring-brand-ring/60">Bizi değerlendir</a>
+        </div>
+      )}
       {!conn && <p className="mt-10 text-center text-xs text-muted">ÇabukPOS ile hazırlanmıştır.</p>}
     </main>
   );
