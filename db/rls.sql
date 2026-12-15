@@ -11,7 +11,7 @@ grant usage, select on all sequences in schema public to cabukpos_app; -- M5: ta
 alter default privileges in schema public grant usage, select on sequences to cabukpos_app;
 
 do $$ declare t text; begin
-  foreach t in array array['stores','staff','staff_plans','stock_lots','stock_lot_events','procurement_orders','procurement_receipts','platform_settlements','attendance','courier_locations','categories','products','product_images','shifts','sales','sale_lines','payments','stock_movements','audit_log','areas','tables','option_groups','options','product_option_groups','stations','category_station_routes','product_station_routes','tab_events','delivery_zones','customers','growth_campaigns','growth_recipient_refs','growth_campaign_events','customer_addresses','product_platform_codes','recipe_items','suppliers','purchases','purchase_lines','supplier_payments','productions','loyalty_settings','loyalty_events','gift_cards','gift_card_events','coupons','coupon_uses','reservations','stock_transfers','stock_transfer_lines','store_product_settings','courier_jobs','external_payments'] loop
+  foreach t in array array['stores','staff','staff_plans','stock_lots','stock_lot_events','procurement_orders','procurement_receipts','platform_settlements','attendance','courier_locations','categories','products','product_images','shifts','sales','sale_lines','payments','stock_movements','audit_log','areas','tables','option_groups','options','product_option_groups','stations','category_station_routes','product_station_routes','tab_events','delivery_zones','customers','growth_campaigns','growth_recipient_refs','growth_campaign_events','customer_addresses','product_platform_codes','recipe_items','suppliers','purchases','purchase_lines','supplier_payments','productions','loyalty_settings','loyalty_events','gift_cards','gift_card_events','coupons','coupon_uses','reservations','stock_transfers','stock_transfer_lines','store_product_settings','courier_jobs','external_payments','feedback'] loop
     execute format('alter table %I enable row level security', t);
     execute format('alter table %I force row level security', t);
     execute format('drop policy if exists tenant_isolation on %I', t);
@@ -106,6 +106,21 @@ language sql stable security definer set search_path = public as $f$
 $f$;
 revoke all on function report_due_tenants(text, timestamptz) from public;
 grant execute on function report_due_tenants(text, timestamptz) to cabukpos_app;
+
+-- Müşteri memnuniyeti: herkese açık uç, kiracıyı mağazadan çözer (RLS'siz değil; definer yazar).
+create or replace function public_add_feedback(p_store uuid, p_rating integer, p_note text) returns boolean
+language plpgsql security definer set search_path = public as $f$
+declare tid uuid;
+begin
+  if p_rating is null or p_rating < 1 or p_rating > 5 then return false; end if;
+  select tenant_id into tid from stores where id = p_store;
+  if tid is null then return false; end if;
+  insert into feedback (tenant_id, store_id, rating, note)
+  values (tid, p_store, p_rating, nullif(left(btrim(coalesce(p_note, '')), 500), ''));
+  return true;
+end $f$;
+revoke all on function public_add_feedback(uuid, integer, text) from public;
+grant execute on function public_add_feedback(uuid, integer, text) to cabukpos_app;
 
 -- M9a: kasa olayı
 alter table register_events enable row level security;
@@ -230,6 +245,7 @@ alter function public_menu_by_brand(uuid, text) owner to current_user;
 alter function public_product_photo(uuid, uuid) owner to current_user;
 alter function fiscal_pending_tenants() owner to current_user;
 alter function report_due_tenants(text, timestamptz) owner to current_user;
+alter function public_add_feedback(uuid, integer, text) owner to current_user;
 -- Sahip değişince eski sahibin örtük EXECUTE hakkı düşer; uygulama rolüne açıkça ver.
 grant execute on function fiscal_doc_by_token(text) to cabukpos_app;
 grant execute on function public_menu_by_store(uuid) to cabukpos_app;

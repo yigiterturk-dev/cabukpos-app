@@ -289,6 +289,17 @@ export const storeProductSettings = pgTable("store_product_settings", {
   updatedAt: ts("updated_at").notNull().defaultNow(),
 }, (t) => [uniqueIndex("store_product_settings_uq").on(t.storeId, t.productId)]);
 
+/** Müşteri memnuniyeti: sipariş sonrası ekrandan 1–5 yıldız + isteğe bağlı not. */
+export const feedback = pgTable("feedback", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: tenantRef(),
+  storeId: uuid("store_id").notNull().references(() => stores.id, { onDelete: "cascade" }),
+  rating: integer("rating").notNull(),
+  note: text("note"),
+  source: text("source").notNull().default("menu"),
+  createdAt: ts("created_at").notNull().defaultNow(),
+}, (t) => [index("feedback_tenant_idx").on(t.tenantId, t.createdAt), check("feedback_rating_ck", sql`${t.rating} between 1 and 5`)]);
+
 export const shifts = pgTable("shifts", {
   id: uuid("id").primaryKey().defaultRandom(),
   tenantId: tenantRef(),

@@ -10,6 +10,7 @@ import { formatReceipt, isCurrency } from "@/lib/core/money";
 import { clientIp, hit } from "@/lib/ratelimit";
 import type { TabEv } from "@/lib/core/tab";
 import { OrderRefresh } from "./OrderRefresh";
+import { FeedbackForm } from "./FeedbackForm";
 import { SkipToContent } from "@/components/SkipToContent";
 import { RateLimitNotice } from "@/components/RateLimitNotice";
 
@@ -74,6 +75,7 @@ export default async function Siparis({ params }: { params: Promise<{ storeId: s
         </div>
         <p className="mt-1 text-xs text-muted">Ödeme kasada yapılır.</p>
       </section>
+      {st.step === "tamam" && <FeedbackForm storeId={storeId} />}
       {menu.googleReviewUrl && (
         <section className="mt-6 rounded-[18px] border border-line bg-surface p-5 text-center shadow-card">
           <p className="text-sm text-ink-2">Deneyimin nasıldı?</p>

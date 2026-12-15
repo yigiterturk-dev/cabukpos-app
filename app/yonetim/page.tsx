@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { and, count, desc, eq, gte, inArray, isNotNull, isNull, lt, sql } from "drizzle-orm";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Bell, ChartColumn, CheckCircle2, LayoutGrid, Minus, Monitor, Package, Plus, ShieldAlert, TriangleAlert, UserPlus } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Bell, ChartColumn, CheckCircle2, LayoutGrid, Minus, Monitor, Package, Plus, ShieldAlert, Star, TriangleAlert, UserPlus } from "lucide-react";
 import { schema, withTenant } from "@/db";
 import { requireAdmin } from "@/lib/auth/session";
 import { stockLevels } from "@/lib/admin/stock";
@@ -44,7 +44,7 @@ export default async function Bugun() {
   const today = istToday();
   const restoran = a.vertical === "restoran";
   const formatTL = await moneyFormatter(a.tenantId); // #16: işletme para birimiyle biçimler
-  const { sum, critical, recent, storeId, setup, attention, forecast, alerts } = await withTenant(a.tenantId, async (tx) => {
+  const { sum, critical, recent, storeId, setup, attention, forecast, alerts, feedbackRows } = await withTenant(a.tenantId, async (tx) => {
     const storeId = await scopedStoreId(tx, a.tenantId, a.storeId);
     const S = schema.sales;
     const recent = await tx.select({ id: S.id, receiptNo: S.receiptNo, channel: S.channel, status: S.status, total: S.total, at: S.createdAt, staff: schema.staff.name })
@@ -70,6 +70,11 @@ export default async function Bugun() {
       .where(and(gte(schema.tabEvents.at, dayStart), lt(schema.tabEvents.at, dayEnd), inArray(schema.tabEvents.type, ["void", "comp", "discount"]), storeId ? eq(schema.tabEvents.storeId, storeId) : undefined))
       .orderBy(desc(schema.tabEvents.at))
       .limit(50);
+    const feedbackRows = await tx.select({ rating: schema.feedback.rating, note: schema.feedback.note, at: schema.feedback.createdAt })
+      .from(schema.feedback)
+      .where(and(gte(schema.feedback.createdAt, new Date(Date.now() - 7 * 86_400_000)), storeId ? eq(schema.feedback.storeId, storeId) : undefined))
+      .orderBy(desc(schema.feedback.createdAt))
+      .limit(50);
     const review = Number(reviewSales[0]?.value ?? 0) + Number(reviewEvents[0]?.value ?? 0) + Number(rejectedDocs[0]?.value ?? 0);
     const fiscal = Number(fiscalErrors[0]?.value ?? 0);
     const buyer = Number(buyerInvoices[0]?.value ?? 0);
@@ -81,6 +86,7 @@ export default async function Bugun() {
       recent,
       setup: { product: productSeed.length > 0, device: deviceSeed.length > 0, staff: staffSeed.length > 0, sale: saleSeed.length > 0, tables: tableSeed.length > 0 },
       alerts,
+      feedbackRows,
       attention: { review, fiscal, buyer, total: review + fiscal + buyer },
     };
   });
@@ -89,6 +95,8 @@ export default async function Bugun() {
   const risk = { void: alerts.filter((x) => x.type === "void").length, comp: alerts.filter((x) => x.type === "comp").length, discount: alerts.filter((x) => x.type === "discount").length };
   const riskTotal = risk.void + risk.comp + risk.discount;
   const riskLabel: Record<string, string> = { void: "Ürün iptali", comp: "İkram", discount: "İndirim" };
+  const fbAvg = feedbackRows.length ? feedbackRows.reduce((n, x) => n + x.rating, 0) / feedbackRows.length : 0;
+  const fbNotes = feedbackRows.filter((x) => x.note).slice(0, 3);
   const dateLabel = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Istanbul" });
   const setupSteps = [
     { label: "Şube oluştur", href: "/yonetim/subeler", done: Boolean(storeId), Icon: Package },
@@ -182,6 +190,30 @@ export default async function Bugun() {
               </div>
             </div>
           </div>
+        </Card>
+      )}
+      {feedbackRows.length > 0 && (
+        <Card className="mb-6" data-testid="feedback-card">
+          <div className="flex flex-wrap items-start justify-between gap-3 px-5 py-4">
+            <div className="flex min-w-0 items-start gap-3">
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand"><Star aria-hidden className="size-5" /></span>
+              <div className="min-w-0">
+                <h2 className="font-semibold">Müşteri puanı <span className="font-normal text-muted">· son 7 gün</span></h2>
+                <p className="mt-0.5 text-sm text-ink-2">{feedbackRows.length} değerlendirme · memnuniyet {fbAvg.toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} / 5</p>
+              </div>
+            </div>
+            <div className="text-right"><div className="tabular text-3xl font-semibold text-ink">{fbAvg.toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</div><div className="text-xs text-muted">ortalama</div></div>
+          </div>
+          {fbNotes.length > 0 && (
+            <ul className="divide-y divide-line border-t border-line text-sm">
+              {fbNotes.map((x, i) => (
+                <li key={`${x.at.toISOString()}-${i}`} className="flex items-start gap-3 px-5 py-2">
+                  <span className="tabular shrink-0 font-semibold text-brand">{x.rating}/5</span>
+                  <span className="min-w-0 break-words text-ink-2">{x.note}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
       )}
       {restoran && riskTotal > 0 && (
