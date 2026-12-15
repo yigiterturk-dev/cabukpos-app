@@ -12,7 +12,8 @@ export type CartItem = { id: string; name: string; price: number };
 const emit = (i: CartItem) => window.dispatchEvent(new CustomEvent("kiosk-add", { detail: i }));
 const lockMenu = (locked: boolean) => window.dispatchEvent(new CustomEvent("kiosk-lock", { detail: locked }));
 
-export function Cart({ storeId, secret, vertical, currency }: { storeId: string; secret: string; vertical: "restoran" | "market"; currency: Currency }) {
+export function Cart({ storeId, secret, vertical, currency, whatsapp = null, mode = "kiosk" }: { storeId: string; secret: string; vertical: "restoran" | "market"; currency: Currency; whatsapp?: string | null; mode?: "kiosk" | "whatsapp" }) {
+  const waMode = mode === "whatsapp";
   const [items, setItems] = useState<CartItem[]>([]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -93,9 +94,24 @@ export function Cart({ storeId, secret, vertical, currency }: { storeId: string;
     return [...by.values()].map((l) => ({ ...l, item: items.find((i) => i.id === l.id)! }));
   }, [items]);
   const total = items.reduce((s, i) => s + i.price, 0);
+  const waHref = useMemo(() => {
+    if (!whatsapp || lines.length === 0) return null;
+    const digits = whatsapp.replace(/\D/g, "");
+    const intl = digits.startsWith("90") ? digits : digits.startsWith("0") ? `90${digits.slice(1)}` : digits.length === 10 ? `90${digits}` : digits;
+    const text = [
+      "Merhaba, siparişim:",
+      ...lines.map((l) => `${l.qty}× ${l.item.name} — ${(l.item.price * l.qty / 100).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL`),
+      `Toplam: ${(total / 100).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL`,
+      name.trim() ? `Ad: ${name.trim()}` : null,
+      phone.trim() ? `Telefon: ${phone.trim()}` : null,
+      note.trim() ? `Not: ${note.trim()}` : null,
+      "Masa/Adres: ",
+    ].filter(Boolean).join("\n");
+    return `https://wa.me/${intl}?text=${encodeURIComponent(text)}`;
+  }, [whatsapp, lines, total, name, phone, note]);
 
   async function submit() {
-    if (!lines.length || busyRef.current) return;
+    if (waMode || !lines.length || busyRef.current) return;
     const requestId = requestIdRef.current ?? crypto.randomUUID();
     requestIdRef.current = requestId;
     busyRef.current = true;
@@ -169,14 +185,23 @@ export function Cart({ storeId, secret, vertical, currency }: { storeId: string;
           <div className="mb-2 grid gap-2 sm:grid-cols-3">
             <label className="block min-w-0 text-xs font-medium text-muted">Ad soyad (isteğe bağlı)<input name="name" value={name} onChange={(e) => { requestIdRef.current = null; setName(e.target.value); setError(null); setRetryError(false); }} disabled={busy || uncertainSubmission} maxLength={60} autoComplete="name" placeholder="Ör. Ayşe Yılmaz" className="mt-1 min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base text-ink outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:opacity-60 lg:text-sm" /></label>
             <label className="block min-w-0 text-xs font-medium text-muted">Telefon (isteğe bağlı)<input name="phone" type="tel" value={phone} onChange={(e) => { requestIdRef.current = null; setPhone(e.target.value); setError(null); setRetryError(false); }} disabled={busy || uncertainSubmission} maxLength={20} inputMode="tel" autoComplete="tel" placeholder="05xx xxx xx xx" className="mt-1 min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base text-ink outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:opacity-60 lg:text-sm" /></label>
-            <div className="min-w-0"><Field label="Ödeme tercihi"><Select disabled={busy || uncertainSubmission} defaultValue="nakit" options={[{ value: "nakit", label: "Kasada nakit" }, { value: "kart", label: "Kasada kart" }]} onChange={(value) => { requestIdRef.current = null; setPayIntent(value as "nakit" | "kart"); setError(null); setRetryError(false); }} /></Field></div>
+            {!waMode && <div className="min-w-0"><Field label="Ödeme tercihi"><Select disabled={busy || uncertainSubmission} defaultValue="nakit" options={[{ value: "nakit", label: "Kasada nakit" }, { value: "kart", label: "Kasada kart" }]} onChange={(value) => { requestIdRef.current = null; setPayIntent(value as "nakit" | "kart"); setError(null); setRetryError(false); }} /></Field></div>}
             <label className="block min-w-0 text-xs font-medium text-muted sm:col-span-3">Sipariş notu (isteğe bağlı)<input name="note" value={note} onChange={(e) => { requestIdRef.current = null; setNote(e.target.value); setError(null); setRetryError(false); }} disabled={busy || uncertainSubmission} maxLength={300} placeholder="Ör. Zili çalın" className="mt-1 min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base text-ink outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:opacity-60 lg:text-sm" /></label>
           </div>
         )}
         {error && <p className="mb-1 break-words text-sm text-bad" role="alert" aria-live="assertive">{error}</p>}
-        <button ref={submitRef} type="submit" aria-busy={busy} disabled={!lines.length || busy} className="min-h-14 w-full rounded-xl bg-brand-action px-4 py-3 font-semibold text-white outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:opacity-50">
-          {busy ? "Gönderiliyor…" : uncertainSubmission ? `Aynı siparişi yeniden gönder · ${formatReceipt(total, currency)}` : items.length ? `Siparişi gönder · ${formatReceipt(total, currency)}` : "Siparişi gönder"}
-        </button>
+        {waMode ? (
+          <a href={waHref ?? "#kiosk-cart"} target="_blank" rel="noreferrer" aria-disabled={!waHref || undefined} onClick={(e) => { if (!waHref) e.preventDefault(); }} className="flex min-h-14 w-full items-center justify-center rounded-xl bg-brand-action px-4 py-3 text-center font-semibold text-white outline-none hover:bg-brand-action-hover focus-visible:ring-4 focus-visible:ring-brand-ring/60">
+            {waHref ? <>WhatsApp&apos;tan sipariş ver · {formatReceipt(total, currency)}</> : "Sipariş vermek için menüden seç"}
+          </a>
+        ) : (
+          <>
+            <button ref={submitRef} type="submit" aria-busy={busy} disabled={!lines.length || busy} className="min-h-14 w-full rounded-xl bg-brand-action px-4 py-3 font-semibold text-white outline-none focus-visible:ring-4 focus-visible:ring-brand-ring/60 disabled:opacity-50">
+              {busy ? "Gönderiliyor…" : uncertainSubmission ? `Aynı siparişi yeniden gönder · ${formatReceipt(total, currency)}` : items.length ? `Siparişi gönder · ${formatReceipt(total, currency)}` : "Siparişi gönder"}
+            </button>
+            {waHref && <a href={waHref} target="_blank" rel="noreferrer" className="mt-2 flex min-h-12 w-full items-center justify-center rounded-xl border border-line bg-surface px-4 text-sm font-medium text-brand outline-none hover:bg-surface-2 focus-visible:ring-4 focus-visible:ring-brand-ring/60">WhatsApp&apos;tan sipariş ver</a>}
+          </>
+        )}
         {vertical === "market" && <p className="mt-1 text-center text-xs text-muted">Tartılı ürünler kasada tartılır.</p>}
       </form>
     </section>

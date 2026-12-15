@@ -26,19 +26,29 @@ function franchiseTerms(form: FormData, kind: string): FranchiseTermsResult {
   return { ok: true, values: { royaltyBps: bps, monthlyFee: fee } };
 }
 
+/** WhatsApp sipariş hattı: yalnız rakam; 10–15 hane (0'lı ya da 90'lı). Boş = kapalı. */
+function whatsappOf(form: FormData): { value: string | null; error?: string } {
+  const raw = text(form, "whatsapp").replace(/[^\d]/g, "");
+  if (!raw) return { value: null };
+  if (raw.length < 10 || raw.length > 15) return { value: null, error: "WhatsApp numarası 10–15 rakam olmalı (ör. 0532 123 45 67)." };
+  return { value: raw };
+}
+
 export async function createStore(_: StoreFormState, form: FormData): Promise<StoreFormState> {
   const a = await requireWriter();
   if (a.storeId) return { error: "Şube oluşturma yetkisi yalnız işletme sahibi ve zincir merkezinde.", field: "name" };
   const name = text(form, "name").slice(0, 80);
   const address = text(form, "address").slice(0, 300) || null;
   const kind = text(form, "kind") || "sube";
+  const wa = whatsappOf(form);
+  if (wa.error) return { error: wa.error, field: "whatsapp" };
   if (name.length < 2) return { error: "Şube adı en az 2 karakter olmalı.", field: "name" };
   const kp = storeKindProblem(kind);
   if (kp) return { error: kp, field: "kind" };
   const terms = franchiseTerms(form, kind);
   if (!terms.ok) return terms.state;
   await withTenant(a.tenantId, async (tx) => {
-    await tx.insert(schema.stores).values({ tenantId: a.tenantId, name, address, kind: kind as "sube" | "depo", ...terms.values });
+    await tx.insert(schema.stores).values({ tenantId: a.tenantId, name, address, whatsapp: wa.value, kind: kind as "sube" | "depo", ...terms.values });
     await audit(tx, a.tenantId, `user:${a.id}`, "store.created", { name, kind, ...terms.values });
   });
   revalidatePath("/yonetim/subeler");
@@ -53,6 +63,8 @@ export async function updateStore(_: StoreFormState, form: FormData): Promise<St
   const name = text(form, "name").slice(0, 80);
   const address = text(form, "address").slice(0, 300) || null;
   const kind = text(form, "kind") || "sube";
+  const wa = whatsappOf(form);
+  if (wa.error) return { error: wa.error, field: "whatsapp" };
   if (!UUID.test(storeId)) return { error: "Şube bulunamadı; sayfayı yenileyip yeniden deneyin.", field: "name" };
   if (name.length < 2) return { error: "Şube adı en az 2 karakter olmalı.", field: "name" };
   const kp = storeKindProblem(kind);
@@ -72,7 +84,7 @@ export async function updateStore(_: StoreFormState, form: FormData): Promise<St
       const cp = kindChangeProblem(cur.kind, kind as "sube" | "depo", activity);
       if (cp) return { error: cp, field: "kind" };
     }
-    await tx.update(schema.stores).set({ name, address, kind: kind as "sube" | "depo", ...terms.values }).where(eq(schema.stores.id, storeId));
+    await tx.update(schema.stores).set({ name, address, whatsapp: wa.value, kind: kind as "sube" | "depo", ...terms.values }).where(eq(schema.stores.id, storeId));
     await audit(tx, a.tenantId, `user:${a.id}`, "store.updated", { storeId, name, kind, ...terms.values });
     return null;
   });

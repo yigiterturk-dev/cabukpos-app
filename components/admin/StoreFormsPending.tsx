@@ -28,6 +28,7 @@ function CreateFields({ state, pending }: { state: StoreFormState; pending: bool
       <fieldset disabled={pending} aria-busy={pending} className="m-0 flex min-w-0 flex-wrap items-end gap-3 border-0 p-0">
         <Field label="Şube adı" hint="2–80 karakter"><Input name="name" minLength={2} maxLength={80} pattern=".*\S.*\S.*" className="w-56" required aria-invalid={state.field === "name" || undefined} aria-describedby={state.field === "name" ? "store-create-name-error" : undefined} /></Field>
         <Field label="Adres" hint="İsteğe bağlı · en fazla 300 karakter"><Input name="address" maxLength={300} className="w-72" /></Field>
+        <Field label="WhatsApp sipariş hattı" hint="QR menüde 'WhatsApp'tan sipariş' düğmesi çıkar; boş = kapalı"><Input name="whatsapp" inputMode="tel" maxLength={20} placeholder="ör. 0532 123 45 67" className="w-48" aria-invalid={state.field === "whatsapp" || undefined} /></Field>
         <div className="w-44"><Field label="Tür" hint="Depo satış yapmaz"><Select name="kind" options={[{ value: "sube", label: "Satış şubesi" }, { value: "depo", label: "Merkez depo" }]} defaultValue="sube" /></Field></div>
         <Field label="Ciro payı (%)" hint="Franchise; boş = yok"><Input name="royalty" inputMode="decimal" maxLength={6} placeholder="ör. 5,5" className="w-32" aria-invalid={state.field === "royalty" || undefined} /></Field>
         <Field label="Aylık sabit bedel" hint="Franchise; boş = yok"><Input name="monthlyFee" inputMode="decimal" maxLength={12} placeholder="ör. 1.500,00" className="w-36" aria-invalid={state.field === "monthlyFee" || undefined} /></Field>
@@ -52,11 +53,12 @@ export function StoreCreateForm({ action }: { action: StoreAction }) {
 const royaltyText = (bps: number | null) => (bps == null ? "" : String(bps / 100).replace(".", ","));
 const feeText = (fee: number | null) => (fee == null ? "" : formatPlain(fee));
 
-function UpdateFields({ name, address, kind, royaltyBps, monthlyFee, state, storeId, pending }: { name: string; address: string; kind: "sube" | "depo"; royaltyBps: number | null; monthlyFee: number | null; state: StoreFormState; storeId: string; pending: boolean }) {
+function UpdateFields({ name, address, whatsapp, kind, royaltyBps, monthlyFee, state, storeId, pending }: { name: string; address: string; whatsapp: string; kind: "sube" | "depo"; royaltyBps: number | null; monthlyFee: number | null; state: StoreFormState; storeId: string; pending: boolean }) {
   return (
     <fieldset disabled={pending} aria-busy={pending} className="m-0 flex min-w-0 flex-wrap items-end gap-3 border-0 p-0">
       <Field label="Ad" hint="2–80 karakter"><Input name="name" minLength={2} maxLength={80} pattern=".*\S.*\S.*" defaultValue={name} className="w-56" required aria-invalid={state.field === "name" || undefined} aria-describedby={state.field === "name" ? `store-${storeId}-name-error` : undefined} /></Field>
       <Field label="Adres" hint="İsteğe bağlı · en fazla 300 karakter"><Input name="address" maxLength={300} defaultValue={address} className="w-72" /></Field>
+      <Field label="WhatsApp sipariş hattı" hint="Boş = kapalı"><Input name="whatsapp" inputMode="tel" maxLength={20} defaultValue={whatsapp} placeholder="ör. 0532 123 45 67" className="w-44" aria-invalid={state.field === "whatsapp" || undefined} /></Field>
       <div className="w-44"><Field label="Tür" hint="Satış geçmişi olan şube depoya çevrilemez"><Select name="kind" options={[{ value: "sube", label: "Satış şubesi" }, { value: "depo", label: "Merkez depo" }]} defaultValue={kind} aria-invalid={state.field === "kind" || undefined} aria-describedby={state.field === "kind" ? `store-${storeId}-name-error` : undefined} /></Field></div>
       <Field label="Ciro payı (%)" hint="Franchise; boş = yok"><Input name="royalty" inputMode="decimal" maxLength={6} defaultValue={royaltyText(royaltyBps)} placeholder="ör. 5,5" className="w-32" aria-invalid={state.field === "royalty" || undefined} /></Field>
       <Field label="Aylık sabit bedel" hint="Franchise; boş = yok"><Input name="monthlyFee" inputMode="decimal" maxLength={12} defaultValue={feeText(monthlyFee)} placeholder="ör. 1.500,00" className="w-36" aria-invalid={state.field === "monthlyFee" || undefined} /></Field>
@@ -65,7 +67,7 @@ function UpdateFields({ name, address, kind, royaltyBps, monthlyFee, state, stor
   );
 }
 
-export function StoreUpdateForm({ action, storeId, name, address, kind, royaltyBps, monthlyFee }: { action: StoreAction; storeId: string; name: string; address: string; kind: "sube" | "depo"; royaltyBps: number | null; monthlyFee: number | null }) {
+export function StoreUpdateForm({ action, storeId, name, address, whatsapp, kind, royaltyBps, monthlyFee }: { action: StoreAction; storeId: string; name: string; address: string; whatsapp: string; kind: "sube" | "depo"; royaltyBps: number | null; monthlyFee: number | null }) {
   const { state, pending, onSubmit } = useFormAction(action, {} as StoreFormState);
   const formRef = useRef<HTMLFormElement>(null);
   const [edited, setEdited] = useState(false);
@@ -73,7 +75,7 @@ export function StoreUpdateForm({ action, storeId, name, address, kind, royaltyB
   useEffect(() => { if (state.error && state.field) requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()); }, [state.error, state.field]);
   return <form ref={formRef} onChangeCapture={() => setEdited(true)} onSubmit={(e) => { setEdited(false); onSubmit(e); }} aria-busy={pending} className="mt-3 flex flex-wrap items-end gap-3"><input type="hidden" name="storeId" value={storeId} />
     {displayState.error && <p id={`store-${storeId}-name-error`} className="basis-full break-words text-sm text-bad" role="alert" aria-live="assertive">{displayState.error}</p>}
-    <UpdateFields name={name} address={address} kind={kind} royaltyBps={royaltyBps} monthlyFee={monthlyFee} state={displayState} storeId={storeId} pending={pending} />
+    <UpdateFields name={name} address={address} whatsapp={whatsapp} kind={kind} royaltyBps={royaltyBps} monthlyFee={monthlyFee} state={displayState} storeId={storeId} pending={pending} />
   </form>;
 }
 

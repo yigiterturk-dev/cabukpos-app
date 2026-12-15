@@ -51,8 +51,9 @@ export default async function Subeler({ searchParams }: { searchParams: Promise<
                 <Link href={id === s.id ? "/yonetim/subeler" : `/yonetim/subeler?id=${s.id}`} className={`inline-flex min-h-11 shrink-0 items-center rounded-lg px-2.5 text-sm underline outline-none hover:bg-surface-2 focus-visible:ring-4 focus-visible:ring-brand-ring/60 ${id === s.id ? "text-muted" : "ml-auto text-brand"}`}>{id === s.id ? "Kapat" : "Düzenle"}</Link>
               </div>
               {s.address && <div className="mt-0.5 break-words text-sm text-muted">{s.address}</div>}
+              {s.whatsapp && <div className="mt-0.5 text-sm text-muted">WhatsApp: <span className="tabular">{s.whatsapp}</span></div>}
               {id === s.id && (
-                <StoreUpdateForm action={updateStore} storeId={s.id} name={s.name} address={s.address ?? ""} kind={s.kind} royaltyBps={s.royaltyBps} monthlyFee={s.monthlyFee} />
+                <StoreUpdateForm action={updateStore} storeId={s.id} name={s.name} address={s.address ?? ""} whatsapp={s.whatsapp ?? ""} kind={s.kind} royaltyBps={s.royaltyBps} monthlyFee={s.monthlyFee} />
               )}
             </div>
           ))}

@@ -138,6 +138,7 @@ export const stores = pgTable("stores", {
   monthlyFee: integer("monthly_fee"), // franchise sabit aylık bedel (kuruş)
 
   address: text("address"),
+  whatsapp: text("whatsapp"), // müşteri sipariş hattı (yalnız rakam, ülke kodlu ya da 0'lı)
   createdAt: ts("created_at").notNull().defaultNow(),
 });
 

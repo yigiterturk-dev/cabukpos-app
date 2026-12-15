@@ -184,6 +184,7 @@ export default async function Platformlar() {
               <div className="space-y-1 text-sm">
                 <p><b>QR menü:</b> masalara koyacağın kod bu; telefonla açan müşteri kendi siparişini verir.</p>
                 <p>Menü adresi: <code className="break-all rounded bg-surface-2 px-1">{menuUrl}</code></p>
+                <p>TV menü ekranı: <a href={`${origin}/menu/${c.storeId}/ekran`} target="_blank" rel="noreferrer" className="font-medium text-brand underline">tam ekran aç</a> <span className="text-muted">— salon televizyonunda aç, kendiliğinden döner.</span></p>
                 <p className="text-muted">Siparişler yukarıdaki hatta “Kiosk / QR” olarak düşer; otomatik kabulü yukarıdan açabilirsin. Kod sızdırılırsa bağlantıyı kapat, yenisini aç.</p>
               </div>
             </div>
