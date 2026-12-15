@@ -13,6 +13,7 @@ import { TabScreen } from "@/components/kasa/TabScreen";
 import { KasaScreen } from "@/components/kasa/KasaScreen";
 import { FirstRunTips } from "@/components/kasa/FirstRunTips";
 import { RegisterSetupForm } from "@/components/kasa/RegisterSetupForm";
+import { PrinterHelp } from "@/components/kasa/PrinterHelp";
 import { KitchenScreen } from "@/components/kasa/KitchenScreen";
 import { DeliveryBoard } from "@/components/kasa/DeliveryBoard";
 import { RefundScreen } from "@/components/kasa/RefundScreen";
@@ -152,6 +153,7 @@ export default function OnizlemePage() {
       {frame("Kurye ekranı", <CourierScreen meta={meta} courier={{ id: "s3", name: "Ali Kurye" }} tabs={tabs} now={now} add={noAdd} onDeliver={async () => {}} onCloseShift={noop} />, 480)}
       {frame("İade", <RefundScreen meta={meta} cashier={{ id: "s2", name: "Mehmet Kasiyer" }} online onMeta={noop} onDone={noop} onBack={noop} autoFocusLookup={false} />, 480)}
       {frame("Yeni paket sipariş", <NewDelivery meta={meta} staffId="s2" add={noAdd} onCreated={noop} onBack={noop} autoFocusPhone={false} />, 560)}
+      {frame("Yazıcı yardımı", <div className="p-4"><PrinterHelp meta={meta} cashierName="Mehmet Kasiyer" status={null} onRefresh={noop} /></div>, 160)}
       {frame("PIN girişi", <div className="grid h-full place-items-center p-6"><PinPad meta={meta} onOk={noop} onMeta={noop} previewOnly /></div>, 420)}
 
       <section className="space-y-2">

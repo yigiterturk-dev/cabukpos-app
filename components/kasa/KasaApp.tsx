@@ -29,6 +29,7 @@ import { InstallButton } from "@/components/InstallButton";
 import { ShiftReport, type ShiftReportData } from "@/components/ShiftReport";
 import { PinPad, type Cashier } from "./PinPad";
 import { FirstRunTips } from "./FirstRunTips";
+import { PrinterHelp } from "./PrinterHelp";
 import { minutesSince } from "./useTabs";
 
 const MAX_SYNC_CASH_KURUS = MAX_PAYMENT_KURUS;
@@ -833,6 +834,7 @@ export function KasaApp({ paired = false }: { paired?: boolean }) {
         </>
       )}
       <AgentBadge s={agentCfg ? agent : null} />
+      <PrinterHelp meta={meta} cashierName={cashier?.name ?? null} status={agentCfg ? agent : null} onRefresh={refreshAgent} />
       <TextScaleButton />
       <a href="/yardim" title="Takıldım — yardım" className="press inline-flex min-h-12 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-cream outline-none hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-brand-ring/60"><LifeBuoy aria-hidden className="size-4" /><span className="sr-only sm:not-sr-only">Takıldım</span></a>
       {easyMode && view.name !== "home" && view.name !== "bugun" && <Button variant="ghost" className="min-h-12" onClick={() => { setEasySalon(false); setView({ name: "home" }); }}><ArrowLeft aria-hidden className="size-4" /><span className="sr-only sm:not-sr-only">Menü</span></Button>}
